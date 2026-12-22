@@ -1,6 +1,6 @@
 """Build everything generated in this repo from its sources.
 
-  python3 tools/build.py           the flows and the web-app page
+  python3 tools/build.py           the flows, the web-app page and the ticket film
   python3 tools/build.py --site    the same, then the published site in dist/ (what GitHub Pages serves)
   python3 tools/build.py --check   rebuild, then fail if a committed file changed (CI runs this)
   python3 tools/build.py --artifact [flow]   the site in dist/ as a Claude artifact, opening on that flow, and
@@ -8,30 +8,36 @@
 
 Sources                                   Generated
 tools/src/webapp.html, tools/src/kit.js ->  prototype/webapp-prototype.html: the real web app (app/) in a phone, with a flow's scenarios
-                                          beside it (each entry of the website's Flows tab)
+                                          beside it (each entry of the website's Flows tab but the film)
+tools/ticket-film/                   ->   prototype/tickets-film.html: the ticket film, played live by code (the Flows tab's Ticket film)
 design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js
 design-system/cashout-flow.json      ->   app/src/core/cashout-flow.js
 website/index.html and design-system/tokens.css are sources, written by hand; --site copies them into dist/.
 """
-import datetime, hashlib, json, os, re, shutil, subprocess, sys
+import base64, datetime, hashlib, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def P(*a): return os.path.join(ROOT, *a)
 def read(p): return open(p, encoding='utf-8').read()
 def write(p, s): open(p, 'w', encoding='utf-8').write(s)
 
-GENERATED = ['app/src/core/onboarding-flow.js', 'app/src/core/cashout-flow.js', 'prototype/webapp-prototype.html']
+GENERATED = ['app/src/core/onboarding-flow.js', 'app/src/core/cashout-flow.js', 'prototype/webapp-prototype.html', 'prototype/tickets-film.html']
+FILM = 'tickets-film.html'   # the one section of the Flows page that is not the web app
 
 
 def check_website_sections():
     """Every section of the website's Flows page frames the web app at the flow it is named after (data-page="referral":
-    prototype/webapp.html?flow=referral). The flows themselves are the app's (startEmbed in app/src/main.js)."""
+    prototype/webapp.html?flow=referral). The flows themselves are the app's (startEmbed in app/src/main.js).
+    The film's section (data-kind="film") is the exception: it frames prototype/tickets-film.html."""
     page = read(P('website', 'index.html'))
-    found = re.findall(r'<section class="page proto-sec" data-page="([^"]+)".*?<iframe[^>]*src="([^"]+)"', page, re.S)
+    found = re.findall(r'<section class="page proto-sec" data-page="([^"]+)"([^>]*)>.*?<iframe[^>]*src="([^"]+)"', page, re.S)
     if not found:
         sys.exit('website/index.html has no Flows sections (<section class="page proto-sec" data-page="..."> with an iframe).')
-    for pg, src in found:
-        if src != 'prototype/webapp.html?flow=' + pg:
+    for pg, attrs, src in found:
+        if 'data-kind="film"' in attrs:
+            if src != 'prototype/' + FILM:
+                sys.exit('website/index.html: the film section "%s" frames %s; it must frame prototype/%s.' % (pg, src, FILM))
+        elif src != 'prototype/webapp.html?flow=' + pg:
             sys.exit('website/index.html: the Flows section "%s" frames %s; it must frame prototype/webapp.html?flow=%s.' % (pg, src, pg))
 
 
@@ -52,6 +58,26 @@ def webapp_page():
     write(P('prototype', 'webapp-prototype.html'), html_document(h))
 
 
+def film_page():
+    """prototype/tickets-film.html: the ticket film and its player in one page that needs no other file (tools/ticket-film/README.md)."""
+    d = P('tools', 'ticket-film')
+    def b64(*a):
+        with open(os.path.join(d, *a), 'rb') as f:
+            return base64.b64encode(f.read()).decode()
+    src = os.path.join(d, 'src')
+    parts = {
+        'fonts': '\n'.join('@font-face { font-family: "Inter Display"; font-weight: %d; src: url(data:font/woff2;base64,%s) format("woff2"); }'
+                           % (w, b64('vendor', 'InterDisplay-%s-subset.woff2' % n)) for n, w in (('Medium', 500), ('SemiBold', 600), ('Bold', 700))),
+        'css': read(os.path.join(d, 'player', 'player.css')),
+        'sound': b64('sound.mp3'),
+        'three': read(os.path.join(d, 'vendor', 'three.js')),
+        'film': '\n'.join(read(os.path.join(src, n)) for n in sorted(os.listdir(src)) if n.endswith('.js')),
+        'player': read(os.path.join(d, 'player', 'player.js')),
+    }
+    page = re.sub(r'\{\{(\w+)\}\}', lambda m: parts[m[1]], read(os.path.join(d, 'player', 'page.html')))
+    write(P('prototype', FILM), page)
+
+
 def site():
     """dist/: the home page at the root, the web-app page under prototype/, the installable app's manifest, icons and service worker,
     and the web app under app/, as GitHub Pages serves them."""
@@ -60,6 +86,7 @@ def site():
     os.makedirs(os.path.join(out, 'prototype'))
     shutil.copyfile(P('website', 'index.html'), os.path.join(out, 'index.html'))
     shutil.copyfile(P('prototype', 'webapp-prototype.html'), os.path.join(out, 'prototype', 'webapp.html'))   # already a complete page: see html_document()
+    shutil.copyfile(P('prototype', FILM), os.path.join(out, 'prototype', FILM))
     site_install(out)
     build_app(out)
 
@@ -296,7 +323,7 @@ def artifact(flow):
 
 
 def build_all(with_site=False):
-    onboarding_flow(); cashout_flow(); webapp_page(); check_website_sections()
+    onboarding_flow(); cashout_flow(); webapp_page(); film_page(); check_website_sections()
     if with_site: site()
 
 
@@ -312,4 +339,4 @@ if __name__ == '__main__':
             sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
-    print('built: the flows, the web-app page' + (', dist/' if '--site' in args or '--artifact' in args else ''))
+    print('built: the flows, the web-app page, the ticket film' + (', dist/' if '--site' in args or '--artifact' in args else ''))

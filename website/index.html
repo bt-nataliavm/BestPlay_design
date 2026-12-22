@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>BestPlay Design System</title>
-<meta name="claude:search" content="The BestPlay design system: the web app's flows (first cash out, cash out, referral, Treasure Trove, Help) running live in a phone, with the app's own debug menu beside it to jump to a scenario or play it. Deep green, like a device lab. Also a prototype viewer or flow player.">
+<meta name="claude:search" content="The BestPlay design system: the web app's flows (first cash out, cash out, referral, Treasure Trove, Help) running live in a phone, with the app's own debug menu beside it to jump to a scenario or play it, and the ticket film played live by code. Deep green, like a device lab. Also a prototype viewer or flow player.">
 <meta name="description" content="The BestPlay design system: the onboarding, the cash out and the referral program, played in the web app. Kept in sync with Figma.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23075c46'/%3E%3Cpath d='M11 20.5c0 1.9 2.2 3.2 5 3.2s5-1.3 5-3.4c0-2.2-1.8-3-4.6-3.6-2.4-.5-3.6-1-3.6-2.3 0-1.4 1.5-2.3 3.4-2.3 2 0 3.4.9 3.7 2.4m-4.2-4.6v-2m0 16v-2' stroke='%238df06f' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -180,6 +180,7 @@ main { padding-top: 28px; }
 .m-item h2 { margin: 0; font: 600 20px/1.2 var(--f-display); letter-spacing: -.02em; }
 .m-item p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--site-muted); }
 .m-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.m-btns.is-one { grid-template-columns: 1fr; }
 .m-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid rgba(255,255,255,.42); border-radius: 999px; color: var(--site-fg); font: 500 15px/1 var(--f-mono); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .m-btn svg { flex: none; width: 13px; height: 13px; fill: currentColor; }
 .m-btn.is-auto { background: var(--site-fg); border-color: var(--site-fg); color: var(--site-canvas-deep); }
@@ -224,6 +225,12 @@ main { padding-top: 28px; }
   .m-app, .m-player { visibility: hidden; }
   .m-rotate { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; padding: env(safe-area-inset-top, 0px) max(20px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(20px, env(safe-area-inset-left, 0px)); text-align: center; background: var(--site-canvas); }
 }
+/* the film is landscape: it takes the whole screen, and a phone held sideways shows it rather than the turn-upright screen */
+.m-film .m-stage { align-self: stretch; flex: 1; width: 100%; aspect-ratio: auto; }
+@media (hover: none) and (pointer: coarse) and (max-height: 500px) and (min-aspect-ratio: 3/2) {
+  .m-film .m-player { visibility: visible; }
+  .m-film .m-rotate { display: none; }
+}
 .m-rotate svg { width: 52px; height: 52px; margin-bottom: 4px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; animation: m-turn 3.2s cubic-bezier(.5, 0, .2, 1) infinite; }
 .m-rotate h2 { margin: 0; font: 600 20px/1.2 var(--f-display); letter-spacing: -.02em; }
 .m-rotate p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--site-muted); }
@@ -263,6 +270,7 @@ main { padding-top: 28px; }
     <a href="#referral" data-sub="referral">Referral</a>
     <a href="#trove" data-sub="trove">Treasure Trove</a>
     <a href="#help" data-sub="help">Help</a>
+    <a href="#ticketfilm" data-sub="ticketfilm">Ticket film</a>
   </nav>
   <div class="protos-main">
 <!-- The onboarding with the first cash out, the cash out, the referral program, the Treasure Trove and the Help are the web app itself (app/), framed in a phone with the app's own debug
@@ -314,6 +322,17 @@ main { padding-top: 28px; }
     <iframe class="proto-frame" title="The Help in the web app" src="prototype/webapp.html?flow=help" loading="lazy"></iframe>
   </article>
 </section>
+<!-- Not the web app: a film drawn live by code (tools/ticket-film/). data-kind="film" gives it one button, Play, in the phone's
+     list, and the whole screen, held either way up. -->
+<section class="page proto-sec" data-page="ticketfilm" data-kind="film" data-label="Ticket film" hidden>
+  <article class="panel proto-panel">
+    <div class="proto-head">
+      <h2>Ticket film</h2>
+      <p class="desc">A 12.5-second product film with sound, drawn live by code: a ticket, its checkout, the venue filling up, sold out, and the logo.</p>
+    </div>
+    <iframe class="proto-frame" title="The ticket film" src="prototype/tickets-film.html" allow="fullscreen; autoplay" loading="lazy"></iframe>
+  </article>
+</section>
   </div>
 </div>
 
@@ -333,7 +352,7 @@ main { padding-top: 28px; }
   <header class="m-head">
     <p class="eyebrow">BestPlay Design System</p>
     <h1 id="m-h">Flows</h1>
-    <p class="m-lede">Auto plays one by itself. Manual lets you tap through it. Each one is the web app itself.</p>
+    <p class="m-lede">Auto plays one by itself. Manual lets you tap through it. Each flow is the web app itself.</p>
   </header>
   <ul class="m-items" id="m-items"></ul>
 </div>
@@ -367,12 +386,13 @@ main { padding-top: 28px; }
   [].forEach.call(document.querySelectorAll(".proto-sec"), function (sec) {
     var id = sec.getAttribute("data-page"), h = sec.querySelector("h2"), d = sec.querySelector(".desc"), f = sec.querySelector("iframe");
     if (!id || !h || !f || !f.getAttribute("src")) return;
-    var p = byId[id] = { id: id, name: h.textContent.trim(), src: f.getAttribute("src") };
+    var p = byId[id] = { id: id, name: h.textContent.trim(), src: f.getAttribute("src"), film: sec.getAttribute("data-kind") === "film" };
     var li = el("li", "m-item"), txt = el("div"), sentence = d ? d.textContent.trim() : "";
     txt.appendChild(el("h2", null, p.name));
     if (sentence) txt.appendChild(el("p", null, sentence));
     var btns = el("div", "m-btns");
-    [["auto", "Auto"], ["manual", "Manual"]].forEach(function (m) {
+    if (p.film) btns.classList.add("is-one");
+    (p.film ? [["auto", "Play"]] : [["auto", "Auto"], ["manual", "Manual"]]).forEach(function (m) {
       var a = el("a", "m-btn" + (m[0] === "auto" ? " is-auto" : "")); a.href = "#" + id + "/" + m[0]; a.setAttribute("data-key", id + "/" + m[0]);
       if (m[0] === "auto") a.insertAdjacentHTML("beforeend", PLAY);
       a.appendChild(document.createTextNode(m[1]));
@@ -387,10 +407,11 @@ main { padding-top: 28px; }
     if (shown === key) return;
     clear();
     shown = key;
-    player.setAttribute("aria-label", p.name + " flow, " + mode);
+    player.setAttribute("aria-label", p.film ? p.name : p.name + " flow, " + mode);
+    root.classList.toggle("m-film", p.film);
     loading.hidden = false;
     var f = frame = document.createElement("iframe");
-    f.title = p.name + " flow";
+    f.title = p.film ? p.name : p.name + " flow"; if (p.film) f.allow = "fullscreen; autoplay";
     f.addEventListener("load", function () { if (f !== frame) return; loading.hidden = true; f.classList.add("is-ready"); });
     f.src = p.src + (p.src.indexOf("?") < 0 ? "?" : "&") + "play=" + mode;
     stage.appendChild(f);
@@ -408,7 +429,7 @@ main { padding-top: 28px; }
     if (!shown) return;
     var key = shown; shown = "";
     clear();
-    player.hidden = true; app.inert = false; root.classList.remove("m-playing");
+    player.hidden = true; app.inert = false; root.classList.remove("m-playing", "m-film");
     var opener = items.querySelector('[data-key="' + key + '"]'); if (opener && PHONE.matches) opener.focus({ preventScroll: true });
   }
   function route(fromHash) {
