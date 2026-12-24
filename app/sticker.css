@@ -1,5 +1,5 @@
 /* The Sticker look (screens/sticker-ui.js, #/sticker and #/sticker/trove): the Home, four popups and the Treasure Trove drawn as a board of
-   flat, rounded tiles with thinly outlined drawings on them (ui/sticker-art.js). A sketch in code beside today's Home, not in Figma. Every size is
+   flat, rounded tiles with thinly outlined drawings on them (ui/sticker-art.js). A style to try beside today's Home, in Figma on "Home - Sticker look". Every size is
    a pixel of a 1080-wide screen times --u; colours are the palette's (palette.css), type is the scale's (Plus Jakarta Sans, Baloo for the
    big words).
 

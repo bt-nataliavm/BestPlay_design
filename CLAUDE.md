@@ -1,7 +1,7 @@
 # Working rules for this repo
 
 The app (`app/`) is built from the Figma file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the Cash
-Roulette on its own page, "Home - Roulette", the Profile and the Help on "Home - Help", the new first cash out on "Home - First cash out new", and the onboarding and the first cash out as the app shows them now on "Home - First cash out current"). When building screens from it, or writing them back to Figma, follow these rules. They are also in `design-system/figma-home/README.md` ("Figma rules"), and in
+Roulette on its own page, "Home - Roulette", the Profile and the Help on "Home - Help", the new first cash out on "Home - First cash out new", the onboarding and the first cash out as the app shows them now on "Home - First cash out current", and the Sticker look, a style to try, on "Home - Sticker look"). When building screens from it, or writing them back to Figma, follow these rules. They are also in `design-system/figma-home/README.md` ("Figma rules"), and in
 `design-system/rules.md` with the app's rules and the steps for a new component (the Storybook's Rules page, `storybook/`): keep them in
 step. A new or changed component gets its story in `storybook/stories/` (title = the Figma name, controls = its Figma properties),
 rendered by the exported function the screen itself draws it with, never a copy of its markup.

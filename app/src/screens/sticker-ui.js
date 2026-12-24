@@ -1,7 +1,7 @@
 /* The Sticker look (#/sticker): the Home, four popups (the daily gift, Bonus Tasks, Turn on alerts, Cash out) and the Treasure Trove
    (#/sticker/trove) with You're in!, in a style to try: a board of rounded tiles in flat colours, bold type and drawings with an ink
-   outline, on our own fonts, coins and fox. It is not in Figma: it is a sketch in code beside today's app, reached from the debug
-   menu and the website's Flows tab, and changes nothing of the app's own Home.
+   outline, on our own fonts, coins and fox. It was drawn here first; its main screens are in Figma too, on the page "Home - Sticker look"
+   (Sticker/...). It stands beside today's app, reached from the debug menu and the website's Flows tab, and changes nothing of its Home.
 
    Everything is drawn in code: the pictures in ui/sticker-art.js, the rest CSS (sticker.css). It is made to be light on a phone:
      - a picture is painted once, and then only moved (transform, opacity): no blur, no filter, no shadow that grows, no canvas, no video;
