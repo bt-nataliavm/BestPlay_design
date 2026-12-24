@@ -61,11 +61,11 @@ function Tile({ class: cls = "", onClick, label, sk, children, style }) {
   return onClick ? html`<button ...${all} onClick=${press(onClick)}>${children}</button>` : html`<section ...${all}>${children}</section>`;
 }
 
-/** a button like a key: flat, with a darker foot it is pressed down on. tone: green, gold, blue, navy, white, grey */
+/** a button like a key: flat, with a darker foot it is pressed down on. tone: gold (the one that matters: a claim, a collect), green (cash), violet (play), white, grey */
 const Key = ({ tone = "green", class: cls = "", sk, off, onClick, children, ...rest }) => html`<button class=${`sk-key ${tone} ${cls}`} data-sk=${sk} disabled=${off} onClick=${onClick && press(onClick)} ...${rest}>${children}</button>`;
 
 /** a key that fills up while it works, its words rolling on: state 0 (label), 1 (doing, for ms), 2 (done) */
-const FillKey = ({ state, words, ms, tones = ["blue", "blue", "green"], ...rest }) => html`<${Key} tone=${tones[state]} class=${"sk-fill" + (state === 1 ? " on" : "")} style=${`--ms:${ms}ms`} aria-busy=${state === 1} ...${rest}><i></i><${Roll} value=${words[state]} /><//>`;
+const FillKey = ({ state, words, ms, tones = ["violet", "violet"], ...rest }) => html`<${Key} tone=${tones[state]} class=${"sk-fill" + (state === 1 ? " on" : "")} style=${`--ms:${ms}ms`} aria-busy=${state === 1} ...${rest}><i></i><${Roll} value=${words[state]} /><//>`;
 
 /** a bar: its fill slides (at out of of), with what rides its tip */
 const Bar = ({ at, of, w, h = 56, rider, children, class: cls = "" }) => {
@@ -218,51 +218,51 @@ function Card({ name, tone, title, chip, art, children, close = true, light }) {
 /** the daily gift: a tap opens it, the lid flies off and what is in it comes out; Collect sends it to the balance */
 function DayCard() {
   const s = sticker.state, n = useCount(s.opened ? GIFT : 0, { ms: 900, delay: 250 }), box = useRef(null);
-  return html`<${Card} name="Daily gift" tone="blue" title=${s.opened ? "Day 2, done!" : "Your daily gift"} close=${!s.opened}>
+  return html`<${Card} name="Daily gift" tone="gift" title=${s.opened ? "Day 2, done!" : "Your daily gift"} close=${!s.opened}>
     <button class=${"sk-gift" + (s.opened ? " open" : " wait")} ref=${box} data-sk="gift" aria-label="Open the gift" disabled=${s.opened} onClick=${press(() => sticker.openGift())}>
       <span class="rays"></span>
       ${s.opened && [[-300, -120, -24], [286, 40, 20], [-196, -214, -10], [-330, 60, 14], [-40, -236, 4], [-262, 196, -30], [300, 206, 26]].map(([x, y, r], i) => html`<${Pic} n=${i % 3 === 1 ? "bill" : "coin"} w=${i % 3 === 1 ? 170 : 124 - (i % 2) * 24} class="bit" style=${`--x:${x};--y:${y};--r:${r}deg;--d:${i * 35}ms`} />`)}
       <${Parts} of=${["gift", "giftLid"]} w=${430} />
     </button>
     <p class="big">${s.opened ? "+" + fmt.coins(n) : "Tap to open"}</p><p class="sub">${s.opened ? "Come back tomorrow for cash" : "A gift for every day you play"}</p>
-    ${s.opened ? html`<${Key} sk="go" class="wide mo-highlight" onClick=${() => { const from = rectOf(box.current); sticker.claimDay(); pay(from, { coins: GIFT }); }}>Collect<//>`
-      : html`<${Key} sk="go" class="wide mo-highlight" onClick=${() => sticker.openGift()}>Open it<//>`}
+    ${s.opened ? html`<${Key} sk="go" tone="gold" class="wide mo-highlight" onClick=${() => { const from = rectOf(box.current); sticker.claimDay(); pay(from, { coins: GIFT }); }}>Collect<//>`
+      : html`<${Key} sk="go" tone="gold" class="wide mo-highlight" onClick=${() => sticker.openGift()}>Open it<//>`}
   <//>`;
 }
 
 function TasksCard() {
   const s = sticker.state, n = s.tasks.filter(Boolean).length, all = n === TASKS.length;
-  return html`<${Card} name="Bonus Tasks" tone="purple" title="Bonus Tasks" art=${html`<${Pic} n="list" w=${270} />`} chip=${html`<${Chip} class="cnt"><${Roll} value=${String(n)} /> of 5<//>`} close=${s.playing == null}>
+  return html`<${Card} name="Bonus Tasks" tone="tasks" title="Bonus Tasks" art=${html`<${Pic} n="list" w=${270} />`} chip=${html`<${Chip} class="cnt"><${Roll} value=${String(n)} /> of 5<//>`} close=${s.playing == null}>
     <ul class="rows">${TASKS.map((t, i) => html`<li class=${s.tasks[i] ? "done" : ""}><${Pic} n=${t.game} w=${112} look="flat" /><span><b>${t.title}</b><small>${t.where}</small></span><${Coins} n=${t.pay} />
       ${s.tasks[i] ? html`<span class="ok" key="ok"><${Check} /></span>` : html`<${FillKey} state=${s.playing === i ? 1 : 0} ms=${1100} words=${["Play", "Playing"]} sk=${"play" + i} off=${s.playing != null && s.playing !== i} onClick=${() => sticker.playTask(i)} />`}</li>`)}</ul>
-    <${Key} sk="go" class=${"wide" + (all ? " mo-highlight" : "")} tone=${all ? "green" : "grey"} off=${!all || s.paid} onClick=${() => { sticker.collectTasks(); pay(middle(), { coins: ALL_PAY }); }}>${s.paid ? "Collected" : `Collect ${fmt.short(ALL_PAY)}`}<//>
+    <${Key} sk="go" class=${"wide" + (all ? " mo-highlight" : "")} tone=${all ? "gold" : "grey"} off=${!all || s.paid} onClick=${() => { sticker.collectTasks(); pay(middle(), { coins: ALL_PAY }); }}>${s.paid ? "Collected" : `Collect ${fmt.short(ALL_PAY)}`}<//>
   <//>`;
 }
 
 function AlertsCard() {
   const s = sticker.state, first = useRef(!s.alerts);
   const on = () => { if (s.alerts) return; sticker.turnOn(); };
-  return html`<${Card} name="Turn on alerts" tone="red" title=${s.alerts ? "You’re all set!" : "Turn on alerts"} close=${s.alerts ? false : "Maybe later"}>
+  return html`<${Card} name="Turn on alerts" tone="alerts" title=${s.alerts ? "You’re all set!" : "Turn on alerts"} close=${s.alerts ? false : "Maybe later"}>
     <span class="push" key=${"p" + s.alerts}><${Pic} n=${s.alerts ? "cash" : "bill"} w=${120} look="flat" /><span><b>${s.alerts ? `+${fmt.cash(ALERT_PAY)} for you` : "You earned $1.50!"}</b><small>${s.alerts ? "Thanks for turning alerts on" : "A friend reached 50K coins"}</small></span><small>now</small></span>
     <button class=${"sk-tog huge" + (s.alerts ? " on" : "")} role="switch" aria-checked=${s.alerts} aria-label="Alerts" data-sk="tog" onClick=${press(on)}><i><${Bell} w=${186} look="flat" /></i></button>
     <p class="sub">${s.alerts ? "We’ll ring when there’s cash" : "Never miss a cash reward"}</p>
-    ${s.alerts ? html`<${Key} sk="go" class="wide mo-highlight" onClick=${() => { const win = first.current; sticker.close(); if (win) pay(middle(), { cash: ALERT_PAY }); }}>${first.current ? "Collect $0.50" : "Done"}<//>`
-      : html`<${Key} sk="go" class="wide mo-highlight" onClick=${on}>Turn on, get $0.50<//>`}
+    ${s.alerts ? html`<${Key} sk="go" tone="gold" class="wide mo-highlight" onClick=${() => { const win = first.current; sticker.close(); if (win) pay(middle(), { cash: ALERT_PAY }); }}>${first.current ? "Collect $0.50" : "Done"}<//>`
+      : html`<${Key} sk="go" tone="gold" class="wide mo-highlight" onClick=${on}>Turn on, get $0.50<//>`}
   <//>`;
 }
 
 function CashCard() {
   const s = sticker.state, sum = useRef(s.cash), sent = s.sending === "sent", none = sum.current < .01;
-  return html`<${Card} name="Cash out" tone=${none ? "navy" : "green"} title=${sent ? "Cash out successful" : none ? "Oh no!" : "Well done!"} close=${s.sending == null && !none ? "Keep playing" : false} art=${html`<span class=${"flyer" + (s.sending ? " " + s.sending : "")}><${Pic} n=${none ? "lock" : "plane"} w=${none ? 190 : 270} /></span>`}>
+  return html`<${Card} name="Cash out" tone=${none ? "none" : "cash"} title=${sent ? "Cash out successful" : none ? "Oh no!" : "Well done!"} close=${s.sending == null && !none ? "Keep playing" : false} art=${html`<span class=${"flyer" + (s.sending ? " " + s.sending : "")}><${Pic} n=${none ? "lock" : "plane"} w=${none ? 190 : 270} /></span>`}>
     <div class="slip"><p>${sent ? "Your money is on the way." : none ? "Looks like you need to play more" : "Earned and ready to cashout."}</p><b class="sum">${fmt.cash(sum.current)}</b>
       <dl><div><dt>Game coins</dt><dd>${fmt.coins(s.coins)}</dd></div><div><dt>Converts in</dt><dd>2h 25m</dd></div></dl>${sent && html`<b class="stamp">Sent</b>`}</div>
-    ${sent || none ? html`<${Key} sk="go" tone=${none ? "blue" : "gold"} class="wide" onClick=${() => sticker.close()}>${none ? "Back to Home" : "Done"}<//>`
+    ${sent || none ? html`<${Key} sk="go" tone=${none ? "violet" : "gold"} class="wide" onClick=${() => sticker.close()}>${none ? "Back to Home" : "Done"}<//>`
       : html`<${FillKey} sk="go" class="wide" state=${s.sending ? 1 : 0} ms=${1500} tones=${["gold", "gold"]} words=${["Cashout", "Cashing out…"]} onClick=${() => { if (!s.sending) sticker.send(); }} />`}
   <//>`;
 }
 
 function InCard() {
-  return html`<${Card} name="You’re in!" tone="green" title="You’re in!" close=${false} art=${html`<span class="cast"><${Fox} w=${330} /><${Pic} n="sack" w=${240} class="sack" /></span>`} light=${html`<${Confetti} n=${34} spread=${1.2} />`}>
+  return html`<${Card} name="You’re in!" tone="in" title="You’re in!" close=${false} art=${html`<span class="cast"><${Fox} w=${330} /><${Pic} n="sack" w=${240} class="sack" /></span>`} light=${html`<${Confetti} n=${34} spread=${1.2} />`}>
     <p class="big">${fmt.coins(GOAL)}<${Pic} n="gem" w=${96} /></p><p class="sub">You qualified for a share of the ${"$4,000"} prize. Keep collecting to grow it.</p>
     <${Key} sk="go" tone="gold" class="wide mo-highlight" onClick=${() => sticker.goIn()}>Go to the event<//>
   <//>`;
@@ -321,7 +321,7 @@ export function StickerTrove({ nav }) {
         <h2 class="hd">Play games to get more</h2>
         ${GAMES.map((g) => html`<${Tile} class="gm"><span class="ic hop" ref=${(el) => { games.current[g.id] = el; }}><${Pic} n=${g.id} w=${178} /></span>
           <span class="wd"><h3>${g.name}</h3><p>${g.words}</p><span class="speed">${[0, 1, 2].map((i) => html`<${Pic} n="gem" w=${52} look="flat" class=${i < g.gems ? "" : "off"} />`)}</span></span>
-          <${FillKey} sk=${"game-" + g.id} state=${e.playing === g.id ? 1 : 0} ms=${1300} words=${["Play", "Playing"]} off=${s.busy || (e.playing && e.playing !== g.id)} onClick=${() => { from.current = games.current[g.id]; sticker.playGame(g.id); }} /><//>`)}
+          <${FillKey} sk=${"game-" + g.id} tones=${["green", "green"]} state=${e.playing === g.id ? 1 : 0} ms=${1300} words=${["Play", "Playing"]} off=${s.busy || (e.playing && e.playing !== g.id)} onClick=${() => { from.current = games.current[g.id]; sticker.playGame(g.id); }} /><//>`)}
       </div>
     </div>
     <${Popups} of=${["in"]} />

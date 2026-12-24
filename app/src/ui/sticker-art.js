@@ -17,7 +17,7 @@ function colours() {
   if (palette) return palette;
   const css = getComputedStyle(document.documentElement), get = (n) => css.getPropertyValue("--p-" + n).trim();
   palette = {};
-  for (const n of ["white", "navy-350", "navy-600", "blue-150", "blue-350", "blue-550", "cyan-450", "teal-600", "teal-700", "green-150", "green-200", "green-450", "green-600", "yellow-50", "yellow-100", "yellow-200", "amber-200", "amber-400", "amber-600", "orange-450", "red-300", "red-500", "pink-500", "purple-500", "purple-600"]) palette[n.replace("-", "")] = get(n);
+  for (const n of ["white", "grey-50", "purple-800", "green-500", "navy-600", "blue-150", "blue-350", "blue-550", "cyan-450", "teal-600", "teal-700", "green-150", "green-200", "green-450", "green-600", "yellow-50", "yellow-100", "yellow-200", "amber-200", "amber-400", "amber-600", "orange-450", "red-300", "red-500", "pink-500", "purple-500", "purple-600"]) palette[n.replace("-", "")] = get(n);
   return palette;
 }
 
@@ -63,14 +63,14 @@ const ART = {
   gems: [300, 200, (c) => gemArt(c, 82, 128, .78) + gemArt(c, 222, 132, .74) + gemArt(c, 150, 78, .86)],
 
   target: [220, 220, (c) => `<path d="M52 176L34 212M150 176L168 212" stroke-width="14"/><circle cx="101" cy="112" r="92" fill="${c.red500}"/><g stroke="none"><circle cx="101" cy="112" r="68" fill="${c.white}"/><circle cx="101" cy="112" r="45" fill="${c.red500}"/><circle cx="101" cy="112" r="21" fill="${c.white}"/></g>
-    <path d="M101 112L178 38" stroke-width="13"/><path d="M160 32L190 6 192 30 214 34 186 62 162 56z" fill="${c.blue350}"/>`],
+    <path d="M101 112L178 38" stroke-width="13"/><path d="M160 32L190 6 192 30 214 34 186 62 162 56z" fill="${c.yellow200}"/>`],
   flame: [160, 200, (c) => `<path d="M82 8C92 44 146 66 146 126 146 168 116 192 80 192 42 192 14 166 14 126 14 98 32 82 40 60 52 70 56 80 58 90 76 72 84 42 82 8z" fill="${c.orange450}"/><path d="M82 92C88 112 114 122 114 150 114 172 98 184 80 184 60 184 46 170 46 150 46 134 56 126 60 112 68 118 70 122 72 128 80 118 84 106 82 92z" fill="${c.yellow200}" stroke="none"/>`],
-  list: [220, 240, (c) => `<rect x="18" y="26" width="164" height="206" rx="24" fill="${c.blue550}"/><rect x="36" y="48" width="128" height="166" rx="10" fill="${c.white}"/>
-    <g stroke="none">${[84, 126, 168].map((y, i) => `<circle cx="62" cy="${y}" r="13" fill="${i < 2 ? c.green450 : c.blue150}"/><rect x="86" y="${y - 6}" width="${[60, 48, 56][i]}" height="12" rx="6" fill="${c.blue150}"/>`).join("")}</g>
+  list: [220, 240, (c) => `<rect x="18" y="26" width="164" height="206" rx="24" fill="${c.purple600}"/><rect x="36" y="48" width="128" height="166" rx="10" fill="${c.white}"/>
+    <g stroke="none">${[84, 126, 168].map((y, i) => `<circle cx="62" cy="${y}" r="13" fill="${i < 2 ? c.green500 : c.blue150}"/><rect x="86" y="${y - 6}" width="${[60, 48, 56][i]}" height="12" rx="6" fill="${c.blue150}"/>`).join("")}</g>
     <path d="M56 84l5 5 8-9M56 126l5 5 8-9" fill="none" stroke="${c.white}" stroke-width="5"/><path d="M66 44V34Q66 24 76 24H82Q84 8 100 8 116 8 118 24H124Q134 24 134 34V44Q134 54 124 54H76Q66 54 66 44z" fill="${c.yellow200}"/>
     <g transform="translate(166 160) rotate(28)"><path d="M-15-86H15V44L0 74-15 44z" fill="${c.orange450}"/><path d="M-15 44H15L0 74z" fill="${c.yellow50}"/><path d="M-15-86H15V-64H-15z" fill="${c.red300}"/></g>`],
-  safe: [260, 240, (c) => billArt(c, 84, 46, -22, .62) + billArt(c, 176, 44, 18, .62) + `<path d="M52 214v18M208 214v18" stroke-width="18"/><rect x="18" y="52" width="224" height="168" rx="30" fill="${c.amber200}"/><rect x="42" y="74" width="176" height="124" rx="16" fill="${c.yellow200}"/>
-    <path d="M42 100V90Q42 74 58 74H202Q218 74 218 90V100z" fill="${c.yellow50}" stroke="none"/><rect x="42" y="74" width="176" height="124" rx="16" fill="none"/><circle cx="118" cy="138" r="36" fill="${c.white}"/><circle cx="118" cy="138" r="13" fill="${c.red500}"/>
+  safe: [260, 240, (c) => billArt(c, 84, 46, -22, .62) + billArt(c, 176, 44, 18, .62) + `<path d="M52 214v18M208 214v18" stroke-width="18"/><rect x="18" y="52" width="224" height="168" rx="30" fill="${c.green500}"/><rect x="42" y="74" width="176" height="124" rx="16" fill="${c.green450}"/>
+    <path d="M42 100V90Q42 74 58 74H202Q218 74 218 90V100z" fill="${c.green150}" stroke="none"/><rect x="42" y="74" width="176" height="124" rx="16" fill="none"/><circle cx="118" cy="138" r="36" fill="${c.white}"/><circle cx="118" cy="138" r="13" fill="${c.yellow200}"/>
     <path d="M118 112v-6M118 170v-6M92 138h-6M150 138h-6" stroke-width="6"/><path d="M184 116v44" stroke-width="15"/>`],
 
   bell: [200, 220, (c) => `<circle cx="100" cy="188" r="20" fill="${c.orange450}"/><path d="M100 24C142 24 160 56 160 94 160 134 172 144 182 158 188 168 182 178 170 178H30C18 178 12 168 18 158 28 144 40 134 40 94 40 56 58 24 100 24z" fill="${c.yellow200}"/>
@@ -83,22 +83,22 @@ const ART = {
     <circle cx="140" cy="154" r="48" fill="${c.purple600}"/><path d="M122 140C122 118 158 118 158 140 158 154 140 154 140 168" fill="none" stroke="${c.white}" stroke-width="14"/><circle cx="140" cy="186" r="8" fill="${c.white}" stroke="none"/>`],
   crateLid: [280, 240, (c) => `<rect x="10" y="40" width="260" height="46" rx="16" fill="${c.amber200}"/><path d="M58 43h12v40H58zM210 43h12v40h-12z" fill="${c.amber600}" stroke="none"/>${pips([[34, 63], [246, 63]], 6, c.navy600)}`],
   cratePile: [280, 240, (c) => gemArt(c, 88, 84, .56) + gemArt(c, 192, 84, .56) + gemArt(c, 140, 66, .66)],
-  sack: [280, 270, (c) => billArt(c, 86, 58, -30, .6) + billArt(c, 196, 56, 26, .6) + billArt(c, 140, 40, -4, .6) + `<path d="M84 78C42 112 14 158 20 206 24 244 58 260 140 260 222 260 256 244 260 206 266 158 238 112 196 78z" fill="${c.red500}"/>
-    <path d="M196 80C236 112 262 158 257 206 253 242 222 256 172 257 214 214 214 130 196 80z" fill="${c.navy600}" opacity=".22" stroke="none"/><path d="M74 64Q140 92 206 64 218 78 206 92 140 116 74 92 62 78 74 64z" fill="${c.yellow200}"/><circle cx="136" cy="180" r="42" fill="${c.white}"/>${clover(c, 136, 176, 1.05, c.green450)}`],
+  sack: [280, 270, (c) => billArt(c, 86, 58, -30, .6) + billArt(c, 196, 56, 26, .6) + billArt(c, 140, 40, -4, .6) + `<path d="M84 78C42 112 14 158 20 206 24 244 58 260 140 260 222 260 256 244 260 206 266 158 238 112 196 78z" fill="${c.purple600}"/>
+    <path d="M196 80C236 112 262 158 257 206 253 242 222 256 172 257 214 214 214 130 196 80z" fill="${c.purple800}" stroke="none"/><path d="M74 64Q140 92 206 64 218 78 206 92 140 116 74 92 62 78 74 64z" fill="${c.yellow200}"/><circle cx="136" cy="180" r="42" fill="${c.white}"/>${clover(c, 136, 176, 1.05, c.green500)}`],
   plane: [220, 200, (c) => `<path d="M12 96L208 14 150 182 98 128z" fill="${c.white}"/><path d="M98 128L208 14 92 110 88 170z" fill="${c.blue350}"/><path d="M88 170L112 142" /><path d="M98 128L208 14 150 182z" fill="${c.blue150}" />`],
   lock: [180, 200, (c) => `<path d="M50 92V66C50 34 68 16 90 16 112 16 130 34 130 66V92" fill="none" stroke-width="20"/><path d="M50 92V66C50 34 68 16 90 16 112 16 130 34 130 66V92" fill="none" stroke="${c.blue150}" stroke-width="7"/><rect x="24" y="86" width="132" height="104" rx="26" fill="${c.yellow200}"/><circle cx="90" cy="130" r="13" fill="${c.navy600}" stroke="none"/><path d="M90 134v24" stroke-width="10"/>`],
 
   // the games: our own icons for the games on the Home and the event
   domino: [200, 200, (c) => tileBg(c.red500) + `<g transform="translate(78 104) rotate(-14)"><rect x="-32" y="-62" width="64" height="124" rx="14" fill="${c.white}"/><path d="M-22 0H22" stroke-width="5"/>${pips([[-13, -44], [13, -18], [0, -31], [-13, 18], [13, 44], [-13, 44], [13, 18]], 6.5, c.navy600)}</g>
     <g transform="translate(134 110) rotate(16)"><rect x="-32" y="-62" width="64" height="124" rx="14" fill="${c.yellow200}"/><path d="M-22 0H22" stroke-width="5"/>${pips([[-13, -31], [13, -31], [0, 31], [-13, 47], [13, 15]], 6.5, c.navy600)}</g>`],
-  dice: [200, 200, (c) => tileBg(c.cyan450) + `<g transform="translate(76 84) rotate(-12)"><rect x="-42" y="-42" width="84" height="84" rx="22" fill="${c.white}"/>${pips([[-19, -19], [19, 19], [0, 0], [-19, 19], [19, -19]], 8, c.navy600)}</g>
+  dice: [200, 200, (c) => tileBg(c.amber400) + `<g transform="translate(76 84) rotate(-12)"><rect x="-42" y="-42" width="84" height="84" rx="22" fill="${c.white}"/>${pips([[-19, -19], [19, 19], [0, 0], [-19, 19], [19, -19]], 8, c.navy600)}</g>
     <g transform="translate(130 130) rotate(14)"><rect x="-40" y="-40" width="80" height="80" rx="21" fill="${c.yellow200}"/>${pips([[-17, -17], [17, 17], [0, 0]], 8, c.navy600)}</g>`],
   blocks: [200, 200, (c) => tileBg(c.blue550) + [[40, 40, c.red500], [80, 40, c.yellow200], [120, 40, c.yellow200], [40, 80, c.green450], [80, 80, c.green450], [120, 80, c.yellow200], [40, 120, c.green450], [80, 120, c.purple500], [120, 120, c.purple500]]
     .map(([x, y, col]) => `<rect x="${x}" y="${y}" width="40" height="40" rx="9" fill="${col}" stroke-width="6"/><path d="M${x + 11} ${y + 12}h12" stroke="${c.white}" stroke-width="5"/>`).join("")],
   tubes: [200, 200, (c) => tileBg(c.purple600) + [[48, [c.red500, c.yellow200]], [100, [c.green450, c.cyan450, c.red500]], [152, [c.yellow200]]].map(([x, w], k) => {
     const h = 26, y0 = 156;
     return `<path d="M${x - 17} 44V${y0 - 8}A17 17 0 0 0 ${x + 17} ${y0 - 8}V44z" fill="${c.white}"/><g stroke="none">${w.map((col, i) => i ? `<path d="M${x - 13} ${y0 - 4 - (i + 1) * h}h26v${h}h-26z" fill="${col}"/>` : `<path d="M${x - 13} ${y0 - 4 - h}h26v${h - 5}A13 13 0 0 1 ${x - 13} ${y0 - 9}z" fill="${col}"/>`).join("")}</g><path d="M${x - 22} 44h44" stroke-width="10"/>`; }).join("")],
-  dots: [200, 200, (c) => tileBg(c.navy350) + `<g fill="none" stroke-width="15"><path d="M52 52V148H100V100H148" stroke="${c.green450}"/><path d="M100 52H148" stroke="${c.yellow200}"/></g>
+  dots: [200, 200, (c) => tileBg(c.teal700) + `<g fill="none" stroke-width="15"><path d="M52 52V148H100V100H148" stroke="${c.green450}"/><path d="M100 52H148" stroke="${c.yellow200}"/></g>
     <g stroke="none"><circle cx="52" cy="52" r="16" fill="${c.green450}"/><circle cx="148" cy="100" r="16" fill="${c.green450}"/><circle cx="100" cy="52" r="16" fill="${c.yellow200}"/><circle cx="148" cy="52" r="16" fill="${c.yellow200}"/><circle cx="148" cy="148" r="16" fill="${c.red500}"/></g>`],
 
   // the fox: the head whole (popups, the ticket), and in parts for the event (the body with the hat, the eyes, the eyes shut, the arm)
@@ -145,12 +145,12 @@ export function Parts({ of, w, class: cls = "", ...rest }) {
 
 export const NAMES = Object.keys(ART);
 
-/* ---------- the two places: the Home's blue head with its waves, and the event's forest ----------
+/* ---------- the two places: the Home's violet head with its waves, and the event's forest ----------
    One SVG each, no outline: a flat ground for the stickers. */
 const scene = (w, h, body, fit = "xMidYMax slice") => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${fit}">${body}</svg>`);
 const places = {};
 
-/** the games drawn faint on the head's blue, as today's head has them: a tile that repeats */
+/** the games drawn faint on the head's violet, as today's head has them: a tile that repeats */
 export const doodles = () => places.doodles ||= (() => {
   const c = colours();
   return scene(360, 300, `<g fill="none" stroke="${c.white}" stroke-opacity=".13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -162,13 +162,13 @@ export const doodles = () => places.doodles ||= (() => {
 /** the foot of the head: two swells, then the page */
 export const waves = () => places.waves ||= (() => {
   const c = colours();
-  return scene(1080, 150, `<path d="M0 62C150 6 300 6 470 54S800 116 1080 34V150H0z" fill="${c.blue350}"/><path d="M0 98C190 44 350 54 540 94S880 134 1080 76V150H0z" fill="${c.blue150}"/><path d="M0 128C210 88 400 92 580 124S900 150 1080 112V150H0z" fill="${c.white}"/>`, "none");
+  return scene(1080, 150, `<path d="M0 62C150 6 300 6 470 54S800 116 1080 34V150H0z" fill="${c.purple600}"/><path d="M0 98C190 44 350 54 540 94S880 134 1080 76V150H0z" fill="${c.purple500}"/><path d="M0 128C210 88 400 92 580 124S900 150 1080 112V150H0z" fill="${c.grey50}"/>`, "none");
 })();
 
 /** the same foot under the head once the page scrolls beneath it: nothing under the swells */
 export const crest = () => places.crest ||= (() => {
   const c = colours();
-  return scene(1080, 60, `<path d="M0 0H1080V26C880 62 700 20 520 40S180 62 0 34z" fill="${c.blue350}"/><path d="M0 0H1080V14C880 46 700 6 520 26S180 46 0 20z" fill="${c.blue550}"/>`, "none");
+  return scene(1080, 60, `<path d="M0 0H1080V26C880 62 700 20 520 40S180 62 0 34z" fill="${c.purple600}"/><path d="M0 0H1080V14C880 46 700 6 520 26S180 46 0 20z" fill="${c.purple800}"/>`, "none");
 })();
 
 const pine = (x, y, s, col) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-150L52-66H28L70 0H-70L-28-66H-52z" fill="${col}"/>`;
@@ -177,7 +177,7 @@ export const forest = (w, h, foot = false) => places[`f${w}x${h}`] ||= (() => {
   const c = colours(), far = [], near = [];
   for (let i = 0, x = -10; x < w + 60; i++, x += 118) far.push(pine(x, h * .74 + (i % 3) * 14, 1.25 + (i % 2) * .34, c.teal600));
   for (let i = 0, x = 50; x < w + 60; i++, x += 246) near.push(pine(x, h * .88 + (i % 2) * 18, 1.5 + (i % 2) * .4, c.green600));
-  return scene(w, h, `<path d="M0 0H${w}V${h}H0z" fill="${c.teal700}"/><circle cx="${w * .7}" cy="${h * .5}" r="${h * .44}" fill="${c.teal600}"/><circle cx="${w * .7}" cy="${h * .5}" r="${h * .3}" fill="${c.green450}" opacity=".35"/>${far.join("")}
-    <path d="M0 ${h * .76}C${w * .24} ${h * .64} ${w * .5} ${h * .7} ${w} ${h * .8}V${h}H0z" fill="${c.green600}"/>${near.join("")}<path d="M0 ${h * .9}C${w * .3} ${h * .78} ${w * .62} ${h * .82} ${w} ${h * .9}V${h}H0z" fill="${c.green450}"/>
-    <g fill="${c.green600}">${[.08, .22, .39, .56, .9].map((k, i) => `<path transform="translate(${w * k} ${h * (.955 + (i % 2) * .02)})" d="M-16 0Q-16-15-20-20-8-18-5-6-4-20 0-26 4-20 5-6 8-18 20-20 16-15 16 0z"/>`).join("")}</g>${foot ? `<path d="M0 ${h - 56}C${w * .22} ${h - 104} ${w * .46} ${h - 24} ${w * .66} ${h - 46}S${w * .9} ${h - 96} ${w} ${h - 70}V${h}H0z" fill="${c.green600}"/>` : ""}`);
+  return scene(w, h, `<path d="M0 0H${w}V${h}H0z" fill="${c.teal700}"/><circle cx="${w * .7}" cy="${h * .5}" r="${h * .44}" fill="${c.teal600}"/><circle cx="${w * .7}" cy="${h * .5}" r="${h * .3}" fill="${c.green500}" opacity=".45"/>${far.join("")}
+    <path d="M0 ${h * .76}C${w * .24} ${h * .64} ${w * .5} ${h * .7} ${w} ${h * .8}V${h}H0z" fill="${c.green600}"/>${near.join("")}<path d="M0 ${h * .9}C${w * .3} ${h * .78} ${w * .62} ${h * .82} ${w} ${h * .9}V${h}H0z" fill="${c.green500}"/>
+    <g fill="${c.teal600}">${[.08, .22, .39, .56, .9].map((k, i) => `<path transform="translate(${w * k} ${h * (.955 + (i % 2) * .02)})" d="M-16 0Q-16-15-20-20-8-18-5-6-4-20 0-26 4-20 5-6 8-18 20-20 16-15 16 0z"/>`).join("")}</g>${foot ? `<path d="M0 ${h - 56}C${w * .22} ${h - 104} ${w * .46} ${h - 24} ${w * .66} ${h - 46}S${w * .9} ${h - 96} ${w} ${h - 70}V${h}H0z" fill="${c.teal700}"/>` : ""}`);
 })();
