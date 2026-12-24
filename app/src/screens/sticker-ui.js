@@ -1,19 +1,26 @@
 /* The Sticker look (#/sticker): the Home, four popups (the daily gift, Bonus Tasks, Turn on alerts, Cash out) and the Treasure Trove
    (#/sticker/trove) with You're in!, in a style to try: a board of rounded tiles in flat colours, bold type and die-cut stickers with an ink
-   outline, on our own blues, navy, fonts, coins and fox. It is not in Figma: it is a sketch in code beside today's app, reached from the debug
+   outline, on our own fonts, coins and fox. It is not in Figma: it is a sketch in code beside today's app, reached from the debug
    menu and the website's Flows tab, and changes nothing of the app's own Home.
 
    Everything is drawn in code: the pictures in ui/sticker-art.js, the rest CSS (sticker.css). It is made to be light on a phone:
      - a picture is painted once, and then only moved (transform, opacity): no blur, no filter, no shadow that grows, no canvas, no video;
-     - nothing runs by itself. A part moves when it is tapped, when it is won or when it first comes into sight (Tile), and then rests. The
-       two that are alive (the fox, the bell) make single short moves set off by a timer, only while they are in sight
-       and the page is in front (useAlive): between them the phone draws nothing;
+     - nothing runs by itself for long. A part moves when it is tapped, when it is won or when it first comes into sight (Tile), and then
+       rests. Now and then something short happens by itself (useAlive; on the Home one thing at a time, useLinks), only while it is in
+       sight and the page is in front: between them the phone draws nothing;
      - the event's time is counted in minutes.
-   With reduced motion nothing moves. The moves are the app's (motion.css), the flights ui/fly.js. */
+   With reduced motion nothing moves.
+
+   The Home's tiles answer each other. When it opens, one coin runs through it and every tile it comes to shows what was earned since last
+   time (useRun): the dominoes fall and flick it out, a task ticks, the streak's flame flares, the target is hit and its bar fills, the fox
+   changes it for a bill, the safe takes it, and Cash out goes up. After that a link of it happens now and then (useLinks), and a tap on a
+   game pays into the target the same way. The board at the top says what just happened. The throws are ui/hop.js, a won pile's flight
+   ui/fly.js, the moves the app's (motion.css). */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
-import { press, useCount, BackIcon } from "../ui/kit.js";
-import { Pic, Parts, src, doodles, waves, crest, forest } from "../ui/sticker-art.js";
+import { press, useCount, afterSplash, BackIcon } from "../ui/kit.js";
+import { Pic, Parts, src, cut, forest } from "../ui/sticker-art.js";
 import { flyTo, rectOf } from "../ui/fly.js";
+import { spot, hop, clear } from "../ui/hop.js";
 import { Roll, Confetti } from "../ui/motion.js";
 import { soon } from "../ui/toast.js";
 import { useStore } from "../core/store.js";
@@ -23,7 +30,7 @@ import { onTop } from "../core/nav.js";
 import { fmt } from "../core/format.js";
 import { debug } from "../core/debug.js";
 import { MY_CODE } from "../core/referral.js";
-import { sticker, TASKS, ALL_PAY, GIFT, ALERT_PAY, GAMES, GOAL, PRIZE, BOXES, PLACES } from "../core/sticker.js";
+import { sticker, TASKS, ALL_PAY, GIFT, ALERT_PAY, GAMES, GOAL, BOXES, PLACES, TARGET, PLAY_PAY, RUN, RUN_PAY, RUN_CASH } from "../core/sticker.js";
 
 /* ---------- life that rests ---------- */
 
@@ -55,9 +62,9 @@ const again = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.
 
 /** a tile of the board: its stickers (.hop) land the first time it is in sight. With onClick it is a button */
 function Tile({ class: cls = "", onClick, label, sk, children, style }) {
-  const el = useRef(null);
-  useEffect(() => watch(el.current, () => el.current.classList.add("in"), true), []);
-  const all = { ref: el, class: "sk-tile " + cls, "data-sk": sk, "aria-label": label, style };
+  const el = useRef(null), [seen, see] = useState(false);
+  useEffect(() => watch(el.current, () => see(true), true), []);
+  const all = { ref: el, class: `sk-tile ${cls}${seen ? " in" : ""}`, "data-sk": sk, "aria-label": label, style };
   return onClick ? html`<button ...${all} onClick=${press(onClick)}>${children}</button>` : html`<section ...${all}>${children}</section>`;
 }
 
@@ -93,63 +100,165 @@ function Flap({ ch, i }) {
   return html`<span class="fl" key=${run.current} style=${`--i:${i}`} aria-hidden="true"><b class="up"><i>${ch}</i></b><b class="dn"><i>${old}</i></b>${run.current > 0 && html`<b class="up go"><i>${old}</i></b><b class="dn go"><i>${ch}</i></b>`}</span>`;
 }
 
+/** words on the airport board, n cards wide: the cards that change flutter through a few letters and stop one after the other */
+const LETTERS = "ABCDEFGHIKLMNOPRSTUVWXYZ0123456789";
+function Word({ text, n, class: cls = "" }) {
+  const pad = Math.floor((n - text.length) / 2), want = (" ".repeat(pad) + text).padEnd(n), [shown, show] = useState(reducedMotion() ? want : " ".repeat(n));
+  useEffect(() => {
+    if (reducedMotion()) { show(want); return; }
+    let k = 0;
+    const t = setInterval(() => {
+      k++;
+      show((now) => [...want].map((ch, i) => k > 2 + i * .8 || now[i] === ch ? ch : LETTERS[(k * 11 + i * 7) % LETTERS.length]).join(""));
+      if (k > 2 + n * .8) clearInterval(t);
+    }, 70);
+    return () => clearInterval(t);
+  }, [want]);
+  return html`<span class=${"sk-word " + cls} aria-hidden="true">${[...shown].map((ch, i) => html`<${Flap} ch=${ch} i=${0} />`)}</span>`;
+}
+/** the ink board: the time the event has left, or for a moment what was just won */
+function Board({ say }) {
+  const secs = useRemaining("event", 60), two = (x) => String(x).padStart(2, "0"), h = Math.floor(secs / 3600), m = Math.floor(secs / 60) % 60;
+  return html`<span class="sk-says" role="status" aria-label=${say ? `${say.small}: ${say.big}` : `The event ends in ${h} hours ${m} minutes`}><${Word} text=${say ? say.small : "$4,000 ENDS IN"} n=${14} class="sm" /><${Word} text=${say ? say.big : `${two(h)}H ${two(m)}M`} n=${7} /></span>`;
+}
+
 /** the fox hugging his sack. Between moves he rests, smiling; a move is one short piece of acting (sticker.css, fx-*), every part with its own
     timing: hello (a little hop, a wave, he says it and laughs with his eyes shut, his hat and tail catch up), look (he glances at the money, then
     back at you, pleased) and breathe (a breath and a blink). Two rigs, one over the other: all the white edges, then all the ink, moving
-    together, so no edge shows between two parts. With tap, a tap on him is another hello */
+    together, so no edge shows between two parts. With tap, a tap on him is another hello; led, he moves only when he is told to (the Home) */
 const ACTS = ["hello", "breathe", "look", "breathe", "look", "breathe"];
-function Fox({ w, class: cls = "", tap }) {
+function Fox({ w, class: cls = "", tap, led }) {
   const el = useRef(null), n = useRef(0);
-  const act = (name) => { const e = el.current; ACTS.forEach((a) => e.classList.remove("fx-" + a)); again(e, "fx-" + name); };
-  useAlive(el, () => act(ACTS[n.current++ % ACTS.length]), { first: 900, every: [5200, 7800] });
-  const part = (look) => (name) => html`<${Pic} n=${name} look=${look} class=${name} />`;
+  const act = (name = ACTS[n.current++ % ACTS.length]) => { const e = el.current; ACTS.forEach((a) => e.classList.remove("fx-" + a)); again(e, "fx-" + name); };
+  useEffect(() => { el.current.act = act; }, []);
+  useAlive(el, () => led || act(), { every: [6500, 9500] });
+  const part = (look) => (name) => html`<${Pic} n=${name} look=${look} class=${name} style=${cut(name)} />`;
   const rig = (look) => { const p = part(look), ink = look === "ink"; return html`<span class="all">${p("fxTail")}<span class="arm">${p("fxPaw")}${p("fxArm")}</span>${p("fxBody")}
     <span class="head">${p("fxEarL")}${p("fxEarR")}${p("fxFace")}${ink && html`<span class="eyes">${p("fxWhites")}${p("fxIris")}${p("fxLids")}</span>${["fxShut", "fxHappy", "fxBrows", "fxSmile", "fxLaugh"].map(p)}`}${p("fxHat")}</span></span>`; };
-  return html`<span ref=${el} class=${"sk-fox " + cls} style=${`--fw:${w}`} onClick=${tap && press(() => { if (!reducedMotion()) act("hello"); })}>${rig("edge")}${rig("ink")}<${Pic} n="fxSack" class="fxSack" /><span class="all">${part("ink")("fxHug")}</span></span>`;
+  return html`<span ref=${el} data-at="fox" class=${"sk-fox " + cls} style=${`--fw:${w}`} onClick=${tap && press(() => { if (!reducedMotion()) act("hello"); })}>${rig("edge")}${rig("ink")}${part("")("fxSack")}<span class="all">${part("ink")("fxHug")}</span></span>`;
 }
 
-function Bell({ w, look = "" }) {
+function Bell({ w, look = "", led }) {
   const el = useRef(null);
-  useAlive(el, (e) => again(e, "ring"), { first: 500, every: [6000, 9000] });
-  return html`<span ref=${el} class="sk-bell"><${Pic} n="bell" w=${w} look=${look} /></span>`;
+  useEffect(() => { el.current.act = () => again(el.current, "ring"); }, []);
+  useAlive(el, (e) => led || e.act(), { first: 500, every: [6000, 9000] });
+  return html`<span ref=${el} data-at="bell" class="sk-bell"><${Pic} n="bell" w=${w} look=${look} /></span>`;
 }
 
 /* ---------- what was won, flying to its balance ---------- */
 const pay = async (from, won) => {
   sticker.busy(true);
   const coins = !!won.coins, to = onTop(coins ? '[data-sk="coins"] .sk-pic' : '[data-sk="cash"]'), pic = src(coins ? "coin" : "bill", "flat");
-  await flyTo(from, to, coins ? 10 : 6, coins ? pic : [pic], { onLand: (k) => { if (k === 1) sticker.land(won); } });
+  await flyTo(from, to, coins ? 10 : 6, coins ? pic : [pic], { onLand: (k) => { if (k !== 1) return; sticker.land(won); if (coins) again(onTop('[data-at="target"]'), "go"); } });
   sticker.busy(false);
 };
 /** the middle of the screen in front: where a popup's prize was as it goes */
 const middle = () => { const r = rectOf(onTop(".sk")); return { x: r.x + r.w / 2, y: r.y + r.h * .46, w: 0, h: 0 }; };
 
+/* ---------- the Home: what moves from tile to tile ---------- */
+
+/** the Home's stage: its named parts (data-at), each with a short move of its own (its act, or its .go in sticker.css), and the throws
+    between them, in a layer of the page. alive() false stops whatever is under way */
+function stage(page, layer) {
+  const q = (n) => page.querySelector(`[data-at="${n}"]`), u = () => page.clientWidth / 1080;
+  const pic = { coin: [src("coin"), 104], bill: [src("bill"), 150], gem: [src("gem"), 104] };
+  return {
+    at: (n, dx, dy) => spot(page, q(n), dx, dy),
+    act: (n, how) => { const e = q(n); if (e && !reducedMotion()) { if (e.act) e.act(how); else again(e, "go"); } },
+    /** wholly in sight, between the top card and the tabs */
+    sees: (...ns) => { const p = page.getBoundingClientRect(); return ns.every((n) => { const e = q(n), b = e && e.getBoundingClientRect(); return b && b.top >= p.top && b.bottom <= p.bottom - 210 * u(); }); },
+    toss: (what, a, b, o = {}) => hop(layer, { src: pic[what][0], w: pic[what][1] * u(), a, b, dots: `var(--p-${what === "coin" ? "yellow-200" : "green-450"})`, ...(what === "bill" ? { turn: 180 } : {}), ...o }),
+    clear: () => clear(layer),
+  };
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/** the sack's mouth, on the fox */
+const SACK = [-.24, .06];
+
+/** when the Home opens (or starts again): the coin's run through the tiles. A popup, another page, a hidden tab or a
+    game that is tapped ends it, everything earned */
+function useRun(page, layer) {
+  useEffect(() => {
+    if (sticker.state.met >= RUN) return;
+    if (reducedMotion()) { sticker.meet(RUN); return; }
+    let live = true;
+    const on = stage(page.current, layer.current), ok = (x = true) => { if (!live || !x || sticker.state.met >= RUN || !inFront(page.current)) throw 0; };
+    const step = async (n, what, a, to, o) => { ok(await on.toss(what, a, to, o)); sticker.meet(n); };
+    (async () => {
+      await afterSplash(); await wait(600); ok(); sticker.tell("WELCOME BACK", "HELLO", 1900); on.act("bell");
+      await wait(900); ok(); on.act("domino");
+      await wait(560); ok();
+      await step(1, "coin", on.at("domino", .36, -.1), on.at("task2"), { from: .3 }); on.act("task2");
+      await step(2, "coin", on.at("task2"), on.at("flame")); on.act("flame");
+      await step(3, "coin", on.at("flame"), on.at("target")); on.act("target"); sticker.tell("GAME COINS", "+" + fmt.coins(RUN_PAY));
+      await step(4, "coin", on.at("target"), on.at("fox", ...SACK), { to: .3 }); on.act("fox", "hello");
+      await wait(620); ok();
+      setTimeout(() => { if (live) on.act("safe"); }, 420);
+      await step(5, "bill", on.at("fox", ...SACK), on.at("safe", 0, .08), { from: .3, to: .35, turn: 14, up: 370 * page.current.clientWidth / 1080, ms: 860 });   // over his hat
+      await wait(260); ok();
+      await step(6, "bill", on.at("safe", 0, .08), on.at("cash"), { from: .35, turn: -14 }); on.act("cash"); sticker.tell("CASH REWARD", "+" + fmt.cash(RUN_CASH));
+    })().catch(() => { if (live && sticker.state.met < RUN) { on.clear(); sticker.meet(RUN); } });
+    return () => { live = false; on.clear(); };
+  }, [sticker.state.run]);
+}
+
+/** after the run, one thing at a time and a rest after each: a link of the run, a game's scene, the fox or the bell; the next one whose tiles
+    are all in sight. [its tiles, what happens, how long it goes on after]. What the tiles show does not change: nothing was won */
+const LINKS = [
+  [["coins", "ring", "cash"], async (on) => { on.act("coins"); if (!await on.toss("coin", on.at("coins"), on.at("ring"), { to: .4, up: 0 })) return; on.act("ring"); await wait(420); if (await on.toss("bill", on.at("ring"), on.at("cash"), { from: .3, to: .5, up: 0, turn: 8 })) on.act("cash"); }, 400],
+  [["fox"], async (on) => on.act("fox", "look"), 3000],
+  [["dice"], async (on) => on.act("dice"), 1100],
+  [["bell"], async (on) => on.act("bell"), 2600],
+  [["blocks"], async (on) => on.act("blocks"), 900],
+  [["fox", "target"], async (on) => { if (await on.toss("coin", on.at("fox", ...SACK), on.at("target"), { from: .3 })) on.act("target"); }, 700],
+  [["tubes"], async (on) => on.act("tubes"), 2000],
+  [["domino", "flame"], async (on) => { on.act("domino"); await wait(560); if (await on.toss("coin", on.at("domino", .36, -.1), on.at("flame"), { from: .3, to: .5 })) on.act("flame"); }, 1000],
+  [["fox"], async (on) => on.act("fox", "breathe"), 2800],
+  [["safe"], async (on) => on.act("safe"), 1500],
+];
+function useLinks(page, layer) {
+  useEffect(() => {
+    if (reducedMotion()) return;
+    const on = stage(page.current, layer.current);
+    let timer = 0, n = 0, live = true, rested = false;
+    const next = (after = 0) => { timer = setTimeout(async () => {
+      const s = sticker.state, ran = rested;
+      let tail = 0;
+      rested = s.met >= RUN;   // a whole rest after the run before the first
+      if (ran && rested && !s.busy && inFront(page.current)) for (let i = 0; i < LINKS.length; i++) { const [tiles, go, ms] = LINKS[(n + i) % LINKS.length]; if (on.sees(...tiles)) { n += i + 1; tail = ms; await go(on); break; } }
+      if (live) next(tail);
+    }, after + 3800 + Math.random() * 2000); };
+    next();
+    return () => { live = false; clearTimeout(timer); on.clear(); };
+  }, []);
+}
+
 /* ---------- the Home ---------- */
 
 function TopCard() {
-  const s = sticker.state, coins = useCount(s.coins, { ms: 900, run: s.run }), cash = useCount(s.cash, { ms: 700, run: s.run });
+  const s = sticker.state, all = s.met >= RUN, coins = useCount(s.coins - (s.met < 3 ? RUN_PAY : 0), { ms: 900, run: s.run }), cash = useCount(Math.max(0, s.cash - (all ? 0 : RUN_CASH)), { ms: 700, run: s.run });
   return html`<div class="sk-top">
-    <span class="co" data-sk="coins"><${Pic} n="coin" w=${104} /><span><b>${fmt.coins(coins)}</b><small>Game coins</small></span></span>
-    <span class="cv" aria-label="Converts in 2 hours 25 minutes"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="57" /><circle cx="66" cy="66" r="57" pathLength="100" stroke-dasharray="62 100" /></svg><b>2h 25</b></span>
-    <${Key} class="cash" sk="cash" onClick=${() => sticker.open("cash")}><b>${fmt.cash(cash)}</b><small>Cash out</small><//>
+    <span class="co" data-sk="coins"><span data-at="coins" class="nod"><${Pic} n="coin" w=${104} /></span><span><b>${fmt.coins(coins)}</b><small>Game coins</small></span></span>
+    <span class="cv" data-at="ring" aria-label="Converts in 2 hours 25 minutes"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="57" /><circle cx="66" cy="66" r="57" pathLength="100" stroke-dasharray="62 100" /></svg><b>2h 25</b></span>
+    <span data-at="cash" class="nod"><${Key} class="cash" sk="cash" onClick=${() => sticker.open("cash")}><b>${fmt.cash(cash)}</b><small>Cash out</small><//></span>
   </div>`;
 }
 
 const DAYS = [null, null, "bill", "coin", "coin", "coin", "bill"];
 function Streak({ s }) {
-  return html`<${Tile} class="streak">
-    <${Pic} n="flame" w=${128} class="hop fire" />
+  return html`<${Tile} class="streak w6">
+    <span class="fire hop"><span data-at="flame" class="flare"><${Pic} n="flame" w=${128} /></span></span>
     <h2>Day ${s.day ? 2 : 1} streak</h2><p>Reach the target every day</p><${Chip} tone="gold">23h 45m<//>
-    <ol>${DAYS.map((pic, i) => html`<li class=${i === 0 || (i === 1 && s.day) ? "done" : i === 1 ? "now" : ""}>
-      ${i === 1 && !s.day ? html`<${Key} tone="gold" class="mo-highlight" sk="claim" onClick=${() => sticker.open("day")}>Claim<//>`
-        : html`<span class="day" key=${"d" + (i === 1 && s.day)}>${i < 2 ? html`<${Check} />` : html`<${Pic} n=${pic} w=${pic === "bill" ? 88 : 68} look="flat" />`}</span>`}<small>${i + 1}</small></li>`)}</ol>
+    <ol>${DAYS.map((pic, i) => { const done = i === 0 ? s.met >= 2 : i === 1 && s.day; return html`<li class=${done ? "done" : i === 1 ? "now" : ""}>
+      ${i === 1 && !s.day ? html`<${Key} tone="gold" class=${s.met >= RUN ? "mo-highlight" : ""} sk="claim" onClick=${() => sticker.open("day")}>Claim<//>`
+        : html`<span class="day" key=${"d" + done}>${done ? html`<${Check} />` : html`<${Pic} n=${pic || "coin"} w=${pic === "bill" ? 88 : 68} look="flat" />`}</span>`}<small>${i + 1}</small></li>`; })}</ol>
   <//>`;
 }
 
 function Ticket() {
   const [copied, copy] = useState(0), el = useRef(null);
   const tap = () => { copy(2); again(el.current, "tug"); try { navigator.clipboard.writeText(MY_CODE).catch(() => {}); } catch (e) {} setTimeout(() => copy(0), 2200); };
-  return html`<${Tile} class="ticket" sk="ticket"><span ref=${el} class="tk">
+  return html`<${Tile} class="ticket w6" sk="ticket"><span ref=${el} class="tk">
     <span class="hd"><h2>Invite a friend</h2><b>${"$20"}</b><p>Per friend, paid in cash as they play</p></span>
     <span class="st"><svg class="bars" viewBox="0 0 330 92" preserveAspectRatio="none" aria-hidden="true"><path d=${[0, 14, 22, 42, 56, 64, 84, 96, 104, 124, 138, 150, 158, 178, 192, 206, 214, 234, 246, 260, 268, 288, 302, 314, 324].map((x, i) => `M${x} 0h${[8, 4, 12, 5, 4, 14, 6, 4, 12, 8, 4][i % 11]}v92h-${[8, 4, 12, 5, 4, 14, 6, 4, 12, 8, 4][i % 11]}z`).join("")} /></svg>
       <${Key} tone="white" onClick=${tap}><${Roll} value=${copied ? "Copied" : MY_CODE} /><//></span></span>
@@ -157,7 +266,21 @@ function Ticket() {
   <//>`;
 }
 
-const PLAY = [["domino", "Domino Legends", 3], ["dice", "Yatzy", 2], ["blocks", "Block Blitz", 2], ["tubes", "Water Sort", 1]];
+/* the games, each a small scene of its own: dominoes that fall, dice that roll, a row that clears (the rows change places), a tube that pours */
+const Rows = () => {
+  const el = useRef(null), [order, set] = useState([0, 1, 2]), [out, setOut] = useState(false);
+  useEffect(() => { el.current.act = () => { setOut(true); setTimeout(() => { setOut(false); set((o) => [o[2], o[0], o[1]]); }, 320); }; }, []);
+  return html`<span ref=${el} data-at="blocks" class="sc rows3">${[0, 1, 2].map((r) => { const y = order.indexOf(r); return html`<span key=${r} class=${"rw" + (out && y === 2 ? " out" : "") + (y === 0 ? " top" : "")} style=${`--y:${y}`}><${Pic} n=${"row" + r} look="flat" /></span>`; })}</span>`;
+};
+const SCENES = {
+  domino: () => html`<span data-at="domino" class="sc bones">${["bone", "boneGold", "bone"].map((n, i) => html`<${Pic} n=${n} w=${84} style=${`--i:${i}`} />`)}</span>`,
+  dice: () => html`<span data-at="dice" class="sc dies"><${Pic} n="die" w=${134} /><${Pic} n="dieGold" w=${134} /></span>`,
+  blocks: Rows,
+  tubes: () => html`<span data-at="tubes" class="sc tubes">${[0, 1, 2].map((i) => html`<${Pic} n=${"tube" + i} w=${84} />`)}<i></i></span>`,
+};
+const PLAY = { domino: ["Domino Legends", "w2"], dice: ["Yatzy", "w2"], blocks: ["Block Blitz", "w3"], tubes: ["Water Sort", "w3"] };
+const Game = ({ id, play }) => html`<${Tile} class=${"game " + PLAY[id][1]} sk=${"play-" + id} onClick=${() => play(id)} label=${`Play ${PLAY[id][0]}`}><h3>${PLAY[id][0]}</h3><span class="hop"><${SCENES[id]} /></span>${PLAY[id][1] === "w3" && html`<${Coins} n=${PLAY_PAY} />`}<//>`;
+
 const TABS = [["home", "Home"], ["cashout", "Cash out"], ["events", "Events"], ["leaders", "Leaders"], ["profile", "Profile"]];
 
 function Tabs({ nav }) {
@@ -175,37 +298,50 @@ function Tabs({ nav }) {
 
 export function StickerHome({ nav }) {
   useStore(sticker);
-  const s = sticker.state, page = useRef(null), foot = useRef(null), done = s.tasks.filter(Boolean).length;
-  // the head's foot goes under the top card once the head has scrolled by
-  useEffect(() => watch(foot.current, (on) => page.current && page.current.classList.toggle("stuck", !on), false, 0), []);
+  const s = sticker.state, page = useRef(null), layer = useRef(null), top = useRef(null);
+  const tasks = s.tasks.map((t, i) => t && (i !== 2 || s.met >= 1)), done = tasks.filter(Boolean).length, double = s.double - (s.met < 3 ? RUN_PAY : 0), full = double >= TARGET;
+  useRun(page, layer); useLinks(page, layer);
+  // a line under the top card once the page has gone under it
+  useEffect(() => watch(top.current, (on) => page.current && page.current.classList.toggle("stuck", !on), false, 0), []);
+  // a game: its scene plays, and what it pays goes to the target, or to the balance when the target is out of sight
+  const play = async (id) => {
+    if (s.busy) return;
+    const on = stage(page.current, layer.current);
+    if (s.met < RUN) { on.clear(); sticker.meet(RUN); }
+    const to = on.sees("target") && !full ? "target" : "coins";
+    sticker.busy(true); on.act(id);
+    await wait(reducedMotion() ? 0 : 520);
+    await on.toss("coin", on.at(id, id === "domino" ? .36 : 0, -.1), on.at(to), { from: .3 });
+    on.act(to); sticker.land({ coins: PLAY_PAY, what: PLAY[id][0].toUpperCase() }); sticker.busy(false);
+  };
+  const open = (name, what) => () => { const e = page.current.querySelector(`[data-at="${name}"]`); if (e && !reducedMotion()) again(e, "go"); soon(what)(); };
   return html`<section class="screen sk" aria-label="Home">
     <div class="sk-page scroll" ref=${page}>
-      <header class="sk-bar-top" style=${`--crest:url("${crest()}")`}><${TopCard} /></header>
-      <div class="sk-head" style=${`--doodles:url("${doodles()}")`}>
-        <${Tile} class="double" onClick=${soon("Double Your Coins!")} label="Double Your Coins: 200k of 400k">
-          <${Pic} n="target" w=${236} class="hop aim" /><span class="wd"><h2>Double Your Coins!</h2><${Bar} at=${200} of=${400} w=${500} h=${64}>200k / 400k<//></span><b class="x2 hop">2x</b>
-        <//>
-        <${Streak} s=${s} />
-        <img class="waves" src=${waves()} alt="" draggable="false" ref=${foot} />
-      </div>
+      <i class="sk-start" ref=${top}></i>
+      <header class="sk-bar-top"><${TopCard} /></header>
       <div class="sk-board">
-        <${Tile} class="event" sk="event" onClick=${() => nav.go("/sticker/trove")} label="Win the $4,000 Prize: open the event" style=${`--scene:url("${forest(1016, 600)}")`}>
-          <span class="wd"><small>Win the</small><b>${"$4,000"}</b><small>Prize</small></span><${Flaps} />
-          <span class="cast hop"><${Fox} w=${608} /></span><${Pic} n="gems" w=${190} class="hop pile" />
+        <${Tile} class="says w4" onClick=${() => nav.go("/sticker/trove")} label="The event's time: open the event"><${Board} say=${s.say} /><//>
+        <${Tile} class="alerts w2" sk="alerts" onClick=${() => sticker.open("alerts")} label=${s.alerts ? "Alerts are on" : "Turn on alerts: +$0.50"}>
+          <h3>${s.alerts ? "Alerts are on" : "Turn on alerts"}</h3><span class=${"sk-tog" + (s.alerts ? " on" : "")}><i><${Bell} w=${80} look="flat" led /></i></span>
         <//>
-        <${Tile} class="tasks half" sk="tasks" onClick=${() => sticker.open("tasks")} label=${`Bonus Tasks: ${done} of 5 done`}>
-          <h2>Bonus Tasks</h2><${Pic} n="list" w=${262} class="hop" /><span class="dots">${s.tasks.map((t) => html`<i class=${t ? "on" : ""}>${t && html`<${Check} />`}</i>`)}</span>
+        <${Tile} class="event w4" sk="event" onClick=${() => nav.go("/sticker/trove")} label="Win the $4,000 Prize: open the event" style=${`--scene:url("${forest(671, 600)}")`}>
+          <span class="wd"><small>Win the</small><b>${"$4,000"}</b><small>Prize</small></span><span class="cast hop"><${Fox} w=${540} led /></span>
         <//>
-        <${Tile} class="cashr half" onClick=${soon("Cash Rewards")} label="Cash Rewards"><h2>Cash Rewards</h2><${Pic} n="safe" w=${370} class="hop" /><//>
+        <${Tile} class=${"double w2" + (full ? " full" : "")} onClick=${open("target", "Double Your Coins!")} label=${`Double Your Coins: ${fmt.short(double)} of 400K`}>
+          <h3>Double Your Coins!</h3><span class="hop aim"><span data-at="target" class="hit"><${Pic} n="target" w=${138} /></span></span><b class="x2" key=${"x" + full}>2x</b>
+          <${Bar} at=${double} of=${TARGET} w=${273} h=${28} /><small>${fmt.short(double)}</small>
+        <//>
+        <${Tile} class="cashr w2" onClick=${open("safe", "Cash Rewards")} label="Cash Rewards"><h3>Cash Rewards</h3><span class="hop"><span data-at="safe" class="safe"><${Pic} n="safeBox" w=${244} /><${Pic} n="safeDoor" w=${244} class="door" /></span></span><//>
+        <${Streak} s=${s} />
+        <${Tile} class="tasks w4" sk="tasks" onClick=${() => sticker.open("tasks")} label=${`Bonus Tasks: ${done} of 5 done`}>
+          <h2>Bonus Tasks</h2><${Chip}><${Roll} value=${String(done)} /> of 5<//>
+          <ul>${TASKS.map((t, i) => html`<li><${Pic} n=${t.game} w=${64} look="flat" /><b>${t.title}</b><i data-at=${"task" + i} class=${"tick" + (tasks[i] ? " on" : "")}>${tasks[i] && html`<${Check} />`}</i></li>`)}</ul>
+        <//>
+        <${Game} id="domino" play=${play} /><${Game} id="dice" play=${play} />
         <${Ticket} />
-        <${Tile} class="alerts" sk="alerts" onClick=${() => sticker.open("alerts")} label=${s.alerts ? "Alerts are on" : "Turn on alerts: +$0.50"}>
-          <span class="wd"><h2>${s.alerts ? "Alerts are on" : "Turn on alerts"}</h2><p>${s.alerts ? "We’ll ring when there’s cash" : "Never miss a cash reward"}</p></span>
-          <span class=${"sk-tog" + (s.alerts ? " on" : "")}><i><${Bell} w=${92} look="flat" /></i></span>
-        <//>
-        <h2 class="hd">Keep playing</h2>
-        ${PLAY.map(([id, name, n]) => html`<${Tile} class="game half" onClick=${soon(name)} label=${name}><${Pic} n=${id} w=${214} class="hop" /><h3>${name}</h3>
-          <span class="speed">${[0, 1, 2].map((i) => html`<${Pic} n="coin" w=${46} look="flat" class=${i < n ? "" : "off"} />`)}</span><//>`)}
+        <${Game} id="blocks" play=${play} /><${Game} id="tubes" play=${play} />
       </div>
+      <div class="sk-air" ref=${layer} aria-hidden="true"></div>
     </div>
     <${Tabs} nav=${nav} />
     <${Popups} nav=${nav} of=${["day", "tasks", "alerts", "cash"]} />
@@ -352,6 +488,7 @@ function stickerStory() {
     if (q("box") || q("game-domino")) return e.in ? "done" : e.gems >= GOAL ? null : q("box") || q("game-domino");
     if (s.place === "home" || s.place === "event" || s.place === "in") {
       if (e.in) return "done";
+      if (s.met < RUN) return null;   // the coin's run
       if (!s.day) return q("claim");
       if (!s.paid) return q("tasks");
       if (!s.alerts) return q("alerts");

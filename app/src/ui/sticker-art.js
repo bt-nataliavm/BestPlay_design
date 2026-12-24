@@ -12,12 +12,14 @@
    canvas, so laid one over the other they fit. */
 import { html } from "../../vendor/htm-preact.js";
 
+const OUT = 5, DIE = 9, PAD = 16;   // the ink's width, the white edge's, and the room round the drawing for both
+
 let palette = null;
 function colours() {
   if (palette) return palette;
   const css = getComputedStyle(document.documentElement), get = (n) => css.getPropertyValue("--p-" + n).trim();
   palette = {};
-  for (const n of ["white", "grey-50", "purple-800", "green-500", "navy-600", "blue-150", "blue-350", "blue-550", "cyan-450", "teal-600", "teal-700", "green-150", "green-200", "green-450", "green-600", "yellow-50", "yellow-100", "yellow-200", "amber-200", "amber-400", "amber-600", "orange-450", "red-300", "red-500", "pink-500", "purple-500", "purple-600"]) palette[n.replace("-", "")] = get(n);
+  for (const n of ["white", "purple-800", "green-500", "navy-600", "blue-150", "blue-350", "blue-550", "cyan-450", "teal-600", "teal-700", "green-150", "green-200", "green-450", "green-600", "yellow-50", "yellow-100", "yellow-200", "amber-200", "amber-400", "amber-600", "orange-450", "red-300", "red-500", "pink-500", "purple-500", "purple-600"]) palette[n.replace("-", "")] = get(n);
   return palette;
 }
 
@@ -35,6 +37,8 @@ const gemArt = (c, x = 100, y = 85, s = 1) => `<g transform="translate(${x} ${y}
   <path d="M-32-34H32L54-14V14L32 34H-32L-54 14V-14z" fill="${c.green200}"/><path d="M-32-34H8L-30 34H-32L-54 14V-14z" fill="${c.white}" opacity=".42"/></g></g>`;
 const clover = (c, x, y, s, col) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${col}" stroke="none"><circle cx="0" cy="-16" r="14"/><circle cx="-15" cy="6" r="14"/><circle cx="15" cy="6" r="14"/><path d="M-3 0h6l5 34h-9z"/></g>`;
 const pips = (xs, r, col) => xs.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="none"/>`).join("");
+const cubes = (c, cols) => cols.map((col, i) => `<rect x="${4 + i * 54}" y="4" width="50" height="50" rx="12" fill="${col}" stroke-width="4"/><path d="M${17 + i * 54} 17h14" stroke="${c.white}" stroke-width="5"/>`).join("");
+const tube = (c, fills) => `<path d="M12 12V118A20 20 0 0 0 52 118V12z" fill="${c.white}"/><g stroke="none">${fills.map((col, i) => i ? `<path d="M15 ${134 - (i + 1) * 32}h34v32h-34z" fill="${col}"/>` : `<path d="M15 102h34v16A17 17 0 0 1 15 118z" fill="${col}"/>`).join("")}</g><path d="M12 12V118A20 20 0 0 0 52 118V12" fill="none"/><path d="M6 12h52" stroke-width="8"/>`;
 const tileBg = (col) => `<rect x="6" y="6" width="188" height="188" rx="46" fill="${col}"/>`;
 
 /* the fox, after the app's own (assets/trove/fox-sack.webp): white eyes with warm brown irises, strong brows, big dark-tipped ears, a crooked
@@ -46,12 +50,12 @@ const foxFace = (c) => `<path d="M120 40C166 40 200 68 207 106 210 122 219 131 2
   <path d="M106 147Q120 139 134 147 135 158 120 164 105 158 106 147z" fill="${c.navy600}" stroke-width="4"/><path d="M111 149Q116 146 121 147" fill="none" stroke="${c.white}" stroke-width="4"/>`;
 const foxWhites = (c) => `<g fill="${c.white}" stroke="none"><ellipse cx="83" cy="117" rx="18" ry="21"/><ellipse cx="157" cy="117" rx="18" ry="21"/></g>`;
 const foxIris = (c) => `<g stroke="none">${[86, 154].map((x) => `<ellipse cx="${x}" cy="117" rx="15" ry="19" fill="${c.amber600}"/><ellipse cx="${x}" cy="116" rx="11" ry="15" fill="${c.navy600}"/><circle cx="${x + 5}" cy="109" r="6" fill="${c.white}"/><circle cx="${x - 5}" cy="125" r="3" fill="${c.white}"/>`).join("")}</g>`;
-const foxLids = () => `<path d="M63 114C65 98 74 93 84 93 95 93 102 101 103 113M177 114C175 98 166 93 156 93 145 93 138 101 137 113" fill="none" stroke-width="8"/>`;
-const foxShut = () => `<path d="M64 117Q83 133 102 117M138 117Q157 133 176 117" fill="none" stroke-width="8"/>`;
-const foxHappy = () => `<path d="M64 121Q83 97 102 121M138 121Q157 97 176 121" fill="none" stroke-width="9"/>`;
-const foxBrows = () => `<path d="M64 87Q78 74 95 81M176 87Q162 74 145 81" fill="none" stroke-width="10"/>`;
-const foxSmile = () => `<path d="M120 164V168M92 165Q102 182 120 170 138 182 148 165" fill="none" stroke-width="6.500"/>`;
-const foxLaugh = (c) => `<path d="M90 166Q105 172 120 168 135 172 150 166 150 196 120 196 90 196 90 166z" fill="${c.navy600}" stroke-width="6"/><path d="M103 188Q120 176 137 188 131 194 120 194 109 194 103 188z" fill="${c.red500}" stroke="none"/>`;
+const foxLids = () => `<path d="M63 114C65 98 74 93 84 93 95 93 102 101 103 113M177 114C175 98 166 93 156 93 145 93 138 101 137 113" fill="none" stroke-width="6.500"/>`;
+const foxShut = () => `<path d="M64 117Q83 133 102 117M138 117Q157 133 176 117" fill="none" stroke-width="6.500"/>`;
+const foxHappy = () => `<path d="M64 121Q83 97 102 121M138 121Q157 97 176 121" fill="none" stroke-width="7"/>`;
+const foxBrows = () => `<path d="M64 87Q78 74 95 81M176 87Q162 74 145 81" fill="none" stroke-width="8"/>`;
+const foxSmile = () => `<path d="M120 164V168M92 165Q102 182 120 170 138 182 148 165" fill="none" stroke-width="5.500"/>`;
+const foxLaugh = (c) => `<path d="M90 166Q105 172 120 168 135 172 150 166 150 196 120 196 90 196 90 166z" fill="${c.navy600}" stroke-width="5"/><path d="M103 188Q120 176 137 188 131 194 120 194 109 194 103 188z" fill="${c.red500}" stroke="none"/>`;
 const foxTuft = (c) => `<path d="M98 48Q100 26 116 30 122 12 138 20 134 32 142 48z" fill="${c.amber400}"/>`;
 const foxHat = (c) => `<g transform="rotate(-8 114 50) translate(0 -9)"><path d="M72 48L78-14Q112-27 148-16L156 48z" fill="${c.green450}"/><path d="M73 32L75 12Q114 23 152 10L155 32Q114 45 73 32z" fill="${c.navy600}" stroke="none"/>
   <rect x="99" y="11" width="30" height="30" rx="6" fill="${c.yellow200}"/><rect x="108" y="20" width="12" height="12" rx="2" fill="${c.navy600}" stroke="none"/><path d="M50 46Q114 72 178 44 189 58 174 65 114 88 57 67 42 60 50 46z" fill="${c.green450}"/></g>`;
@@ -74,9 +78,10 @@ const ART = {
     <g stroke="none">${[84, 126, 168].map((y, i) => `<circle cx="62" cy="${y}" r="13" fill="${i < 2 ? c.green500 : c.blue150}"/><rect x="86" y="${y - 6}" width="${[60, 48, 56][i]}" height="12" rx="6" fill="${c.blue150}"/>`).join("")}</g>
     <path d="M56 84l5 5 8-9M56 126l5 5 8-9" fill="none" stroke="${c.white}" stroke-width="5"/><path d="M66 44V34Q66 24 76 24H82Q84 8 100 8 116 8 118 24H124Q134 24 134 34V44Q134 54 124 54H76Q66 54 66 44z" fill="${c.yellow200}"/>
     <g transform="translate(166 160) rotate(28)"><path d="M-15-86H15V44L0 74-15 44z" fill="${c.orange450}"/><path d="M-15 44H15L0 74z" fill="${c.yellow50}"/><path d="M-15-86H15V-64H-15z" fill="${c.red300}"/></g>`],
-  safe: [260, 240, (c) => billArt(c, 84, 46, -22, .62) + billArt(c, 176, 44, 18, .62) + `<path d="M52 214v18M208 214v18" stroke-width="18"/><rect x="18" y="52" width="224" height="168" rx="30" fill="${c.green500}"/><rect x="42" y="74" width="176" height="124" rx="16" fill="${c.green450}"/>
-    <path d="M42 100V90Q42 74 58 74H202Q218 74 218 90V100z" fill="${c.green150}" stroke="none"/><rect x="42" y="74" width="176" height="124" rx="16" fill="none"/><circle cx="118" cy="138" r="36" fill="${c.white}"/><circle cx="118" cy="138" r="13" fill="${c.yellow200}"/>
-    <path d="M118 112v-6M118 170v-6M92 138h-6M150 138h-6" stroke-width="6"/><path d="M184 116v44" stroke-width="15"/>`],
+  // the safe: the box with what is in it, and its door on the left hinge
+  safeBox: [260, 240, (c) => billArt(c, 84, 46, -22, .62) + billArt(c, 176, 44, 18, .62) + `<path d="M52 214v18M208 214v18" stroke-width="14"/><rect x="18" y="52" width="224" height="168" rx="30" fill="${c.green500}"/><rect x="42" y="74" width="176" height="124" rx="16" fill="${c.teal700}"/>` + [176, 164, 152].map((y) => billArt(c, 130, y, 0, .58)).join("")],
+  safeDoor: [260, 240, (c) => `<rect x="42" y="74" width="176" height="124" rx="16" fill="${c.green450}"/><path d="M45 100V90Q45 77 58 77H202Q215 77 215 90V100z" fill="${c.green150}" stroke="none"/><circle cx="118" cy="138" r="36" fill="${c.white}"/><circle cx="118" cy="138" r="13" fill="${c.yellow200}"/>
+    <path d="M118 112v-6M118 170v-6M92 138h-6M150 138h-6"/><path d="M184 118v40" stroke-width="11"/>`],
 
   bell: [200, 220, (c) => `<circle cx="100" cy="188" r="20" fill="${c.orange450}"/><path d="M100 24C142 24 160 56 160 94 160 134 172 144 182 158 188 168 182 178 170 178H30C18 178 12 168 18 158 28 144 40 134 40 94 40 56 58 24 100 24z" fill="${c.yellow200}"/>
     <path d="M128 34C150 48 157 70 157 94 157 134 168 146 177 160 180 168 176 174 168 174H132C146 150 144 74 128 34z" fill="${c.amber200}" stroke="none"/><path d="M66 74Q72 52 88 46" fill="none" stroke="${c.white}" stroke-width="10"/><circle cx="100" cy="20" r="13" fill="${c.amber200}"/>`],
@@ -103,6 +108,13 @@ const ART = {
   tubes: [200, 200, (c) => tileBg(c.purple600) + [[48, [c.red500, c.yellow200]], [100, [c.green450, c.cyan450, c.red500]], [152, [c.yellow200]]].map(([x, w], k) => {
     const h = 26, y0 = 156;
     return `<path d="M${x - 17} 44V${y0 - 8}A17 17 0 0 0 ${x + 17} ${y0 - 8}V44z" fill="${c.white}"/><g stroke="none">${w.map((col, i) => i ? `<path d="M${x - 13} ${y0 - 4 - (i + 1) * h}h26v${h}h-26z" fill="${col}"/>` : `<path d="M${x - 13} ${y0 - 4 - h}h26v${h - 5}A13 13 0 0 1 ${x - 13} ${y0 - 9}z" fill="${col}"/>`).join("")}</g><path d="M${x - 22} 44h44" stroke-width="10"/>`; }).join("")],
+  // and what the games' tiles are made of: a domino that falls, dice that roll, rows that clear, tubes that pour
+  bone: [76, 136, (c) => `<rect x="6" y="6" width="64" height="124" rx="14" fill="${c.white}"/><path d="M18 68H58" stroke-width="4"/>${pips([[25, 24], [51, 50], [38, 37], [25, 86], [51, 112], [25, 112], [51, 86]], 6, c.navy600)}`],
+  boneGold: [76, 136, (c) => `<rect x="6" y="6" width="64" height="124" rx="14" fill="${c.yellow200}"/><path d="M18 68H58" stroke-width="4"/>${pips([[25, 37], [51, 37], [38, 99], [25, 113], [51, 85]], 6, c.navy600)}`],
+  die: [96, 96, (c) => `<rect x="6" y="6" width="84" height="84" rx="22" fill="${c.white}"/>${pips([[29, 29], [67, 67], [48, 48], [29, 67], [67, 29]], 8, c.red500)}`],
+  dieGold: [96, 96, (c) => `<rect x="6" y="6" width="84" height="84" rx="22" fill="${c.yellow200}"/>${pips([[29, 29], [67, 67], [48, 48]], 8, c.navy600)}`],
+  row0: [168, 56, (c) => cubes(c, [c.red500, c.yellow200, c.yellow200])], row1: [168, 56, (c) => cubes(c, [c.green450, c.green450, c.yellow200])], row2: [168, 56, (c) => cubes(c, [c.purple500, c.orange450, c.orange450])],
+  tube0: [64, 150, (c) => tube(c, [c.red500, c.yellow200])], tube1: [64, 150, (c) => tube(c, [c.yellow200])], tube2: [64, 150, (c) => tube(c, [c.green450, c.purple500, c.red500])],
   dots: [200, 200, (c) => tileBg(c.teal700) + `<g fill="none" stroke-width="15"><path d="M52 52V148H100V100H148" stroke="${c.green450}"/><path d="M100 52H148" stroke="${c.yellow200}"/></g>
     <g stroke="none"><circle cx="52" cy="52" r="16" fill="${c.green450}"/><circle cx="148" cy="100" r="16" fill="${c.green450}"/><circle cx="100" cy="52" r="16" fill="${c.yellow200}"/><circle cx="148" cy="52" r="16" fill="${c.yellow200}"/><circle cx="148" cy="148" r="16" fill="${c.red500}"/></g>`],
 
@@ -120,8 +132,19 @@ const ART = {
     <path d="M254 312C232 306 208 316 208 334 208 354 238 360 264 346z" fill="${c.amber400}"/><path d="M212 326H224M213 341H226" fill="none" stroke-width="5"/><rect x="-10" y="-22" width="19" height="44" rx="8" transform="translate(259 328) rotate(-25)" fill="${c.white}"/>`, true),
 };
 
+/* the fox's parts, each cut to its own box of his canvas [x, y, width, height] so the phone moves small pictures, and the joint it turns
+   about [x, y] */
+const CUT = {
+  fxTail: [[315, 235, 204, 211], [344, 408]], fxArm: [[289, 228, 123, 163], [326, 266]], fxPaw: [[325, 325, 106, 113], [370, 350]], fxBody: [[198, 209, 172, 242], [284, 430]],
+  fxEarL: [[172, 26, 113, 129], [236, 114]], fxEarR: [[283, 26, 113, 129], [332, 114]], fxFace: [[158, 59, 252, 199], [284, 228]], fxHat: [[185, -20, 178, 152], [278, 84]],
+  fxWhites: [[223, 124, 122, 54], [284, 150]], fxIris: [[223, 124, 122, 54], [284, 150]], fxLids: [[221, 118, 126, 38], [284, 150]], fxShut: [[222, 143, 124, 24], [284, 150]], fxHappy: [[222, 135, 124, 28], [284, 150]],
+  fxBrows: [[222, 104, 124, 25], [284, 116]], fxSmile: [[250, 190, 68, 27], [284, 202]], fxLaugh: [[248, 192, 72, 46], [284, 202]], fxSack: [[1, 189, 242, 257], [120, 429]], fxHug: [[152, 268, 130, 94], [284, 430]],
+};
+const pc = (n) => n.toFixed(2) + "%";
+/** where a part of the fox goes on his canvas (522 x 468, its edges' room included), and its joint */
+export const cut = (name) => { const [[x, y, w, h], [jx, jy]] = CUT[name]; return `left:${pc((x + PAD) / 5.22)};top:${pc((y + PAD) / 4.68)};width:${pc(w / 5.22)};height:${pc(h / 4.68)};transform-origin:${pc((jx - x) / w * 100)} ${pc((jy - y) / h * 100)};`; };
+
 /* ---------- from a drawing to a picture ---------- */
-const OUT = 7, DIE = 11, PAD = 16;   // the ink's width, the white edge's, and the room round the drawing for both
 const made = {};
 
 /** a picture's address (a data: URI, made once). look: "" the sticker (the ink, over its white edge and shadow), "flat" the ink alone, cut
@@ -132,8 +155,8 @@ export function src(name, look = "") {
   const c = colours(), [w, h, draw, bare] = ART[name], art = draw(c), flat = look === "flat", pad = flat ? OUT / 2 : PAD;
   const edge = !bare && (look === "" || look === "edge"), ink = look !== "edge";
   const all = (col) => `{fill:${col}!important;stroke:${col}!important;stroke-width:${OUT + DIE * 2}!important;opacity:1}`;
-  const W = w + pad * 2, H = h + pad * 2 + (flat ? 0 : 6);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${W} ${H}" width="${W}" height="${H}"><style>svg>g{stroke:${c.navy600};stroke-width:${OUT};stroke-linejoin:round;stroke-linecap:round}${edge ? `.d *${all(c.white)}.s *${all(c.navy600)}` : ""}</style>`
+  const [X, Y, W, H] = CUT[name] ? CUT[name][0] : [-pad, -pad, w + pad * 2, h + pad * 2 + (flat ? 0 : 6)];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X} ${Y} ${W} ${H}" width="${W}" height="${H}"><style>svg>g{stroke:${c.navy600};stroke-width:${OUT};stroke-linejoin:round;stroke-linecap:round}${edge ? `.d *${all(c.white)}.s *${all(c.navy600)}` : ""}</style>`
     + (edge ? `<g class="s" transform="translate(0 6)" opacity=".16">${art}</g><g class="d">${art}</g>` : "") + (ink ? `<g>${art}</g>` : "") + "</svg>";
   made[id] = { src: "data:image/svg+xml," + encodeURIComponent(svg), w: W, h: H };
   return made[id].src;
@@ -153,39 +176,18 @@ export function Parts({ of, w, class: cls = "", ...rest }) {
 
 export const NAMES = Object.keys(ART);
 
-/* ---------- the two places: the Home's violet head with its waves, and the event's forest ----------
-   One SVG each, no outline: a flat ground for the stickers. */
+/* ---------- the event's forest ----------
+   One SVG, no outline: a flat ground for the stickers. */
 const scene = (w, h, body, fit = "xMidYMax slice") => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${fit}">${body}</svg>`);
 const places = {};
 
-/** the games drawn faint on the head's violet, as today's head has them: a tile that repeats */
-export const doodles = () => places.doodles ||= (() => {
-  const c = colours();
-  return scene(360, 300, `<g fill="none" stroke="${c.white}" stroke-opacity=".13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <g transform="translate(74 66) rotate(-12)"><rect x="-46" y="-26" width="92" height="54" rx="26"/><path d="M-24-8v18M-33 1h18M18-4h.1M30 6h.1"/></g><g transform="translate(262 60) rotate(14)"><rect x="-27" y="-27" width="54" height="54" rx="13"/><path d="M-11-11h.1M11 11h.1M0 0h.1"/></g>
-    <g transform="translate(166 158) rotate(9)"><rect x="-21" y="-38" width="42" height="76" rx="9"/><path d="M-21 0h42M-8-20h.1M8-20h.1M0 19h.1"/></g><path d="M306 176l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z"/>
-    <circle cx="64" cy="222" r="30"/><path d="M73 213a13 13 0 1 0 0 18"/><path d="M214 246h28v-22h24v44h-52z"/></g>`);
-})();
-
-/** the foot of the head: two swells, then the page */
-export const waves = () => places.waves ||= (() => {
-  const c = colours();
-  return scene(1080, 150, `<path d="M0 62C150 6 300 6 470 54S800 116 1080 34V150H0z" fill="${c.purple600}"/><path d="M0 98C190 44 350 54 540 94S880 134 1080 76V150H0z" fill="${c.purple500}"/><path d="M0 128C210 88 400 92 580 124S900 150 1080 112V150H0z" fill="${c.grey50}"/>`, "none");
-})();
-
-/** the same foot under the head once the page scrolls beneath it: nothing under the swells */
-export const crest = () => places.crest ||= (() => {
-  const c = colours();
-  return scene(1080, 60, `<path d="M0 0H1080V26C880 62 700 20 520 40S180 62 0 34z" fill="${c.purple600}"/><path d="M0 0H1080V14C880 46 700 6 520 26S180 46 0 20z" fill="${c.purple800}"/>`, "none");
-})();
-
 const pine = (x, y, s, col) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-150L52-66H28L70 0H-70L-28-66H-52z" fill="${col}"/>`;
-/** the forest: the sky, two rows of pines, two hills; w by h (the tile on the Home, the page's head). foot: the page's own green rises into it */
+/** the forest: the sky, two rows of pines, two hills; w by h (the tile on the Home, the page's head). foot: the page's white rises into it */
 export const forest = (w, h, foot = false) => places[`f${w}x${h}`] ||= (() => {
   const c = colours(), far = [], near = [];
   for (let i = 0, x = -10; x < w + 60; i++, x += 118) far.push(pine(x, h * .74 + (i % 3) * 14, 1.25 + (i % 2) * .34, c.teal600));
   for (let i = 0, x = 50; x < w + 60; i++, x += 246) near.push(pine(x, h * .88 + (i % 2) * 18, 1.5 + (i % 2) * .4, c.green600));
   return scene(w, h, `<path d="M0 0H${w}V${h}H0z" fill="${c.teal700}"/><circle cx="${w * .7}" cy="${h * .5}" r="${h * .44}" fill="${c.teal600}"/><circle cx="${w * .7}" cy="${h * .5}" r="${h * .3}" fill="${c.green500}" opacity=".45"/>${far.join("")}
     <path d="M0 ${h * .76}C${w * .24} ${h * .64} ${w * .5} ${h * .7} ${w} ${h * .8}V${h}H0z" fill="${c.green600}"/>${near.join("")}<path d="M0 ${h * .9}C${w * .3} ${h * .78} ${w * .62} ${h * .82} ${w} ${h * .9}V${h}H0z" fill="${c.green500}"/>
-    <g fill="${c.teal600}">${[.08, .22, .39, .56, .9].map((k, i) => `<path transform="translate(${w * k} ${h * (.955 + (i % 2) * .02)})" d="M-16 0Q-16-15-20-20-8-18-5-6-4-20 0-26 4-20 5-6 8-18 20-20 16-15 16 0z"/>`).join("")}</g>${foot ? `<path d="M0 ${h - 56}C${w * .22} ${h - 104} ${w * .46} ${h - 24} ${w * .66} ${h - 46}S${w * .9} ${h - 96} ${w} ${h - 70}V${h}H0z" fill="${c.teal700}"/>` : ""}`);
+    <g fill="${c.teal600}">${[.08, .22, .39, .56, .9].map((k, i) => `<path transform="translate(${w * k} ${h * (.955 + (i % 2) * .02)})" d="M-16 0Q-16-15-20-20-8-18-5-6-4-20 0-26 4-20 5-6 8-18 20-20 16-15 16 0z"/>`).join("")}</g>${foot ? `<path d="M0 ${h - 56}C${w * .22} ${h - 104} ${w * .46} ${h - 24} ${w * .66} ${h - 46}S${w * .9} ${h - 96} ${w} ${h - 70}V${h}H0z" fill="${c.white}"/>` : ""}`);
 })();
