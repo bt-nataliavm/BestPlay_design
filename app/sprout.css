@@ -1,0 +1,22 @@
+/* Sprout, the buddy (ui/sprout.js) and the popup it plays in over the Home (screens/buddy.js, #/buddy).
+   The puppet: every part is a picture placed with Figma's numbers times --k (one unit of the Assembled Preview, in CSS pixels, set by
+   whoever draws it); each bone is a full-size box that turns about its own pivot, moved by the rig with transforms only. */
+/* Sprout is one layer for the compositor (its bones are not one each: some forty layers over the popup's blur cost frames) */
+.sp { position: relative; width: calc(163.6 * var(--k)); height: calc(232.6 * var(--k)); will-change: transform; }
+.sp-b { position: absolute; inset: 0; pointer-events: none; }
+.sp-p { position: absolute; display: block; max-width: none; pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+/* the face kit: one eye and one mouth of each kind, only the one in use seen (the rig lights it) */
+.sp-v { visibility: hidden; }
+.sp-v.on { visibility: visible; }
+/* the extras come in from nothing, when an act calls them */
+.sp [data-b^="s1-"], .sp [data-b^="s2-"], .sp [data-b^="s3-"], .sp [data-b^="bubble-"], .sp [data-b^="zzz-"] { opacity: 0; }
+
+/* the popup: the Home dimmed and blurred under it, as Tasks' (tasks.css), and Sprout standing in it. A tap on Sprout plays the next
+   animation; a tap beside it, or Escape, closes it. Sprout stands a little left of the middle, so Hungry's thought fits on its right. */
+.bd-pop { position: absolute; inset: 0; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.bd-pop:focus { outline: none; }
+.screen.bd { container-type: size; background: none; }
+.bd-sprout { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  --k: min(calc((50cqw - 6px) / 167.3), calc(56cqh / 300));
+  left: calc(50cqw - 97.7 * var(--k)); top: calc(64cqh - 232.6 * var(--k)); }
+.bd-sprout:focus-visible { outline: 2px solid var(--p-white); outline-offset: 6px; }

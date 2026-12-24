@@ -19,13 +19,15 @@ import { firstCashFeature } from "./screens/first-cash-ui.js";
 import { rouletteFeature } from "./screens/roulette-ui.js";
 import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer, referralFeature } from "./screens/referral-ui.js";
 import { Profile, HelpHome, AllQuestions, Answer, Chat, helpFeature, HELP_ROUTES, ANSWER_ROUTES, CHAT_ROUTES } from "./screens/help-ui.js";
+import { Buddy, buddyFeature } from "./screens/buddy.js";
 
 // Events and the Leaderboard open over the Home (its tabs), so back from either is the Home; the Treasure Trove opens over Events (its
 // August card) and over the Home (its popups' Go to Event), and its Previous rewards over it. Tasks (#/tasks) and the Money Safe (#/safe)
 // are popups over the Home (pop: core/nav.js), opened by the Mission Board's Best Maker and Cash Rewards on today's Home (their tiles on the new Home are in Figma only).
 // The referral program's pages are stacked as they are reached: Home, the invite hub, then a friend's page or the welcome bonus.
 // The Profile opens over the Home (its tab), Help over the Profile: the Help home, All questions over it, an answer over any of the three
-// (the Profile's Learn card opens one straight away), and the chat with Besty over any of those (screens/help-ui.js).
+// (the Profile's Learn card opens one straight away), and the chat with Besty over any of those (screens/help-ui.js). Sprout, the buddy
+// (#/buddy), is a popup over the Home, opened from the debug menu's Sprout group (screens/buddy.js).
 const routes = [
   { pattern: "/", screen: Home },
   { pattern: "/events", screen: Events },
@@ -36,6 +38,7 @@ const routes = [
   { pattern: "/leaders", screen: Leaders },
   { pattern: "/tasks", screen: Tasks, pop: true },
   { pattern: "/safe", screen: Safe, pop: true },
+  { pattern: "/buddy", screen: Buddy, pop: true },
   { pattern: "/referral", screen: ReferralHub },
   { pattern: "/referral/friend/:n", screen: ReferralPass },
   { pattern: "/referral/welcome", screen: ReferralWelcome },
@@ -62,7 +65,7 @@ render(html`<${ReferralLayer} nav=${nav} />`, rfHost);
 
 // Each feature puts its groups in the debug dashboard (core/debug.js) and keeps them up to date, next to its own screens; a flow the
 // website's web-app page runs also says how (core/embed.js). To add one: write its feature(nav) beside its screens and list it here.
-const flows = [homeFeature, firstCashFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature, helpFeature].map((feature) => feature(nav)).filter(Boolean);
+const flows = [homeFeature, firstCashFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature, helpFeature, buddyFeature].map((feature) => feature(nav)).filter(Boolean);
 
 holdFullScreen(document.getElementById("app"));
 startFit(document.getElementById("app"));   // a text too long for its box takes a smaller size of its scale
