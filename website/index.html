@@ -271,10 +271,11 @@ main { padding-top: 28px; }
     <a href="#trove" data-sub="trove">Treasure Trove</a>
     <a href="#help" data-sub="help">Help</a>
     <a href="#buddy" data-sub="buddy">Sprout</a>
+    <a href="#sticker" data-sub="sticker">Sticker look</a>
     <a href="#ticketfilm" data-sub="ticketfilm">Ticket film</a>
   </nav>
   <div class="protos-main">
-<!-- The onboarding with the first cash out, the cash out, the referral program, the Treasure Trove, the Help and Sprout are the web app itself (app/), framed in a phone with the app's own debug
+<!-- The onboarding with the first cash out, the cash out, the referral program, the Treasure Trove, the Help, Sprout and the Sticker look are the web app itself (app/), framed in a phone with the app's own debug
      menu and Play beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html). A section frames the flow it is named after
      (data-page="referral": ?flow=referral); tools/build.py checks it. Only the flow picked in the list is shown, and only its frame
      is in the page: the script below takes the others out (runFlows). -->
@@ -330,6 +331,15 @@ main { padding-top: 28px; }
       <p class="desc">The web app itself. Sprout, the first buddy, built from its sprite parts in Figma and brought to life: it breathes, blinks and looks around while it waits. Tap it (or press a mood beside the phone) for its five animations, the moods of its Figma States. Happy: a blink, a hop and a wave. Very Happy: a big jump with star eyes and sparkles, then a cheer. Hungry: the tummy rumbles, its hands go to it, a thought bubble pops up, then a long sigh. Sad: the leaves droop over its face, tears and sobs, a sniff, then it lifts its head, a little hopeful. Sleep: a yawn, heavy lids, a nod and a jerk awake, then asleep with the Zzz floating up, and it wakes with a stretch. Its leaves, arms, skirt and head follow through on springs, so every move overlaps and settles by itself. With reduced motion it shows each mood still.</p>
     </div>
     <iframe class="proto-frame" title="Sprout in the web app" src="prototype/webapp.html?flow=buddy" loading="lazy"></iframe>
+  </article>
+</section>
+<section class="page proto-sec" data-page="sticker" data-label="Sticker look" hidden>
+  <article class="panel proto-panel">
+    <div class="proto-head">
+      <h2>Sticker look</h2>
+      <p class="desc">The web app in another style, to try: a board of flat, rounded tiles with die-cut stickers, on our own blue head, navy, fonts, coins and fox. The Home, four popups (the daily gift, Bonus Tasks, Turn on alerts, Cash out) and one event, the Treasure Trove, up to You’re in! at 2,000 emeralds. Every sticker is drawn in code as a small SVG in the palette’s colours; there are no bitmaps, 3D or video. Things move when they are tapped, won or first seen, then rest, so the screen is still while nothing happens. With reduced motion nothing moves. The app’s own Home is as it was.</p>
+    </div>
+    <iframe class="proto-frame" title="The Sticker look in the web app" src="prototype/webapp.html?flow=sticker" loading="lazy"></iframe>
   </article>
 </section>
 <!-- Not the web app: a film drawn live by code (tools/ticket-film/). data-kind="film" gives it one button, Play, in the phone's

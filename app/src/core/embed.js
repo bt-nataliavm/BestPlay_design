@@ -54,7 +54,7 @@ export function startEmbed(flows, nav) {
     queued = false;
     const m = menu();
     const msg = {
-      type: "flow-state", flow: id, state: f.machine.stateId(), back: nav.depth > 1,
+      type: "flow-state", flow: id, state: f.machine.stateId(), back: nav.depth > 1 && !(nav.route && nav.route.home),
       menu: {
         groups: m.groups.map((g) => ({ id: g.id, title: g.title, items: g.items.map((it) => ({ label: it.label, pick: !!it.pick })) })),
         next: m.next ? { text: m.next.text, label: m.next.label || "" } : null,
