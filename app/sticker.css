@@ -112,16 +112,60 @@
 .event .wd, .sk-scene .wd { position: absolute; left: calc(44 * var(--u)); top: calc(40 * var(--u)); display: grid; }
 .sk :is(.event, .sk-scene) .wd small { font-size: calc(48 * var(--u)); font-weight: 700; line-height: 1.1; } .sk :is(.event, .sk-scene) .wd b { font-size: calc(140 * var(--u)); font-family: inherit; font-weight: 700; line-height: 1.12; letter-spacing: -.05em; color: var(--p-yellow-200); margin-left: calc(-4 * var(--u)); }
 .event > .sk-flaps { position: absolute; left: calc(44 * var(--u)); top: calc(330 * var(--u)); }
-.event .cast { position: absolute; right: calc(-14 * var(--u)); bottom: calc(-52 * var(--u)); }
+.event .cast { position: absolute; right: calc(-6 * var(--u)); bottom: calc(-46 * var(--u)); }
 .event .pile { position: absolute; left: calc(76 * var(--u)); bottom: calc(18 * var(--u)); }
-.cast { display: block; padding-left: calc(120 * var(--u)); transform-origin: 50% 100%; } .cast .sack { position: absolute; left: 0; bottom: 0; }
-.event .cast .sack { left: calc(-24 * var(--u)); bottom: calc(30 * var(--u)); }
-.sk-fox { position: relative; display: block; } .sk-fox > .sk-pic { position: absolute; left: 0; top: 0; }
-.sk-fox .shut { opacity: 0; } .sk-fox .p-foxArm { transform-origin: 34% 67%; }
-.sk-fox.blink .shut { animation: sk-shut .2s linear; } .sk-fox.blink .eyes { animation: sk-open .2s linear; }
-.sk-fox.wave .p-foxArm { animation: sk-wave 1.3s ease-in-out; }
-@keyframes sk-shut { 10%, 90% { opacity: 1; } } @keyframes sk-open { 10%, 90% { opacity: 0; } }
-@keyframes sk-wave { 0%, 100% { rotate: 0deg; } 18%, 54% { rotate: 20deg; } 36%, 72% { rotate: -8deg; } }
+.cast { display: block; transform-origin: 50% 100%; }
+
+/* the fox: his parts share one canvas, each turning about its own joint (Fox in screens/sticker-ui.js) */
+.sk-fox { position: relative; display: block; width: calc(var(--fw) * var(--u)); aspect-ratio: 522 / 468; }
+.sk-fox :is(span, .sk-pic) { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.sk-fox .all { transform-origin: 57.5% 95.3%; } .sk-fox .head { transform-origin: 57.5% 52.1%; } .sk-fox .arm { transform-origin: 65.5% 60.3%; } .sk-fox .fxPaw { transform-origin: 73.9% 78.2%; } .sk-fox .fxTail { transform-origin: 69% 90.6%; }
+.sk-fox .fxEarL { transform-origin: 48.3% 27.8%; } .sk-fox .fxEarR { transform-origin: 66.7% 27.8%; } .sk-fox .fxHat { transform-origin: 56.3% 21.4%; } .sk-fox :is(.eyes, .fxHappy, .fxShut) { transform-origin: 57.5% 35.5%; } .sk-fox .fxLaugh { transform-origin: 57.5% 46.5%; } .sk-fox .fxSack { transform-origin: 26% 95%; }
+.sk-fox :is(.fxShut, .fxHappy, .fxLaugh) { opacity: 0; }
+
+/* hello: he dips, hops and lands; the arm swings up past its place and settles, the paw waves behind it, less each time; the hat, the ears and
+   the tail are always a beat late */
+.fx-hello { --t: 2.9s; } .fx-look { --t: 3s; } .fx-breathe { --t: 2.8s; }
+.sk-fox:is(.fx-hello, .fx-look, .fx-breathe) :is(.all, .head, .arm, .eyes, .sk-pic) { animation-duration: var(--t); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+.fx-hello .all { animation-name: fx-hop; } .fx-hello .head { animation-name: fx-lean; } .fx-hello .arm { animation-name: fx-raise; } .fx-hello .fxPaw { animation-name: fx-paw; } .fx-hello .fxTail { animation-name: fx-wag; } .fx-hello .fxHat { animation-name: fx-hat; }
+.fx-hello .fxEarL { animation-name: fx-ear; } .fx-hello .fxEarR { animation-name: fx-ear-r; } .fx-hello .fxSack { animation-name: fx-sack; } .fx-hello .fxBrows { animation-name: fx-brows; } .fx-hello .eyes { animation-name: fx-close; } .fx-hello .fxHappy { animation-name: fx-happy; } .fx-hello .fxSmile { animation-name: fx-smile; } .fx-hello .fxLaugh { animation-name: fx-laugh; }
+@keyframes fx-hop { 0%, 40%, 100% { transform: none; } 7% { transform: scale(1.025, .965); } 15% { transform: translateY(-2.6%) scale(.985, 1.025); } 23% { transform: scale(1.018, .978); } 31% { transform: scale(.996, 1.006); } }
+@keyframes fx-lean { 0%, 100% { transform: none; } 7% { transform: rotate(1.5deg) translateY(1%); } 20% { transform: rotate(-7deg); } 34% { transform: rotate(-4.5deg); } 50% { transform: rotate(-7deg); } 66% { transform: rotate(-5deg); } 74% { transform: rotate(-5.5deg); } 90% { transform: rotate(1.2deg); } }
+@keyframes fx-raise { 0%, 100% { transform: none; } 8% { transform: rotate(9deg); } 23% { transform: rotate(-108deg); } 31% { transform: rotate(-96deg); } 46% { transform: rotate(-101deg); } 60% { transform: rotate(-97deg); } 73% { transform: rotate(-101deg); } 90% { transform: rotate(5deg); } }
+@keyframes fx-paw { 0%, 100% { transform: none; } 14% { transform: rotate(20deg); } 25% { transform: rotate(-20deg); } 36% { transform: rotate(22deg); } 47% { transform: rotate(-20deg); } 57% { transform: rotate(18deg); } 67% { transform: rotate(-13deg); } 77% { transform: rotate(4deg); } 86% { transform: rotate(-12deg); } 94% { transform: rotate(4deg); } }
+@keyframes fx-wag { 0%, 100% { transform: none; } 9% { transform: rotate(5deg); } 21% { transform: rotate(-9deg); } 35% { transform: rotate(7deg); } 49% { transform: rotate(-8deg); } 63% { transform: rotate(6deg); } 77% { transform: rotate(-4deg); } 90% { transform: rotate(1.5deg); } }
+@keyframes fx-hat { 0%, 42%, 100% { transform: none; } 8% { transform: translateY(.8%); } 18% { transform: translateY(-3.4%) rotate(-5deg); } 26% { transform: translateY(.6%) rotate(2.5deg); } 34% { transform: rotate(-1deg); } }
+@keyframes fx-ear { 0%, 44%, 100% { transform: none; } 9% { transform: rotate(5deg); } 18% { transform: rotate(-9deg); } 27% { transform: rotate(5deg); } 35% { transform: rotate(-2deg); } }
+@keyframes fx-ear-r { 0%, 46%, 100% { transform: none; } 10% { transform: rotate(-5deg); } 19% { transform: rotate(9deg); } 28% { transform: rotate(-5deg); } 37% { transform: rotate(2deg); } }
+@keyframes fx-sack { 0%, 42%, 100% { transform: none; } 10% { transform: scale(.99, 1.012); } 25% { transform: scale(1.02, .975); } 33% { transform: scale(.995, 1.008); } }
+@keyframes fx-brows { 0%, 9%, 90%, 100% { transform: none; } 19%, 76% { transform: translateY(-1.2%); } }
+/* the eyes narrow a little, then a drawn shut eye takes over (squashed flat they would be slits): laughing ones, then open wide and settle */
+@keyframes fx-close { 0%, 9% { transform: none; opacity: 1; } 11.9% { transform: scaleY(.72); opacity: 1; } 12%, 79.9% { transform: scaleY(.72); opacity: 0; } 80% { transform: scaleY(.72); opacity: 1; } 84% { transform: scaleY(1.05); } 89%, 100% { transform: none; opacity: 1; } }
+@keyframes fx-happy { 0%, 11.9% { opacity: 0; transform: scaleY(.6); } 12% { opacity: 1; transform: scaleY(.6); } 17% { opacity: 1; transform: scaleY(1.12); } 22%, 76% { opacity: 1; transform: none; } 79.9% { opacity: 1; transform: scaleY(.6); } 80%, 100% { opacity: 0; transform: scaleY(.6); } }
+@keyframes fx-smile { 0%, 12.9%, 82%, 100% { opacity: 1; } 13%, 81.9% { opacity: 0; } }
+@keyframes fx-laugh { 0%, 12.9% { opacity: 0; transform: scale(.8, .4); } 13% { opacity: 1; transform: scale(.8, .4); } 18% { opacity: 1; transform: scale(.96, .92); } 23% { opacity: 1; transform: scale(1.04, .48); } 30% { opacity: 1; transform: scale(.9, 1.12); } 38% { opacity: 1; transform: scale(1.03, .94); }
+  47% { opacity: 1; transform: scale(1.05, .72); } 55% { opacity: 1; transform: scale(1.02, 1.02); } 63% { opacity: 1; transform: scale(1.04, .76); } 71% { opacity: 1; transform: scale(1, .94); } 81.9% { opacity: 1; transform: scale(.86, .4); } 82%, 100% { opacity: 0; transform: scale(.86, .4); } }
+
+/* look: a blink takes his eyes to the money, the head follows them; a blink brings them back, and he is pleased about it */
+.fx-look .all { animation-name: fx-rise; } .fx-look .head { animation-name: fx-turn; } .fx-look .eyes { animation-name: fx-blinks; } .fx-look .fxShut { animation-name: fx-shuts; } .fx-look .fxIris { animation-name: fx-glance; } .fx-look .fxBrows { animation-name: fx-lift; } .fx-look .fxEarR { animation-name: fx-twitch; } .fx-look .fxTail { animation-name: fx-sway; } .fx-look .fxSmile { animation-name: fx-smile-2; } .fx-look .fxLaugh { animation-name: fx-laugh-2; }
+@keyframes fx-rise { 0%, 100% { transform: none; } 24% { transform: scale(1.006, .99); } 66% { transform: scale(.996, 1.012); } }
+@keyframes fx-turn { 0%, 10%, 100% { transform: none; } 24% { transform: rotate(-6deg) translate(-1%, .8%); } 50% { transform: rotate(-5deg) translate(-1%, .6%); } 66% { transform: rotate(3deg) translateY(-.6%); } 84% { transform: rotate(1.6deg); } }
+@keyframes fx-blinks { 0%, 8%, 17%, 51%, 60%, 100% { transform: none; opacity: 1; } 9.9%, 14%, 52.9%, 57% { transform: scaleY(.72); opacity: 1; } 10%, 13.9%, 53%, 56.9% { transform: scaleY(.72); opacity: 0; } }
+@keyframes fx-shuts { 0%, 9.9%, 14%, 52.9%, 57%, 100% { opacity: 0; } 10%, 13.9%, 53%, 56.9% { opacity: 1; } }
+@keyframes fx-glance { 0%, 11% { transform: none; } 12.5%, 54% { transform: translate(-.8%, .7%); } 55.5%, 100% { transform: none; } }
+@keyframes fx-lift { 0%, 12%, 92%, 100% { transform: none; } 24%, 50% { transform: translateY(-.5%); } 64%, 80% { transform: translateY(-1.3%); } }
+@keyframes fx-twitch { 0%, 30%, 46%, 100% { transform: none; } 33% { transform: rotate(11deg); } 37% { transform: rotate(-5deg); } 41% { transform: rotate(6deg); } }
+@keyframes fx-sway { 0%, 100% { transform: none; } 28% { transform: rotate(5deg); } 60% { transform: rotate(-6deg); } 82% { transform: rotate(2.5deg); } }
+@keyframes fx-smile-2 { 0%, 60.9%, 92%, 100% { opacity: 1; } 61%, 91.9% { opacity: 0; } }
+@keyframes fx-laugh-2 { 0%, 60.9% { opacity: 0; transform: scale(.8, .35); } 61% { opacity: 1; transform: scale(.8, .35); } 67% { opacity: 1; transform: scale(1, .92); } 72%, 83% { opacity: 1; transform: scale(.96, .84); } 91.9% { opacity: 1; transform: scale(.8, .35); } 92%, 100% { opacity: 0; transform: scale(.8, .35); } }
+
+/* breathe: a breath and a blink */
+.fx-breathe .all { animation-name: fx-breath; } .fx-breathe .head { animation-name: fx-nod; } .fx-breathe .eyes { animation-name: fx-blink; } .fx-breathe .fxShut { animation-name: fx-shut; } .fx-breathe .fxTail { animation-name: fx-sway; } .fx-breathe .fxEarL { animation-name: fx-twitch-l; }
+@keyframes fx-breath { 0%, 100% { transform: none; } 45% { transform: scale(1.006, 1.016); } }
+@keyframes fx-nod { 0%, 100% { transform: none; } 48% { transform: translateY(-.7%) rotate(1.8deg); } }
+@keyframes fx-blink { 0%, 38%, 50%, 100% { transform: none; opacity: 1; } 39.9%, 44% { transform: scaleY(.72); opacity: 1; } 40%, 43.9% { transform: scaleY(.72); opacity: 0; } 47% { transform: scaleY(1.04); opacity: 1; } }
+@keyframes fx-shut { 0%, 39.9%, 44%, 100% { opacity: 0; } 40%, 43.9% { opacity: 1; } }
+@keyframes fx-twitch-l { 0%, 60%, 76%, 100% { transform: none; } 64% { transform: rotate(-9deg); } 68% { transform: rotate(4deg); } 72% { transform: rotate(-3deg); } }
 
 /* the airport board */
 .sk-flaps { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); }
@@ -222,7 +266,7 @@
 .sk .sk-back { position: absolute; z-index: 2; left: calc(32 * var(--u)); top: calc(var(--safe-t) + 12 * var(--u)); width: calc(116 * var(--u)); height: calc(116 * var(--u)); display: grid; place-items: center; border-radius: 50%; background: var(--p-navy-600); }
 .sk-back svg { width: 45%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .sk-scene .wd { top: calc(var(--safe-t) + 150 * var(--u)); } .sk-scene > .sk-flaps { position: absolute; right: calc(44 * var(--u)); top: calc(var(--safe-t) + 24 * var(--u)); }
-.sk-scene .cast { position: absolute; right: calc(20 * var(--u)); bottom: calc(24 * var(--u)); padding-left: calc(180 * var(--u)); } .sk-scene .cast .sack { left: calc(10 * var(--u)); }
+.sk-scene .cast { position: absolute; right: calc(14 * var(--u)); bottom: calc(30 * var(--u)); }
 .sk-goal { position: relative; z-index: 2; margin: calc(-100 * var(--u)) calc(32 * var(--u)) 0; box-sizing: border-box; min-height: calc(236 * var(--u)); padding: calc(36 * var(--u)) calc(40 * var(--u)) calc(56 * var(--u)); border-radius: calc(60 * var(--u)); background: var(--p-white); }
 .sk-goal > h2 { display: inline; } .sk-goal .ct { float: right; font-size: calc(48 * var(--u)); line-height: 1.15; font-variant-numeric: tabular-nums; } .sk-goal .ct small { font-size: calc(36 * var(--u)); }
 .sk-goal > .sk-bar { margin-top: calc(42 * var(--u)); } .sk-goal .sk-bar .tr i { background: var(--p-green-450); }

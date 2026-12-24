@@ -8,7 +8,7 @@
      <${Parts} of=${["crate", "crateLid"]} w=${240} />   parts as one sticker, each still able to move
      src("coin", "flat")                     its address, for a picture that flies (ui/fly.js)
 
-   A picture that moves in parts is several (the crate and its lid, the bell and its clapper, the fox and its eyes): drawn on the same
+   A picture that moves in parts is several (the crate and its lid, the fox: his tail, arm, ears, eyes, hat): drawn on the same
    canvas, so laid one over the other they fit. */
 import { html } from "../../vendor/htm-preact.js";
 
@@ -37,21 +37,26 @@ const clover = (c, x, y, s, col) => `<g transform="translate(${x} ${y}) scale(${
 const pips = (xs, r, col) => xs.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="none"/>`).join("");
 const tileBg = (col) => `<rect x="6" y="6" width="188" height="188" rx="46" fill="${col}"/>`;
 
-/* the fox's head, eyes and mouth apart (they change): on a 240 x 220 canvas */
-const foxEars = (c) => `<path d="M44 96L30 18Q29 6 41 11L104 52z" fill="${c.amber400}"/><path d="M196 96L210 18Q211 6 199 11L136 52z" fill="${c.amber400}"/>
-  <path d="M55 74L45 32 82 56z" fill="${c.navy600}" stroke="none"/><path d="M185 74L195 32 158 56z" fill="${c.navy600}" stroke="none"/>`;
-const foxFace = (c) => `<path d="M120 42C168 42 202 70 210 108 213 122 224 134 234 141 216 146 206 154 192 168 172 190 146 200 120 200 94 200 68 190 48 168 34 154 24 146 6 141 16 134 27 122 30 108 38 70 72 42 120 42z" fill="${c.amber400}"/>
-  <path d="M9 141C36 132 64 128 82 138 98 146 110 132 120 112 130 132 142 146 158 138 176 128 204 132 231 141 214 147 205 154 191 167 171 188 146 197 120 197 94 197 69 188 49 167 35 154 26 147 9 141z" fill="${c.white}" stroke="none"/>
-  <path d="M104 46Q120 78 136 46 120 42 104 46z" fill="${c.amber200}" stroke="none"/>
-  <ellipse cx="60" cy="152" rx="14" ry="9" fill="${c.red300}" stroke="none"/><ellipse cx="180" cy="152" rx="14" ry="9" fill="${c.red300}" stroke="none"/>
-  <path d="M108 141Q120 134 132 141 134 152 120 158 106 152 108 141z" fill="${c.navy600}" stroke-width="4"/>`;
-const foxEyes = (c) => `<g stroke="none"><ellipse cx="82" cy="114" rx="13" ry="17" fill="${c.navy600}"/><ellipse cx="158" cy="114" rx="13" ry="17" fill="${c.navy600}"/>
-  <circle cx="87" cy="107" r="5.5" fill="${c.white}"/><circle cx="163" cy="107" r="5.5" fill="${c.white}"/><circle cx="78" cy="121" r="3" fill="${c.white}"/><circle cx="154" cy="121" r="3" fill="${c.white}"/></g>
-  <path d="M64 88Q76 78 90 84M176 88Q164 78 150 84" fill="none"/>`;
-const foxShut = () => `<path d="M68 114Q82 100 96 114M144 114Q158 100 172 114" fill="none" stroke-width="8"/><path d="M64 86Q76 76 90 82M176 86Q164 76 150 82" fill="none"/>`;
-const foxMouth = (c) => `<path d="M98 163Q120 172 142 163 140 188 120 188 100 188 98 163z" fill="${c.navy600}" stroke-width="5"/><path d="M107 179Q120 171 133 179 129 186 120 186 111 186 107 179z" fill="${c.red300}" stroke="none"/>`;
-const foxHat = (c) => `<g><path d="M66 58L74-16Q120-30 166-16L174 58z" fill="${c.green450}"/><path d="M68 40L70 20Q120 32 170 20L172 40Q120 54 68 40z" fill="${c.navy600}" stroke="none"/>
-  <rect x="104" y="16" width="32" height="32" rx="6" fill="${c.yellow200}"/><rect x="113" y="25" width="14" height="14" rx="2" fill="${c.navy600}" stroke="none"/><path d="M44 58Q120 84 196 58 204 72 190 78 120 100 50 78 36 72 44 58z" fill="${c.green450}"/></g>`;
+/* the fox, after the app's own (assets/trove/fox-sack.webp): white eyes with warm brown irises, strong brows, big dark-tipped ears, a crooked
+   hat, a hug round the sack. His face is drawn on a 240 x 210 head, each thing that moves on its own */
+const foxEar = (c) => `<path d="M42 100L24 22Q22 3 40 9L106 56z" fill="${c.amber400}"/><path d="M27 26Q24 8 39 13L64 30 34 52z" fill="${c.navy600}" stroke="none"/><path d="M56 82L45 46 82 62z" fill="${c.white}" stroke="none"/>`;
+const foxEarR = (c) => `<g transform="matrix(-1 0 0 1 240 0)">${foxEar(c)}</g>`;
+const foxFace = (c) => `<path d="M120 40C166 40 200 68 207 106 210 122 219 131 231 139 220 150 209 156 197 168 177 191 150 203 120 203 90 203 63 191 43 168 31 156 20 150 9 139 21 131 30 122 33 106 40 68 74 40 120 40z" fill="${c.amber400}"/>
+  <path d="M13 140C38 132 62 134 80 144 98 152 111 140 120 122 129 140 142 152 160 144 178 134 202 132 227 140 217 148 207 154 195 166 176 188 149 199.500 120 199.500 91 199.500 64 188 45 166 33 154 23 148 13 140z" fill="${c.white}" stroke="none"/>
+  <path d="M106 147Q120 139 134 147 135 158 120 164 105 158 106 147z" fill="${c.navy600}" stroke-width="4"/><path d="M111 149Q116 146 121 147" fill="none" stroke="${c.white}" stroke-width="4"/>`;
+const foxWhites = (c) => `<g fill="${c.white}" stroke="none"><ellipse cx="83" cy="117" rx="18" ry="21"/><ellipse cx="157" cy="117" rx="18" ry="21"/></g>`;
+const foxIris = (c) => `<g stroke="none">${[86, 154].map((x) => `<ellipse cx="${x}" cy="117" rx="15" ry="19" fill="${c.amber600}"/><ellipse cx="${x}" cy="116" rx="11" ry="15" fill="${c.navy600}"/><circle cx="${x + 5}" cy="109" r="6" fill="${c.white}"/><circle cx="${x - 5}" cy="125" r="3" fill="${c.white}"/>`).join("")}</g>`;
+const foxLids = () => `<path d="M63 114C65 98 74 93 84 93 95 93 102 101 103 113M177 114C175 98 166 93 156 93 145 93 138 101 137 113" fill="none" stroke-width="8"/>`;
+const foxShut = () => `<path d="M64 117Q83 133 102 117M138 117Q157 133 176 117" fill="none" stroke-width="8"/>`;
+const foxHappy = () => `<path d="M64 121Q83 97 102 121M138 121Q157 97 176 121" fill="none" stroke-width="9"/>`;
+const foxBrows = () => `<path d="M64 87Q78 74 95 81M176 87Q162 74 145 81" fill="none" stroke-width="10"/>`;
+const foxSmile = () => `<path d="M120 164V168M92 165Q102 182 120 170 138 182 148 165" fill="none" stroke-width="6.500"/>`;
+const foxLaugh = (c) => `<path d="M90 166Q105 172 120 168 135 172 150 166 150 196 120 196 90 196 90 166z" fill="${c.navy600}" stroke-width="6"/><path d="M103 188Q120 176 137 188 131 194 120 194 109 194 103 188z" fill="${c.red500}" stroke="none"/>`;
+const foxTuft = (c) => `<path d="M98 48Q100 26 116 30 122 12 138 20 134 32 142 48z" fill="${c.amber400}"/>`;
+const foxHat = (c) => `<g transform="rotate(-8 114 50) translate(0 -9)"><path d="M72 48L78-14Q112-27 148-16L156 48z" fill="${c.green450}"/><path d="M73 32L75 12Q114 23 152 10L155 32Q114 45 73 32z" fill="${c.navy600}" stroke="none"/>
+  <rect x="99" y="11" width="30" height="30" rx="6" fill="${c.yellow200}"/><rect x="108" y="20" width="12" height="12" rx="2" fill="${c.navy600}" stroke="none"/><path d="M50 46Q114 72 178 44 189 58 174 65 114 88 57 67 42 60 50 46z" fill="${c.green450}"/></g>`;
+/* the whole fox with his sack stands on one 490 x 430 canvas, so his parts fit laid one over the other (screens/sticker-ui.js, Fox) */
+const onFox = (draw, bare = false) => [490, 430, (c) => `<g transform="translate(-50 0)">${draw(c)}</g>`, bare], onHead = (draw, bare) => onFox((c) => `<g transform="translate(214 34)">${draw(c)}</g>`, bare);
 
 /* ---------- the pictures: [width, height, draw(colours)] ---------- */
 const ART = {
@@ -101,15 +106,18 @@ const ART = {
   dots: [200, 200, (c) => tileBg(c.teal700) + `<g fill="none" stroke-width="15"><path d="M52 52V148H100V100H148" stroke="${c.green450}"/><path d="M100 52H148" stroke="${c.yellow200}"/></g>
     <g stroke="none"><circle cx="52" cy="52" r="16" fill="${c.green450}"/><circle cx="148" cy="100" r="16" fill="${c.green450}"/><circle cx="100" cy="52" r="16" fill="${c.yellow200}"/><circle cx="148" cy="52" r="16" fill="${c.yellow200}"/><circle cx="148" cy="148" r="16" fill="${c.red500}"/></g>`],
 
-  // the fox: the head whole (popups, the ticket), and in parts for the event (the body with the hat, the eyes, the eyes shut, the arm)
-  fox: [240, 210, (c) => foxEars(c) + foxFace(c) + foxEyes(c) + foxMouth(c)],
-  foxHead: [320, 390, (c) => `<g transform="translate(40 28)">${foxEars(c)}${foxFace(c)}${foxMouth(c)}${foxHat(c)}</g>`],
-  foxOpen: [320, 390, (c) => `<g transform="translate(40 28)">${foxEyes(c)}</g>`, true],
-  foxBlink: [320, 390, (c) => `<g transform="translate(40 28)">${foxShut()}</g>`, true],
-  foxBody: [320, 390, (c) => `<g transform="translate(32 174)"><path d="M206 206C250 190 262 128 232 92 226 124 206 134 192 152z" fill="${c.amber400}"/><path d="M232 92C226 124 214 126 204 138 224 142 238 132 243 120 242 108 238 100 232 92z" fill="${c.white}" stroke="none"/>
-    <path d="M66 214C54 150 62 84 100 44H156C194 84 202 150 190 214z" fill="${c.green450}"/><path d="M104 44L128 104 152 44z" fill="${c.white}"/><path d="M128 74L108 58V92zM128 74L148 58V92z" fill="${c.red500}"/>
-    <path d="M128 104V214" />${pips([[142, 134], [142, 166]], 6, c.yellow200)}</g>`],
-  foxArm: [320, 390, (c) => `<path d="M112 296C70 290 44 262 38 226L74 214C80 240 98 252 124 254z" fill="${c.green450}"/><path d="M34 228C12 214 8 184 26 172 44 160 70 176 78 212z" fill="${c.amber400}"/>`],
+  // the fox: his head whole and still (the ticket), then the parts he moves by
+  fox: [240, 210, (c) => foxEar(c) + foxEarR(c) + foxTuft(c) + foxFace(c) + foxWhites(c) + foxIris(c) + foxLids() + foxBrows() + foxLaugh(c)],
+  fxTail: onFox((c) => { const d = "M380 424C446 430 500 396 502 338 503 298 486 268 462 250 458 290 430 300 412 332 398 358 388 388 380 424z"; return `<path d="${d}" fill="${c.amber400}"/><path d="M462 250C459 274 450 286 440 297 452 298 456 308 468 304 476 314 488 310 499 318 497 290 482 266 462 250z" fill="${c.white}" stroke="none"/><path d="${d}" fill="none"/>`; }),
+  fxArm: onFox((c) => `<path d="M395 252L439 341 401 360 355 272A23 23 0 0 1 395 252z" fill="${c.green450}"/><rect x="-25" y="-9" width="50" height="19" rx="8" transform="translate(420 350) rotate(-26)" fill="${c.white}"/>`),
+  fxPaw: onFox((c) => `<g transform="translate(420 350) rotate(-26)"><path d="M-16 20C-32 14-38 30-28 38-24 42-18 40-15 36z" fill="${c.amber400}"/><path d="M-19 0C-27 28-22 56 0 58 22 56 27 28 19 0z" fill="${c.amber400}"/><path d="M-7 55V43M8 55V43" fill="none" stroke-width="5"/></g>`),
+  fxBody: onFox((c) => `<g transform="translate(206 180)"><path d="M62 250C50 160 60 88 100 44H156C196 88 206 160 194 250z" fill="${c.green450}"/><path d="M102 44L128 126 154 44z" fill="${c.white}"/><path d="M100 46L128 128V160L84 92zM156 46L128 128V160L172 92z" fill="${c.green600}" stroke-width="5"/><path d="M128 158V250"/>
+    <path d="M128 72L104 56V90zM128 72L152 56V90z" fill="${c.amber200}"/><circle cx="128" cy="73" r="8" fill="${c.amber200}"/>${pips([[143, 182], [143, 212]], 6, c.yellow200)}</g>`),
+  fxEarL: onHead(foxEar), fxEarR: onHead(foxEarR), fxFace: onHead(foxFace), fxHat: onHead(foxHat),
+  fxWhites: onHead(foxWhites, true), fxIris: onHead(foxIris, true), fxLids: onHead(foxLids, true), fxShut: onHead(foxShut, true), fxHappy: onHead(foxHappy, true), fxBrows: onHead(foxBrows, true), fxSmile: onHead(foxSmile, true), fxLaugh: onHead(foxLaugh, true),
+  fxSack: onFox((c) => `<g transform="translate(54 206) scale(.84)">${ART.sack[2](c)}</g>`),
+  fxHug: onFox((c) => `<path d="M322 276C296 280 272 294 250 312L266 346C286 336 304 332 326 332z" fill="${c.green450}" stroke="none"/><path d="M322 276C296 280 272 294 250 312M266 346C286 336 304 332 326 332" fill="none"/>
+    <path d="M254 312C232 306 208 316 208 334 208 354 238 360 264 346z" fill="${c.amber400}"/><path d="M212 326H224M213 341H226" fill="none" stroke-width="5"/><rect x="-10" y="-22" width="19" height="44" rx="8" transform="translate(259 328) rotate(-25)" fill="${c.white}"/>`, true),
 };
 
 /* ---------- from a drawing to a picture ---------- */

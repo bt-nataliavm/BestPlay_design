@@ -6,7 +6,7 @@
    Everything is drawn in code: the pictures in ui/sticker-art.js, the rest CSS (sticker.css). It is made to be light on a phone:
      - a picture is painted once, and then only moved (transform, opacity): no blur, no filter, no shadow that grows, no canvas, no video;
      - nothing runs by itself. A part moves when it is tapped, when it is won or when it first comes into sight (Tile), and then rests. The
-       two that are alive (the fox blinks and waves, the bell rings) are single short moves set off by a timer, only while they are in sight
+       two that are alive (the fox, the bell) make single short moves set off by a timer, only while they are in sight
        and the page is in front (useAlive): between them the phone draws nothing;
      - the event's time is counted in minutes.
    With reduced motion nothing moves. The moves are the app's (motion.css), the flights ui/fly.js. */
@@ -93,11 +93,19 @@ function Flap({ ch, i }) {
   return html`<span class="fl" key=${run.current} style=${`--i:${i}`} aria-hidden="true"><b class="up"><i>${ch}</i></b><b class="dn"><i>${old}</i></b>${run.current > 0 && html`<b class="up go"><i>${old}</i></b><b class="dn go"><i>${ch}</i></b>`}</span>`;
 }
 
-/** the fox with his hat: blinks, and waves now and then. A tap makes him hop */
-function Fox({ w, class: cls = "" }) {
+/** the fox hugging his sack. Between moves he rests, smiling; a move is one short piece of acting (sticker.css, fx-*), every part with its own
+    timing: hello (a little hop, a wave, he says it and laughs with his eyes shut, his hat and tail catch up), look (he glances at the money, then
+    back at you, pleased) and breathe (a breath and a blink). Two rigs, one over the other: all the white edges, then all the ink, moving
+    together, so no edge shows between two parts. With tap, a tap on him is another hello */
+const ACTS = ["hello", "breathe", "look", "breathe", "look", "breathe"];
+function Fox({ w, class: cls = "", tap }) {
   const el = useRef(null), n = useRef(0);
-  useAlive(el, (e) => { again(e, "blink"); if (n.current++ % 3 === 0) again(e, "wave"); }, { first: 700 });
-  return html`<span ref=${el} class=${"sk-fox " + cls}><${Parts} of=${["foxArm", "foxBody", "foxHead"]} w=${w} /><${Pic} n="foxOpen" class="eyes" w=${w} /><${Pic} n="foxBlink" class="shut" w=${w} /></span>`;
+  const act = (name) => { const e = el.current; ACTS.forEach((a) => e.classList.remove("fx-" + a)); again(e, "fx-" + name); };
+  useAlive(el, () => act(ACTS[n.current++ % ACTS.length]), { first: 900, every: [5200, 7800] });
+  const part = (look) => (name) => html`<${Pic} n=${name} look=${look} class=${name} />`;
+  const rig = (look) => { const p = part(look), ink = look === "ink"; return html`<span class="all">${p("fxTail")}<span class="arm">${p("fxPaw")}${p("fxArm")}</span>${p("fxBody")}
+    <span class="head">${p("fxEarL")}${p("fxEarR")}${p("fxFace")}${ink && html`<span class="eyes">${p("fxWhites")}${p("fxIris")}${p("fxLids")}</span>${["fxShut", "fxHappy", "fxBrows", "fxSmile", "fxLaugh"].map(p)}`}${p("fxHat")}</span></span>`; };
+  return html`<span ref=${el} class=${"sk-fox " + cls} style=${`--fw:${w}`} onClick=${tap && press(() => { if (!reducedMotion()) act("hello"); })}>${rig("edge")}${rig("ink")}<${Pic} n="fxSack" class="fxSack" /><span class="all">${part("ink")("fxHug")}</span></span>`;
 }
 
 function Bell({ w, look = "" }) {
@@ -183,7 +191,7 @@ export function StickerHome({ nav }) {
       <div class="sk-board">
         <${Tile} class="event" sk="event" onClick=${() => nav.go("/sticker/trove")} label="Win the $4,000 Prize: open the event" style=${`--scene:url("${forest(1016, 600)}")`}>
           <span class="wd"><small>Win the</small><b>${"$4,000"}</b><small>Prize</small></span><${Flaps} />
-          <span class="cast hop"><${Fox} w=${410} /><${Pic} n="sack" w=${300} class="sack" /></span><${Pic} n="gems" w=${190} class="hop pile" />
+          <span class="cast hop"><${Fox} w=${608} /></span><${Pic} n="gems" w=${190} class="hop pile" />
         <//>
         <${Tile} class="tasks half" sk="tasks" onClick=${() => sticker.open("tasks")} label=${`Bonus Tasks: ${done} of 5 done`}>
           <h2>Bonus Tasks</h2><${Pic} n="list" w=${262} class="hop" /><span class="dots">${s.tasks.map((t) => html`<i class=${t ? "on" : ""}>${t && html`<${Check} />`}</i>`)}</span>
@@ -262,7 +270,7 @@ function CashCard() {
 }
 
 function InCard() {
-  return html`<${Card} name="You’re in!" tone="in" title="You’re in!" close=${false} art=${html`<span class="cast"><${Fox} w=${330} /><${Pic} n="sack" w=${240} class="sack" /></span>`} light=${html`<${Confetti} n=${34} spread=${1.2} />`}>
+  return html`<${Card} name="You’re in!" tone="in" title="You’re in!" close=${false} art=${html`<${Fox} w=${500} />`} light=${html`<${Confetti} n=${34} spread=${1.2} />`}>
     <p class="big">${fmt.coins(GOAL)}<${Pic} n="gem" w=${96} /></p><p class="sub">You qualified for a share of the ${"$4,000"} prize. Keep collecting to grow it.</p>
     <${Key} sk="go" tone="gold" class="wide mo-highlight" onClick=${() => sticker.goIn()}>Go to the event<//>
   <//>`;
@@ -306,7 +314,7 @@ export function StickerTrove({ nav }) {
       <header class="sk-scene" style=${`--scene:url("${forest(1080, 860, true)}")`}>
         <button class="sk-back" aria-label="Back" onClick=${press(() => nav.back())}><${BackIcon} /></button>
         <span class="wd"><small>Win the</small><b>${"$4,000"}</b><small>Prize</small></span><${Flaps} class="lg" />
-        <span class="cast hop"><${Fox} w=${470} /><${Pic} n="sack" w=${350} class="sack" /></span>
+        <span class="cast hop"><${Fox} w=${697} tap /></span>
       </header>
       <div class=${"sk-goal" + (e.in ? " is-in" : "")} key=${"goal" + e.in}>
         ${e.in ? html`<span class="wd"><h2>Grow your share</h2><p>${fmt.coins(gems)} emeralds, yours</p></span><b class="shr">${fmt.cash(share)}</b><span class="mini" data-sk="gem"><${Pic} n="gem" w=${110} /></span>`
