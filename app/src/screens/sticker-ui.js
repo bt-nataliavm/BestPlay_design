@@ -1,5 +1,5 @@
 /* The Sticker look (#/sticker): the Home, four popups (the daily gift, Bonus Tasks, Turn on alerts, Cash out) and the Treasure Trove
-   (#/sticker/trove) with You're in!, in a style to try: a board of rounded tiles in flat colours, bold type and die-cut stickers with an ink
+   (#/sticker/trove) with You're in!, in a style to try: a board of rounded tiles in flat colours, bold type and drawings with an ink
    outline, on our own fonts, coins and fox. It is not in Figma: it is a sketch in code beside today's app, reached from the debug
    menu and the website's Flows tab, and changes nothing of the app's own Home.
 
@@ -124,18 +124,16 @@ function Board({ say }) {
 
 /** the fox hugging his sack. Between moves he rests, smiling; a move is one short piece of acting (sticker.css, fx-*), every part with its own
     timing: hello (a little hop, a wave, he says it and laughs with his eyes shut, his hat and tail catch up), look (he glances at the money, then
-    back at you, pleased) and breathe (a breath and a blink). Two rigs, one over the other: all the white edges, then all the ink, moving
-    together, so no edge shows between two parts. With tap, a tap on him is another hello; led, he moves only when he is told to (the Home) */
+    back at you, pleased) and breathe (a breath and a blink). With tap, a tap on him is another hello; led, he moves only when he is told to (the Home) */
 const ACTS = ["hello", "breathe", "look", "breathe", "look", "breathe"];
 function Fox({ w, class: cls = "", tap, led }) {
   const el = useRef(null), n = useRef(0);
   const act = (name = ACTS[n.current++ % ACTS.length]) => { const e = el.current; ACTS.forEach((a) => e.classList.remove("fx-" + a)); again(e, "fx-" + name); };
   useEffect(() => { el.current.act = act; }, []);
   useAlive(el, () => led || act(), { every: [6500, 9500] });
-  const part = (look) => (name) => html`<${Pic} n=${name} look=${look} class=${name} style=${cut(name)} />`;
-  const rig = (look) => { const p = part(look), ink = look === "ink"; return html`<span class="all">${p("fxTail")}<span class="arm">${p("fxPaw")}${p("fxArm")}</span>${p("fxBody")}
-    <span class="head">${p("fxEarL")}${p("fxEarR")}${p("fxFace")}${ink && html`<span class="eyes">${p("fxWhites")}${p("fxIris")}${p("fxLids")}</span>${["fxShut", "fxHappy", "fxBrows", "fxSmile", "fxLaugh"].map(p)}`}${p("fxHat")}</span></span>`; };
-  return html`<span ref=${el} data-at="fox" class=${"sk-fox " + cls} style=${`--fw:${w}`} onClick=${tap && press(() => { if (!reducedMotion()) act("hello"); })}>${rig("edge")}${rig("ink")}${part("")("fxSack")}<span class="all">${part("ink")("fxHug")}</span></span>`;
+  const p = (name) => html`<${Pic} n=${name} look="ink" class=${name} style=${cut(name)} />`;
+  return html`<span ref=${el} data-at="fox" class=${"sk-fox " + cls} style=${`--fw:${w}`} onClick=${tap && press(() => { if (!reducedMotion()) act("hello"); })}><span class="all">${p("fxTail")}<span class="arm">${p("fxPaw")}${p("fxArm")}</span>${p("fxBody")}
+    <span class="head">${p("fxEarL")}${p("fxEarR")}${p("fxFace")}<span class="eyes">${p("fxWhites")}${p("fxIris")}${p("fxLids")}</span>${["fxShut", "fxHappy", "fxBrows", "fxSmile", "fxLaugh"].map(p)}${p("fxHat")}</span></span>${p("fxSack")}<span class="all">${p("fxHug")}</span></span>`;
 }
 
 function Bell({ w, look = "", led }) {
@@ -161,7 +159,7 @@ const middle = () => { const r = rectOf(onTop(".sk")); return { x: r.x + r.w / 2
     between them, in a layer of the page. alive() false stops whatever is under way */
 function stage(page, layer) {
   const q = (n) => page.querySelector(`[data-at="${n}"]`), u = () => page.clientWidth / 1080;
-  const pic = { coin: [src("coin"), 104], bill: [src("bill"), 150], gem: [src("gem"), 104] };
+  const pic = { coin: [src("coin", "ink"), 104], bill: [src("bill", "ink"), 150], gem: [src("gem", "ink"), 104] };
   return {
     at: (n, dx, dy) => spot(page, q(n), dx, dy),
     act: (n, how) => { const e = q(n); if (e && !reducedMotion()) { if (e.act) e.act(how); else again(e, "go"); } },
@@ -262,7 +260,7 @@ function Ticket() {
     <span class="hd"><h2>Invite a friend</h2><b>${"$20"}</b><p>Per friend, paid in cash as they play</p></span>
     <span class="st"><svg class="bars" viewBox="0 0 330 92" preserveAspectRatio="none" aria-hidden="true"><path d=${[0, 14, 22, 42, 56, 64, 84, 96, 104, 124, 138, 150, 158, 178, 192, 206, 214, 234, 246, 260, 268, 288, 302, 314, 324].map((x, i) => `M${x} 0h${[8, 4, 12, 5, 4, 14, 6, 4, 12, 8, 4][i % 11]}v92h-${[8, 4, 12, 5, 4, 14, 6, 4, 12, 8, 4][i % 11]}z`).join("")} /></svg>
       <${Key} tone="white" onClick=${tap}><${Roll} value=${copied ? "Copied" : MY_CODE} /><//></span></span>
-    <${Pic} n="fox" w=${330} class="hop pal" />
+    <${Pic} n="fox" w=${280} class="hop pal" />
   <//>`;
 }
 
@@ -324,14 +322,14 @@ export function StickerHome({ nav }) {
         <${Tile} class="alerts w2" sk="alerts" onClick=${() => sticker.open("alerts")} label=${s.alerts ? "Alerts are on" : "Turn on alerts: +$0.50"}>
           <h3>${s.alerts ? "Alerts are on" : "Turn on alerts"}</h3><span class=${"sk-tog" + (s.alerts ? " on" : "")}><i><${Bell} w=${80} look="flat" led /></i></span>
         <//>
-        <${Tile} class="event w4" sk="event" onClick=${() => nav.go("/sticker/trove")} label="Win the $4,000 Prize: open the event" style=${`--scene:url("${forest(671, 600)}")`}>
-          <span class="wd"><small>Win the</small><b>${"$4,000"}</b><small>Prize</small></span><span class="cast hop"><${Fox} w=${540} led /></span>
+        <${Tile} class="event w4" sk="event" onClick=${() => nav.go("/sticker/trove")} label="Win the $4,000 Prize: open the event" style=${`--scene:url("${forest(671, 720)}")`}>
+          <span class="wd"><small>Win the</small><b>${"$4,000"}</b><small>Prize</small></span><span class="cast hop"><${Fox} w=${590} led /></span>
         <//>
         <${Tile} class=${"double w2" + (full ? " full" : "")} onClick=${open("target", "Double Your Coins!")} label=${`Double Your Coins: ${fmt.short(double)} of 400K`}>
           <h3>Double Your Coins!</h3><span class="hop aim"><span data-at="target" class="hit"><${Pic} n="target" w=${138} /></span></span><b class="x2" key=${"x" + full}>2x</b>
           <${Bar} at=${double} of=${TARGET} w=${273} h=${28} /><small>${fmt.short(double)}</small>
         <//>
-        <${Tile} class="cashr w2" onClick=${open("safe", "Cash Rewards")} label="Cash Rewards"><h3>Cash Rewards</h3><span class="hop"><span data-at="safe" class="safe"><${Pic} n="safeBox" w=${244} /><${Pic} n="safeDoor" w=${244} class="door" /></span></span><//>
+        <${Tile} class="cashr w2" onClick=${open("safe", "Cash Rewards")} label="Cash Rewards"><h3>Cash Rewards</h3><span class="hop"><span data-at="safe" class="safe"><${Pic} n="safeBox" w=${212} /><${Pic} n="safeDoor" w=${212} class="door" /></span></span><//>
         <${Streak} s=${s} />
         <${Tile} class="tasks w4" sk="tasks" onClick=${() => sticker.open("tasks")} label=${`Bonus Tasks: ${done} of 5 done`}>
           <h2>Bonus Tasks</h2><${Chip}><${Roll} value=${String(done)} /> of 5<//>
@@ -377,7 +375,7 @@ function DayCard() {
 function TasksCard() {
   const s = sticker.state, n = s.tasks.filter(Boolean).length, all = n === TASKS.length;
   return html`<${Card} name="Bonus Tasks" tone="tasks" title="Bonus Tasks" art=${html`<${Pic} n="list" w=${270} />`} chip=${html`<${Chip} class="cnt"><${Roll} value=${String(n)} /> of 5<//>`} close=${s.playing == null}>
-    <ul class="rows">${TASKS.map((t, i) => html`<li class=${s.tasks[i] ? "done" : ""}><${Pic} n=${t.game} w=${112} look="flat" /><span><b>${t.title}</b><small>${t.where}</small></span><${Coins} n=${t.pay} />
+    <ul class="rows">${TASKS.map((t, i) => html`<li class=${s.tasks[i] ? "done" : ""}><${Pic} n=${t.game} w=${104} look="flat" /><span><b>${t.title}</b><small>${t.where}</small></span><${Coins} n=${t.pay} />
       ${s.tasks[i] ? html`<span class="ok" key="ok"><${Check} /></span>` : html`<${FillKey} state=${s.playing === i ? 1 : 0} ms=${1100} words=${["Play", "Playing"]} sk=${"play" + i} off=${s.playing != null && s.playing !== i} onClick=${() => sticker.playTask(i)} />`}</li>`)}</ul>
     <${Key} sk="go" class=${"wide" + (all ? " mo-highlight" : "")} tone=${all ? "gold" : "grey"} off=${!all || s.paid} onClick=${() => { sticker.collectTasks(); pay(middle(), { coins: ALL_PAY }); }}>${s.paid ? "Collected" : `Collect ${fmt.short(ALL_PAY)}`}<//>
   <//>`;

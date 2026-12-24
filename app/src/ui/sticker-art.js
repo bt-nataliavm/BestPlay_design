@@ -1,10 +1,10 @@
-/* The Sticker look's pictures, all drawn here in code: flat shapes with one ink outline (navy/600), a white die-cut edge and a hard little
-   shadow, as stickers. No picture files, no gradients, no filters: each is a small SVG, made once when it is first shown and handed to an
+/* The Sticker look's pictures, all drawn here in code: flat shapes with one ink outline (navy/600) and a hard little shadow under
+   them. No picture files, no gradients, no filters: each is a small SVG, made once when it is first shown and handed to an
    <img>, so the phone paints it once and then only moves it. Every colour is the shared palette, read from palette.css (c.navy600 is
    navy/600), so a colour changed there changes here too.
 
-     <${Pic} n="coin" w=${120} />            a picture as a sticker, w Figma pixels wide with its edge
-     <${Pic} n="coin" w=${56} look="flat" /> without the white edge and the shadow: small, in a row or a chip
+     <${Pic} n="coin" w=${120} />            a picture, w Figma pixels wide with the room round it
+     <${Pic} n="coin" w=${56} look="flat" /> without the room and the shadow: small, in a row or a chip
      <${Parts} of=${["crate", "crateLid"]} w=${240} />   parts as one sticker, each still able to move
      src("coin", "flat")                     its address, for a picture that flies (ui/fly.js)
 
@@ -12,7 +12,7 @@
    canvas, so laid one over the other they fit. */
 import { html } from "../../vendor/htm-preact.js";
 
-const OUT = 5, DIE = 9, PAD = 16;   // the ink's width, the white edge's, and the room round the drawing for both
+const OUT = 5, PAD = 16;   // the ink's width, and the room round the drawing
 
 let palette = null;
 function colours() {
@@ -141,23 +141,22 @@ const CUT = {
   fxBrows: [[222, 104, 124, 25], [284, 116]], fxSmile: [[250, 190, 68, 27], [284, 202]], fxLaugh: [[248, 192, 72, 46], [284, 202]], fxSack: [[1, 189, 242, 257], [120, 429]], fxHug: [[152, 268, 130, 94], [284, 430]],
 };
 const pc = (n) => n.toFixed(2) + "%";
-/** where a part of the fox goes on his canvas (522 x 468, its edges' room included), and its joint */
+/** where a part of the fox goes on his canvas (522 x 468, the room round it included), and its joint */
 export const cut = (name) => { const [[x, y, w, h], [jx, jy]] = CUT[name]; return `left:${pc((x + PAD) / 5.22)};top:${pc((y + PAD) / 4.68)};width:${pc(w / 5.22)};height:${pc(h / 4.68)};transform-origin:${pc((jx - x) / w * 100)} ${pc((jy - y) / h * 100)};`; };
 
 /* ---------- from a drawing to a picture ---------- */
 const made = {};
 
-/** a picture's address (a data: URI, made once). look: "" the sticker (the ink, over its white edge and shadow), "flat" the ink alone, cut
-    close; and, on the sticker's own canvas, "edge" the white edge and shadow alone and "ink" the ink alone: for a picture in parts (Parts) */
+/** a picture's address (a data: URI, made once). look: "" the drawing over its shadow, "flat" the drawing alone, cut close; and, on
+    the first one's canvas, "shade" the shadow alone and "ink" the drawing alone: for a picture in parts (Parts), or one that turns as it flies */
 export function src(name, look = "") {
   const id = name + "|" + look;
   if (made[id]) return made[id].src;
   const c = colours(), [w, h, draw, bare] = ART[name], art = draw(c), flat = look === "flat", pad = flat ? OUT / 2 : PAD;
-  const edge = !bare && (look === "" || look === "edge"), ink = look !== "edge";
-  const all = (col) => `{fill:${col}!important;stroke:${col}!important;stroke-width:${OUT + DIE * 2}!important;opacity:1}`;
+  const shade = !bare && (look === "" || look === "shade"), ink = look !== "shade";
   const [X, Y, W, H] = CUT[name] ? CUT[name][0] : [-pad, -pad, w + pad * 2, h + pad * 2 + (flat ? 0 : 6)];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X} ${Y} ${W} ${H}" width="${W}" height="${H}"><style>svg>g{stroke:${c.navy600};stroke-width:${OUT};stroke-linejoin:round;stroke-linecap:round}${edge ? `.d *${all(c.white)}.s *${all(c.navy600)}` : ""}</style>`
-    + (edge ? `<g class="s" transform="translate(0 6)" opacity=".16">${art}</g><g class="d">${art}</g>` : "") + (ink ? `<g>${art}</g>` : "") + "</svg>";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X} ${Y} ${W} ${H}" width="${W}" height="${H}"><style>svg>g{stroke:${c.navy600};stroke-width:${OUT};stroke-linejoin:round;stroke-linecap:round}${shade ? `.s *{fill:${c.navy600}!important;stroke:${c.navy600}!important;stroke-width:${OUT}!important;opacity:1}` : ""}</style>`
+    + (shade ? `<g class="s" transform="translate(0 6)" opacity=".16">${art}</g>` : "") + (ink ? `<g>${art}</g>` : "") + "</svg>";
   made[id] = { src: "data:image/svg+xml," + encodeURIComponent(svg), w: W, h: H };
   return made[id].src;
 }
@@ -167,11 +166,11 @@ export function Pic({ n, w, look = "", class: cls = "", style = "", ...rest }) {
   return html`<img class=${"sk-pic" + (cls ? " " + cls : "")} src=${at} alt="" draggable="false" width=${m.w} height=${m.h} style=${(w ? `width:calc(${w} * var(--u));` : "") + style} ...${rest} />`;
 }
 
-/** a picture in parts, one over the other, as one sticker: every part's white edge first, then every part's ink, so no edge shows between two
-    parts. A part's edge and ink carry the same class (p-<name>), so a move given to that class takes both */
+/** a picture in parts, one over the other, as one: every part's shadow first, then every part, so no shadow falls on another part. A part and
+    its shadow carry the same class (p-<name>), so a move given to that class takes both */
 export function Parts({ of, w, class: cls = "", ...rest }) {
   return html`<span class=${"sk-parts" + (cls ? " " + cls : "")} style=${`width:calc(${w} * var(--u))`} ...${rest}>
-    ${["edge", "ink"].map((look) => of.map((n) => html`<${Pic} n=${n} look=${look} class=${"p-" + n} />`))}</span>`;
+    ${["shade", "ink"].map((look) => of.map((n) => html`<${Pic} n=${n} look=${look} class=${"p-" + n} />`))}</span>`;
 }
 
 export const NAMES = Object.keys(ART);
