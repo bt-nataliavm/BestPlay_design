@@ -11,7 +11,6 @@ They are pictures (shaded art), not vectors, and carry no tokens.
 |---|---|
 | `pattern.webp` | the games drawn on the head's blue (Figma `pattern 1` in the frame `wave`: white, faint, 1095 x 813, lossless), over the blue from its top (up 116 without the bar). The blue and its wave are not a picture: `HeadWave()` in `app/src/screens/home-current.js` draws the frame's three wave layers as their shapes in palette colours, so the page that scrolls under the head goes under the wave itself |
 | `double.webp` | Double Your Coins!, under the top card (a button: coming next) |
-| `streak.webp` | the streak, under it (a button: coming next) |
 | `double-small.webp` | Double Your Coins! as the head shows it folded, as the page scrolls (the Home screen's Head=Folded, 995 x 135): drawn from `double.png`'s own art, the target, the coin and the sparkles lifted out of it (a button: coming next) |
 | `card-fox.webp` | the fox on the cash onboarding's card (`CashCard()` in `app/src/screens/first-cash-ui.js`) |
 | `rest.webp` | the rest of the page under the card: the Mission Board to the end of the games, with the board's two tiles left out (the page's grey, `grey/50`, where they are) |

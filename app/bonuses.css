@@ -20,7 +20,21 @@
   background: url("assets/first-cash/rays.webp") center / 100% 100% no-repeat; opacity: .5; pointer-events: none; }
 .tp .t.bo-green, .bo-card .t.bo-green { color: var(--p-green-100); }
 .bo-pay { border-radius: calc(77 * var(--u)); background: var(--p-alpha-black-25); }
-.bo-claimed { display: grid; place-items: center; border-radius: calc(20 * var(--u)); background: var(--p-green-450); color: var(--p-white); font-size: calc(28 * var(--u)); font-weight: 500; }
+/* the streak on the Home (StreakRow): the bar and the flame go on as a day is claimed */
+.bo-row { color: var(--p-white); }
+.bo-row .t { font-weight: 500; }
+.bo-row .t.bold { font-weight: 700; }
+.bo-row img[src*="top-coin"] { object-fit: cover; }
+.bo-row-bg { border-radius: 0 0 calc(70 * var(--u)) calc(70 * var(--u)); background: var(--p-navy-350); }
+.bo-row-track, .bo-row-fill { border-radius: calc(17 * var(--u)); background: var(--p-alpha-black-40); }
+.bo-row-fill { background: var(--p-yellow-200); transition: width .6s var(--easing-smooth); }
+.bo-row-flame { transition: left .6s var(--easing-smooth); }
+.bo-row .t.bo-row-time { color: var(--p-yellow-100); }
+.bo-row-clock svg { display: block; width: 100%; height: 100%; fill: var(--p-yellow-100); }
+.bo-row-glow { overflow: hidden; mix-blend-mode: plus-lighter; }
+.bo-row-glow .back { rotate: 175deg; }
+.bo-row-pill { display: grid; place-items: center; border-radius: calc(20 * var(--u)); background: linear-gradient(var(--p-amber-200), var(--p-orange-450)); font-size: calc(36 * var(--u)); font-weight: 700;
+  box-shadow: 0 calc(4 * var(--u)) 0 var(--p-orange-700), inset 0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-yellow-50); --mo-sx0: .6; --mo-sy0: .6; animation: mo-in .4s var(--easing-bouncy) both; }
 
 /* Shortcut to big money!: the card on the Home, 1038 wide; open, its missions under its head */
 .hc-short { width: calc(1038 * var(--u)); padding: 0 0 calc(10 * var(--u)); margin-left: calc(21 * var(--u)); }
@@ -61,6 +75,6 @@
 .tp .t.bo-cancel { position: absolute; font-weight: 700; color: var(--p-blue-550); }
 
 @media (prefers-reduced-motion: reduce) {
-  .bo-card, .bo-track i, .bo-arrow, .bo-missions, .bo-sheet { transition: none; }
-  .tp-pop.on .bo-fox { animation: none; }
+  .bo-card, .bo-track i, .bo-arrow, .bo-missions, .bo-sheet, .bo-row-fill, .bo-row-flame { transition: none; }
+  .tp-pop.on .bo-fox, .bo-row-pill { animation: none; }
 }

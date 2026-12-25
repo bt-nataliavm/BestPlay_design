@@ -6,7 +6,7 @@
    Top to bottom, as the frame has it, in its own Figma pixels (1080 wide: .hc-k gives these parts --u for that width, app/home.css):
      - the head: the blue with its wave (HeadWave: Figma "wave", its three layers drawn here) and the games drawn on it (the pattern, a
        picture), the top card (TopCard: the coins, the time to the next conversion, Cash out), the first cash out's bar under it for the first-time player (CurrentCashBar, screens/first-cash-ui.js), Double Your Coins and the streak
-       (pictures; they open 2X Coins and the Bonus streak, screens/bonuses.js). Without the bar the two move up by its height and the blue with them, so its wave stays 79 under the streak.
+       (a picture, and StreakRow; they open 2X Coins and the Bonus streak, screens/bonuses.js). Without the bar the two move up by its height and the blue with them, so its wave stays 79 under the streak.
        While the Treasure Trove is on (for every player in the app, core/trove.js; Figma Event = On) the event is in the head
        (EventHead: Figma "Current UI/Event head"): the forest, the event's title and timer and the fox at the top, which open the event,
        the head's teal in place of the blue (EventWave: its Wave, 58 under the streak), and the top card and all under it 160 lower (EV);
@@ -27,7 +27,6 @@
    this UI is not built from our library. What a player can change is live: the coins, the cash, the time, the bar, the card. */
 import { html, useRef, useEffect } from "../../vendor/htm-preact.js";
 import { press } from "../ui/kit.js";
-import { toast } from "../ui/toast.js";
 import { TabBar } from "../ui/tab-bar.js";
 import { reducedMotion } from "../core/platform.js";
 import { useRemaining, hm, Countdown, words } from "../core/clock.js";
@@ -40,8 +39,8 @@ import { at, fold } from "../ui/onboarding-parts.js";
 import { useOnboarding } from "./onboarding-ui.js";
 import { CashCard, CurrentCashBar, CurrentAlerts, useFirstCash } from "./first-cash-ui.js";
 import { firstCash } from "../core/first-cash.js";
-import { bonuses, STREAK } from "../core/bonuses.js";
-import { Shortcut, StreakClaimed } from "./bonuses.js";
+import { bonuses } from "../core/bonuses.js";
+import { Shortcut, StreakRow, streakSays } from "./bonuses.js";
 
 const A = (f) => "assets/home-current/" + f;
 const H = (f) => "assets/home/" + f;   // the event's forest, the Events August card's and the Trove header's too
@@ -182,7 +181,6 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
   useStore(trove);   // the event is in the head while it is on
   useStore(bonuses);
   const b = bonuses.state;
-  const openStreak = () => bonuses.openStreak() || toast(`Come back tomorrow for day ${STREAK.day + 1}`);
   const lit = !!o && o.step === "tour" && o.tour === 1;   // the tour's coins turning into cash: the pill in gold
   const bar = !!f && !f.paid, dy = bar ? 0 : -BAR;   // without the bar the double, the streak and the picture move up
   const event = !!trove.state.on, ev = event ? EV : 0;   // the event in the head: the top card and all under it lower
@@ -239,9 +237,8 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
         <button class="f hm-btn hc-pic hc-up hc-full" style=${at(18, 452 + dy + ev, 1045, 202)} aria-label="Double Your Coins!" data-coach="double" onClick=${press(() => bonuses.openDouble())}>
           <img src=${A("double.webp")} alt="" />
         </button>
-        <button class="f hm-btn hc-pic hc-up hc-full streak" style=${at(5, 647 + dy + ev, 1051, 228)} aria-label="Streak" onClick=${press(openStreak)}>
-          <img src=${A("streak.webp")} alt="" />
-          ${b.streak && html`<${StreakClaimed} />`}
+        <button class="f hm-btn hc-pic hc-up hc-full streak" style=${at(5, 647 + dy + ev, 1051, 228)} aria-label=${streakSays(b)} onClick=${press(() => bonuses.openStreak())}>
+          <${StreakRow} days=${b.days} claim=${!b.streak} />
         </button>
         <button class="f hm-btn hc-pic hc-small" style=${at(42, 415 + dy, 995, 135)} aria-label="Double Your Coins!" onClick=${press(() => bonuses.openDouble())}>
           <img src=${A("double-small.webp")} alt="" />

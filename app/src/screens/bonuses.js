@@ -1,7 +1,7 @@
 /* The Home's bonuses, from the Figma page "Home - Bonuses" (test file), after the team's own designs: 2X Coins (Double Your Coins opens it),
    the Bonus streak (the streak), Shortcut to big money! with its missions (the card on the Home) and Rate us (the Profile). Their popups
    are over every screen (BonusesLayer, main.js), the logic in core/bonuses.js. Each part is its Figma component with the same
-   properties: Double coins/Popup card and Timer, Streak/Flame, Shortcut/Card, Mission and Popup card, Rate us/Sheet and Star. Placed in
+   properties: Double coins/Popup card and Timer, Streak/Row and Flame, Shortcut/Card, Mission and Popup card, Rate us/Sheet and Star. Placed in
    Figma pixels, 1080 wide (app/bonuses.css; the popups' frame is app/lucky-draw.css's .xp-…). */
 import { html, useEffect, useRef, useState } from "../../vendor/htm-preact.js";
 import { useStore } from "../core/store.js";
@@ -14,11 +14,13 @@ import { toast } from "../ui/toast.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { at, VideoIcon, WaitLine } from "../ui/onboarding-parts.js";
 import { Burst, LetterWave, useUp } from "../ui/motion.js";
-import { flyTo, rectOf } from "../ui/fly.js";
+import { BILLS, flyTo, rectOf } from "../ui/fly.js";
 import { PopupStage } from "../ui/popup-stage.js";
 
 const A = (f) => "assets/bonuses/" + f;
 const COIN = "assets/home/top-coin.png";
+const BILL = "assets/bonuses/streak-bill.webp";
+const DAY_X = [97, 271, 413, 555, 697, 838, 978];   // the middle of each day on the streak
 const noop = () => {};
 
 const Button = ({ label, y, tone = "claim", video = false, off = false, onClick = noop }) => html`<button class=${`f ob-btn tp-btn xp-btn ${tone}` + (off ? "" : tone === "go" ? " mo-highlight mo-shine" : " mo-highlight")}
@@ -64,21 +66,43 @@ export const Flame = ({ day = "2", x = 0, y = 0 }) => html`<span class="f xp-pop
   <span class="t c xp-title white" style=${at(197, 440, 366, 157, 100)}>${day}</span>
 </span>`;
 
-export const StreakPopup = ({ day = STREAK.day, longest = STREAK.longest, pay = STREAK.pay, live = true, payRef, onClaim = noop, onLater = noop }) => html`
+/** the day to claim: pay is { coins } or { cash }, as STREAK.pays has it */
+export const StreakPopup = ({ day = 2, longest = STREAK.longest, pay = STREAK.pays[day - 1], live = true, payRef, onClaim = noop, onLater = noop }) => html`
   <h2 class="t c xp-title white" style=${at(0, 250, 1080, 157, 100)}><${LetterWave} text="Bonus" /></h2>
   <p class="t c trv-num xp-title" style=${at(0, 407, 1080, 157, 100)}>streak</p>
   <p class="t c" style=${at(0, 610, 1080, 60, 48)}>Longest streak:</p>
   <p class="t c bold bo-green" style=${at(0, 680, 1080, 76, 60)}>${longest} days</p>
   <${Flame} day=${day} x=${160} y=${800} />
   <span class="f bo-pay" style=${at(259, 1600, 562, 153)} ref=${payRef}>
-    <span class="t c xp-title white" style=${at(71, -2, 220, 157, 100)}>+${pay}</span>
-    <img class="f" style=${at(341, 20, 96, 112)} src=${COIN} alt="" /><img class="f" style=${at(396, 20, 96, 112)} src=${COIN} alt="coins" />
+    ${pay.cash ? html`<span class="t c xp-title white" style=${at(31, -2, 330, 157, 100)}>+${fmt.cash(pay.cash)}</span><img class="f" style=${at(353, -7, 166, 166)} src=${BILL} alt="" />`
+      : html`<span class="t c xp-title white" style=${at(71, -2, 220, 157, 100)}>+${pay.coins}</span>
+    <img class="f" style=${at(341, 20, 96, 112)} src=${COIN} alt="" /><img class="f" style=${at(396, 20, 96, 112)} src=${COIN} alt="coins" />`}
   </span>
   <${Button} label="Claim!" video y=${1890} off=${!live} onClick=${onClaim} />
   <${Link} label="Later" y=${2140} off=${!live} onClick=${onLater} />`;
 
-/** over the streak picture's CLAIM! on the Home, once today's coins are claimed (in the picture's pixels, 1051 x 228) */
-export const StreakClaimed = () => html`<span class="f bo-claimed" style=${at(193, 85, 162, 77)}>Claimed</span>`;
+/** the streak on the Home (Figma "Streak/Row": Days, Claim, Time), 1051 x 228: days claimed, the flame on the last one and the bar up to it;
+    claim: the next day can be claimed, CLAIM! on it in place of what it pays. The flame and the bar go on as a day is claimed */
+export function StreakRow({ days = 1, claim = true, time = "23h 45m" }) {
+  const flame = days ? DAY_X[days - 1] : 0, on = claim && days < 7, pill = days === 6 ? 958 : on ? DAY_X[days] + 3 : 0;
+  return html`<span class="f bo-row" style=${at(0, 0, 1051, 228)} aria-hidden="true">
+    <span class="f bo-row-bg" style=${at(13, 0, 1038, 228)}></span>
+    <span class="t bold" style=${at(172, 15, 140, 48, 36)}>Bonus:</span><span class="t" style=${at(312, 15, 226, 48, 36)}>reach target</span>
+    <img class="f" style=${at(548, 16, 49, 45)} src=${A("streak-target.webp")} alt="" />
+    <span class="t" style=${at(603, 15, 190, 48, 36)}>every day!</span>
+    <span class="f bo-row-clock" style=${at(796, 15, 50, 50)}><${ClockIcon} /></span><span class="t bold bo-row-time" style=${at(850, 13, 190, 53, 42)}>${time}</span>
+    <span class="f bo-row-track" style=${at(53, 103, 958, 34)}></span>
+    <span class="f bo-row-fill" style=${at(53, 103, on && days ? pill - 53 : days === 7 ? 942 : days ? flame - 53 : 0, 34)}></span>
+    ${STREAK.pays.map((p, i) => i >= days + (on ? 1 : 0) && (p.cash ? html`<img key=${i} class="f" style=${at(DAY_X[i] - (i === 6 ? 28 : 34), 81, 76, 76)} src=${BILL} alt="" />`
+      : html`<img key=${i} class="f" style=${at(DAY_X[i] - 23, 90, 46, 54)} src=${COIN} alt="" />`))}
+    ${on && days > 0 && html`<span key=${"g" + days} class="f bo-row-glow" style=${at(flame, 80, pill - flame, 90)}><img class="f" style=${at(-77, 8, 236, 43)} src=${A("streak-glow.webp")} alt="" /><img class="f back" style=${at(-73, 15, 263, 43)} src=${A("streak-glow.webp")} alt="" /></span>`}
+    ${on && html`<span key=${"p" + days} class="f bo-row-pill" style=${at(pill - 72.5, 89, 145, 66)}>CLAIM!</span>`}
+    ${days > 0 && html`<img key="flame" class="f bo-row-flame" style=${at(flame - 30, 65, 60, 78)} src=${A("flame.webp")} alt="" />`}
+    ${DAY_X.map((x, i) => html`<span class="t c" style=${at(x - 60, 156, 120, 48, 36)}>${i ? i + 1 : "Day 1"}</span>`)}
+  </span>`;
+}
+/** what a screen reader says for it */
+export const streakSays = ({ days, streak }) => (streak ? `Streak: day ${days} claimed, go on to the next day` : `Streak: day ${days + 1} to claim`);
 
 /* ---------- Shortcut to big money! ---------- */
 
@@ -168,12 +192,13 @@ export function BonusesLayer({ nav }) {
   const s = bonuses.state, p = s.popup, path = nav.path, heap = useRef(null), pill = useRef(null), was = useRef(path);
   useEffect(() => nav.subscribe(() => { if (nav.path !== was.current) { was.current = nav.path; bonuses.close(); } }), []);
   const close = () => bonuses.close(), fly = (ref) => () => flyTo(rectOf(ref.current), '.layer.on [data-fly="balance"]', 12);
+  const flyPay = (pay) => (pay.cash ? flyTo(rectOf(pill.current), '.layer.on [data-home="cash"]', 8, BILLS) : fly(pill)());
   const besty = () => { toast("Tell Besty what we can do better"); nav.go("/profile/chat"); };
   const kinds = { start: "2X Coins", active: "2X Coins", earned: "2X Coins" };
   return html`
     <${PopupStage} value=${kinds[p] && { state: p, earned: s.earned, until: s.until }} label="2X Coins" pad=${160} onClose=${close}>${(v, on) => html`<${DoublePopup} key=${v.state} state=${v.state} earned=${v.earned} live=${on && !s.wait}
       time=${v.state === "start" ? "24:00:00" : html`<${Countdown} at=${v.until} />`} onStart=${() => bonuses.startDouble()} onOk=${close} onSkip=${close} />`}<//>
-    <${PopupStage} value=${p === "streak" && { on: true }} label="Bonus streak" pad=${160} tone="bo-blue" onClose=${close}>${(v, on) => html`<${StreakPopup} live=${on && !s.wait} payRef=${pill} onClaim=${() => bonuses.claimStreak(fly(pill))} onLater=${close} />`}<//>
+    <${PopupStage} value=${p === "streak" && bonuses.today} label="Bonus streak" pad=${160} tone="bo-blue" onClose=${close}>${(v, on) => html`<${StreakPopup} day=${v.day} pay=${v.pay} live=${on && !s.wait} payRef=${pill} onClaim=${() => bonuses.claimStreak(flyPay)} onLater=${close} />`}<//>
     <${PopupStage} value=${p === "mission" && { pay: bonuses.payOf(s.mission) }} label="Mission complete" pad=${160} onClose=${close}>${(v, on) => html`<${MissionPopup} pay=${v.pay} live=${on && !s.wait} heapRef=${heap}
       onDouble=${() => bonuses.claimMission(true, fly(heap))} onClaim=${() => bonuses.claimMission(false, fly(heap))} />`}<//>
     <${PopupStage} value=${(p === "rate" || p === "thanks") && { thanks: p === "thanks" }} label="Rate us" sheet onClose=${close}>${(v, on) => html`<${RateSheet} thanks=${v.thanks} stars=${s.stars} live=${on} onRate=${(n) => bonuses.rate(n, besty)}
@@ -189,7 +214,9 @@ export function bonusesFeature() {
     debug.set("bonus-missions", { title: "Shortcut to big money!", scope: HOME, items: [["None done", 0], ["1 claimed", 1], ["All claimed", 3]].map(([label, k]) => ({ label, pick: s.open && n === k, run: () => bonuses.jumpMissions(k) })) });
     debug.set("bonus-double", { title: "2X Coins", scope: HOME, items: [
       { label: "Not started", run: () => bonuses.stopDouble() }, { label: "Just started", run: () => bonuses.jumpDouble(0) }, { label: "50,000 earned", run: () => bonuses.jumpDouble(50000) }] });
-    debug.set("bonus-streak", { title: "Bonus streak", scope: HOME, items: [{ label: "Day 2 to claim", run: () => bonuses.jumpStreak() }] });
+    debug.set("bonus-streak", { title: "Bonus streak", scope: HOME, items: [
+      ...STREAK.pays.map((_, i) => ({ label: `Day ${i + 1} to claim`, pick: !s.streak && s.days === i, run: () => bonuses.jumpStreak(i + 1) })),
+      { label: "All 7 claimed", pick: s.streak && s.days === 7, run: () => bonuses.jumpStreak(7, true) }] });
     debug.set("bonus-rate", { title: "Rate us", scope: ["/profile"], items: [{ label: "Ask for stars", run: () => bonuses.openRate() }] });
   };
   groups();
