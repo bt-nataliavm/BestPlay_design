@@ -6,12 +6,12 @@
    August is the $4,000 Treasure Trove, drawn with the forest of the Home's event head (EventHead, screens/home-current.js) and the event's emerald bar: its
    card opens the event's page (screens/trove.js; the first time, the intro comes up before it); its title's timer counts to the same end as the page's ("event" in core/clock.js), and once the player has
    qualified it says "Hurry up! Event is on!" with their share and the sack of money; once it has ended and the next one is not ready,
-   "Event ended" and Event Ended under the title, as the Home's banner then, and it opens Previous rewards. July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
+   "Event ended" and Event Ended under the title, as the Home's banner then, and it opens Previous rewards. July is the Lucky Draw, with its own countdown and
+   the player's tickets (x2, core/lucky-draw.js): its card opens the Lucky Draw's page (screens/lucky-draw.js); June is coming soon. The mystery box on the
    August card hops now and then while the event runs (still once it has ended); the Lucky Draw tickets jump and flip, land, the x2 pops and a shine runs over them (events.css). When the screen is in place the three cards come up and
    fade in, one after another. */
 import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered } from "../ui/kit.js";
-import { soon } from "../ui/toast.js";
 import { TabBar } from "../ui/tab-bar.js";
 import { HeadTitle, ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
@@ -20,6 +20,7 @@ import { TroveTitle } from "../ui/trove-title.js";
 import { Qualification } from "../ui/qualification.js";
 import { trove, barOf, GOAL, shareOf, cents as centsOf } from "../core/trove.js";
 import { useStore } from "../core/store.js";
+import { luckyDraw } from "../core/lucky-draw.js";
 
 const A = (f) => "assets/events/" + f;
 const H = (f) => "assets/home/" + f;
@@ -71,16 +72,18 @@ function August({ i, onOpen, state }) {
   </section>`;
 }
 
-function July({ i }) {
+function July({ i, onOpen }) {
   const left = useRemaining("july", 60);
+  useStore(luckyDraw);
+  const n = luckyDraw.state.tickets;
   return html`<section class="ev-card enter" style=${`--i:${i}`}>
     <${MonthRow} month="July" when=${html`<${Countdown} id="july" />`} clock tick />
-    <button class="hm-btn ev-art jul" aria-label=${`Lucky Draw: win real rewards, get more tickets, two times. Ends in ${words(left)}.`} onClick=${press(soon("Lucky Draw"))}>
+    <button class="hm-btn ev-art jul" aria-label=${`Lucky Draw: win real rewards, get more tickets, you have ${n}. Ends in ${words(left)}.`} onClick=${press(onOpen)}>
       <span class="t c" style="--x:407;--y:72;--w:533;--fs:48">Win real rewards!</span>
       <img class="f" style="--x:427.8;--y:150.9;--w:523.4;--h:91.8" src=${A("jul-title.webp")} alt="" />
       <span class="f ev-tickets" style="--x:-19;--y:46;--w:426;--h:320"><img src=${A("jul-tickets.webp")} alt="" /><i class="ev-shine"></i></span>
       <span class="f ev-x2" style="--x:142;--y:288;--w:199;--h:91"></span>
-      <span class="t c ev-x2-text" style="--x:142;--y:288;--w:199;--fs:60">x2</span>
+      <span class="t c ev-x2-text" style="--x:142;--y:288;--w:199;--fs:60">x${n}</span>
       <span class="f ev-pill" style="--x:446;--y:272;--w:494;--h:104"></span>
       <span class="t c bold" style="--x:497;--y:288;--w:391;--fs:48">Get more tickets</span>
     </button>
@@ -98,7 +101,7 @@ function June({ i }) {
 }
 
 /** a month's card (Figma "Events/Card", Month = August, July or June; State = Qualifying or Qualified, August's): its row and its
-    picture. i is its place in the entrance (60 ms apart); onOpen is what August's card does (the Treasure Trove); state: August's, when
+    picture. i is its place in the entrance (60 ms apart); onOpen is what August's and July's cards do (the Treasure Trove, the Lucky Draw); state: August's, when
     not the event's own */
 const MONTH = { August, July, June };
 export const EventCard = ({ month = "August", state, i = 0, onOpen = noop }) => html`<${MONTH[month]} i=${i} onOpen=${onOpen} state=${state} />`;
@@ -113,7 +116,7 @@ export function Events({ nav }) {
     </div>
     <div class="ev-scroll" ref=${list}>
       <${EventCard} month="August" i=${0} onOpen=${() => (trove.state.phase === "ended" ? nav.go("/events/trove/rewards") : trove.ask() || nav.go("/events/trove"))} />
-      <${EventCard} month="July" i=${1} />
+      <${EventCard} month="July" i=${1} onOpen=${() => nav.go("/events/lucky-draw")} />
       <${EventCard} month="June" i=${2} />
     </div>
     <${TabBar} nav=${nav} on="events" onTop=${() => list.current && list.current.scrollTo({ top: 0, behavior: "smooth" })} />

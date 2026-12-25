@@ -20,6 +20,8 @@ import "../../app/referral.css";
 import "../../app/roulette.css";
 import "../../app/help.css";
 import "../../app/banner.css";
+import "../../app/lucky-draw.css";
+import "../../app/bonuses.css";
 import "../../app/motion.css";
 import "./storybook.css";
 
@@ -66,6 +68,6 @@ export const parameters = {
   controls: { expanded: true, sort: "none" },
   docs: { toc: true },
   options: {
-    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Current UI", "Events", "Leaderboard", "Trove", "Tasks", "Money Safe", "Onboarding", "First cash out", "Roulette", "Referral", "Cash out", "Help", "Banner"] },
+    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Current UI", "Events", "Leaderboard", "Lucky Draw", "Double coins", "Streak", "Shortcut", "Rate us", "Trove", "Tasks", "Money Safe", "Onboarding", "First cash out", "Roulette", "Referral", "Cash out", "Help", "Banner"] },
   },
 };

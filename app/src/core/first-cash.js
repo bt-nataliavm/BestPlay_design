@@ -22,6 +22,7 @@
             cash out (appOpen), and the sheet is Well done! */
 import { FLOW } from "./onboarding-flow.js";
 import { cashout } from "./cashout.js";
+import { coins as playerCoins } from "./coins.js";
 import { onboarding, hooks as obHooks } from "./onboarding.js";
 import { remaining, shift } from "./clock.js";
 import { createStore } from "./store.js";
@@ -131,7 +132,7 @@ setInterval(() => {
   if (remaining("convert") === 0) { const turn = Math.floor(Date.now() / 1000); if (turn - lastTurn > 2) { lastTurn = turn; convert(s); } }
 }, 500);
 async function convert(s) {
-  const n = onboarding.convertCoins();
+  const n = playerCoins.convert();
   if (!n) return;
   const cash = round(n * RATE), was = balance();
   if (!(await land(s, hooks.rect('[data-coach="convert"]'), cash))) return;

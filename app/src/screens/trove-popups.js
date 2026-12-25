@@ -48,6 +48,7 @@ import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
 import { Sparkles, GLINTS } from "../ui/sparkle.js";
 import { at } from "../ui/onboarding-parts.js";
+import { useShown } from "../ui/popup-stage.js";
 import { flyTo, rectOf, BILLS } from "../ui/fly.js";
 import { Header, ShareBlock, Qualification, HILLS } from "./trove.js";
 
@@ -214,20 +215,6 @@ export const TroveClaim = ({ prize = "$0.56", potRef, k = 1 }) => html`<div clas
 </div>`;
 
 /* ---------- the layer: what the event's state puts up ---------- */
-
-// shown while it is wanted, and a moment after, so it fades out; v is what it showed last; on: in place (after its first frame)
-function useShown(value, ms = 320) {
-  const last = useRef(value), open = !!value;
-  if (open) last.current = value;
-  const [mounted, setMounted] = useState(open), [on, setOn] = useState(false);
-  useEffect(() => {
-    if (open) { setMounted(true); const r = requestAnimationFrame(() => requestAnimationFrame(() => setOn(true))); return () => cancelAnimationFrame(r); }
-    setOn(false);
-    const t = setTimeout(() => setMounted(false), ms);
-    return () => clearTimeout(t);
-  }, [open]);
-  return { v: last.current, show: open || mounted, on: on && open };
-}
 
 // the card a little smaller on a short screen, so the whole of it fits (Figma's card is 1406 tall, its centre 193 under the screen's);
 // below: how far what goes with it reaches under the card (the intro's Close x, 168; You won's taller card, 66, and the claim that

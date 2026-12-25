@@ -24,6 +24,7 @@ import { fmt } from "../core/format.js";
 import { help, POPULAR, BY_ID, USER_ID, MAX, BESTY, search, answer } from "../core/help.js";
 import { embed } from "../core/embed.js";
 import { become } from "../core/player.js";
+import { bonuses } from "../core/bonuses.js";
 import { cashout } from "../core/cashout.js";
 import { InviteBanner } from "./referral-ui.js";
 import { onTop } from "../core/nav.js";
@@ -172,7 +173,7 @@ const SETTINGS = (nav) => [
   ["Application Settings", [
     ["Language", "Choose your preferred language", soon("Language")],
     ["Tell a Friend", "Tell friends to earn money", () => nav.go("/referral")],
-    ["Rate Us", "Like the app? Tell us your thoughts", soon("Rate Us")],
+    ["Rate Us", "Like the app? Tell us your thoughts", () => bonuses.openRate()],
   ]],
   ["General Information", [
     ["Help Center", "Quick fixes for the most common questions", () => nav.go("/profile/help")],

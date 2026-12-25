@@ -1,0 +1,80 @@
+/* The Home's bonuses (screens/bonuses.js), from the Figma page "Home - Bonuses": 2X Coins, the Bonus streak, Shortcut to big money! and Rate
+   us. Figma pixels times --u, 1080 across; the colours are the palette's. The popups' frame is .xp-… (lucky-draw.css). */
+
+/* 2X Coins */
+.bo-timer { border-radius: calc(36 * var(--u)); background: var(--p-alpha-black-50); }
+.bo-double { overflow: hidden; border-radius: calc(70 * var(--u)); background: linear-gradient(var(--p-pink-500), var(--p-red-500) 45%); }
+.bo-hill { border-radius: 50%; background: var(--p-white); }
+.xp-title em { font-style: normal; color: var(--p-yellow-200); }
+.bo-double ~ .xp-title.white { -webkit-text-stroke: 0; }
+.tp-pop.on .bo-fox { --mo-y0: calc(300 * var(--u)); animation: mo-in .55s .2s var(--easing-bouncy) both; }
+.tp .t.bo-navy { color: var(--p-navy-350); }
+.tp .t.bo-pink { color: var(--p-pink-500); }
+.tp .t.bo-was { color: var(--p-grey-200); text-decoration: line-through; }
+.bo-now { display: flex; align-items: center; justify-content: center; gap: calc(80 * var(--u)); font-size: calc(100 * var(--u)); font-weight: 700; color: var(--p-purple-500); }
+.bo-now img { width: calc(96 * var(--u)); height: calc(112 * var(--u)); }
+
+/* the Bonus streak: its own blue in place of the dim, the rays behind the flame */
+.tp-pop.bo-blue { background: linear-gradient(var(--p-blue-550), var(--p-navy-350)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tp-pop.bo-blue::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(1500 * var(--u)); height: calc(1265 * var(--u)); margin: calc(-653 * var(--u)) 0 0 calc(-750 * var(--u));
+  background: url("assets/first-cash/rays.webp") center / 100% 100% no-repeat; opacity: .5; pointer-events: none; }
+.tp .t.bo-green, .bo-card .t.bo-green { color: var(--p-green-100); }
+.bo-pay { border-radius: calc(77 * var(--u)); background: var(--p-alpha-black-25); }
+/* the streak on the Home (StreakRow): the bar and the flame go on as a day is claimed */
+.bo-row { color: var(--p-white); }
+.bo-row .t { font-weight: 500; }
+.bo-row .t.bold { font-weight: 700; }
+.bo-row img[src*="top-coin"] { object-fit: cover; }
+.bo-row-bg { border-radius: 0 0 calc(70 * var(--u)) calc(70 * var(--u)); background: var(--p-navy-350); }
+.bo-row-track, .bo-row-fill { border-radius: calc(17 * var(--u)); background: var(--p-alpha-black-40); }
+.bo-row-fill { background: var(--p-yellow-200); transition: width .6s var(--easing-smooth); }
+.bo-row-flame { transition: left .6s var(--easing-smooth); }
+.bo-row .t.bo-row-time { color: var(--p-yellow-100); }
+.bo-row-clock svg { display: block; width: 100%; height: 100%; fill: var(--p-yellow-100); }
+.bo-row-glow { overflow: hidden; mix-blend-mode: plus-lighter; }
+.bo-row-glow .back { rotate: 175deg; }
+.bo-row-pill { display: grid; place-items: center; border-radius: calc(20 * var(--u)); background: linear-gradient(var(--p-amber-200), var(--p-orange-450)); font-size: calc(36 * var(--u)); font-weight: 700;
+  box-shadow: 0 calc(4 * var(--u)) 0 var(--p-orange-700), inset 0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-yellow-50); --mo-sx0: .6; --mo-sy0: .6; animation: mo-in .4s var(--easing-bouncy) both; }
+
+/* Shortcut to big money!: the card on the Home, 1038 wide; open, its missions under its head */
+.hc-short { width: calc(1038 * var(--u)); padding: 0 0 calc(10 * var(--u)); margin-left: calc(21 * var(--u)); }
+.bo-card { position: relative; width: calc(1038 * var(--u)); height: calc(335 * var(--u)); overflow: hidden; border-radius: calc(70 * var(--u)); background: linear-gradient(var(--p-purple-500), var(--p-blue-750));
+  color: var(--p-white); transition: height .4s cubic-bezier(.2, .7, .3, 1); }
+.bo-card.open { height: calc(849 * var(--u)); }
+.bo-card img { display: block; max-width: none; }
+.bo-card .t.bold { font-weight: 700; }
+.bo-head { position: absolute; left: 0; top: 0; width: 100%; height: calc(335 * var(--u)); color: inherit; font-weight: 500; }
+.bo-head:active { scale: 1; }
+.bo-crop { overflow: hidden; }
+.bo-time { border-radius: calc(26 * var(--u)); background: var(--p-alpha-black-50); }
+.bo-yellow { color: var(--p-yellow-100); }
+.bo-gold { color: var(--p-yellow-200); }
+.bo-head .xp-title.white { -webkit-text-stroke: calc(12 * var(--u)) var(--p-navy-600); }
+.bo-track { box-sizing: border-box; border-radius: calc(13 * var(--u)); border: calc(5 * var(--u)) solid var(--p-cyan-350); background: var(--p-navy-350); }
+.bo-track i { display: block; height: 100%; border-radius: calc(10 * var(--u)); background: var(--p-green-100); transition: width .6s cubic-bezier(.33, 0, .3, 1); }
+.bo-arrow { fill: var(--p-white); transition: rotate .3s ease-out; }
+.bo-card.open .bo-arrow { rotate: 180deg; }
+.bo-missions { position: absolute; left: calc(37 * var(--u)); top: calc(345 * var(--u)); margin: 0; padding: 0; list-style: none; opacity: 0; transition: opacity .25s; }
+.bo-card.open .bo-missions { opacity: 1; }
+.bo-mission { position: relative; width: calc(964 * var(--u)); height: calc(140 * var(--u)); margin-bottom: calc(17 * var(--u)); overflow: hidden; list-style: none; border-radius: calc(32 * var(--u)); background: var(--p-blue-50); color: var(--p-navy-600); }
+.bo-panel { background: var(--p-blue-350); }
+.bo-says { display: flex; align-items: center; font-size: calc(42 * var(--u)); line-height: 1.26; font-weight: 500; }
+.bo-mission .ob-btn { font-size: calc(36 * var(--u)); }
+.bo-veil { box-sizing: border-box; border: calc(5 * var(--u)) solid var(--p-green-100); border-radius: calc(32 * var(--u)); }
+.bo-veil::before { content: ""; position: absolute; inset: 0; border-radius: calc(27 * var(--u)); background: var(--p-green-800); opacity: .6; }
+.bo-pcard { border-radius: calc(70 * var(--u)); background: linear-gradient(var(--p-purple-500), var(--p-blue-750)); }
+
+/* Rate us: a white sheet at the foot, up to the screen's edge */
+.bo-sheet { position: absolute; left: 50%; bottom: 0; width: calc(1080 * var(--u)); height: calc(var(--sh) * var(--u) + var(--safe-b)); margin-left: calc(-540 * var(--u)); border-radius: calc(70 * var(--u)) calc(70 * var(--u)) 0 0; background: var(--p-white);
+  translate: 0 100%; transition: translate .4s cubic-bezier(.2, .7, .3, 1), height .35s cubic-bezier(.2, .7, .3, 1); }
+.tp-pop.on > .bo-sheet { translate: 0 0; }
+.bo-smile { fill: none; stroke: var(--p-navy-350); stroke-width: 11.6; stroke-linejoin: round; }
+.tp .t.bo-grey { color: var(--p-grey-500); }
+.bo-star { display: block; width: 100%; height: 100%; fill: none; stroke: var(--p-blue-550); stroke-width: 8.2; stroke-linejoin: round; transition: fill .15s, stroke .15s; }
+.bo-star.on { fill: var(--p-yellow-200); stroke: var(--p-yellow-200); }
+.tp .t.bo-cancel { position: absolute; font-weight: 700; color: var(--p-blue-550); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bo-card, .bo-track i, .bo-arrow, .bo-missions, .bo-sheet, .bo-row-fill, .bo-row-flame { transition: none; }
+  .tp-pop.on .bo-fox, .bo-row-pill { animation: none; }
+}
