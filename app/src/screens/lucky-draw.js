@@ -204,6 +204,6 @@ export function luckyDrawFeature() {
   debug.set("lucky-draw", { title: "Lucky Draw", scope: ["/events/lucky-draw"], items: [
     { label: "You win $100", run: () => luckyDraw.win("Cash") },
     { label: "You win the iPhone", run: () => luckyDraw.win("iPhone") },
-    { label: "Start again", run: () => { luckyDraw.reset(); coins.reset(); } },
+    { label: "Start again", run: () => luckyDraw.again() },
   ] });
 }

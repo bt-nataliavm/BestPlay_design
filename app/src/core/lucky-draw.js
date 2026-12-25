@@ -26,7 +26,7 @@ export const PRIZES = {
 };
 
 const store = createStore(), emit = store.emit;
-const fresh = () => ({ tickets: 2, popup: null, pick: 5, prize: "Cash" });
+const fresh = () => ({ tickets: 2, spent: 0, popup: null, pick: 5, prize: "Cash" });
 let S = fresh();
 
 export const luckyDraw = {
@@ -34,6 +34,8 @@ export const luckyDraw = {
   subscribe: store.subscribe,
   get version() { return store.version; },
   reset() { S = fresh(); emit(); },
+  /** the debug menu: as it was, the coins spent on tickets given back */
+  again() { const n = S.spent; luckyDraw.reset(); if (n) coins.add(n); },
 
   /** Buy tickets: 5 picked, or the largest pack the coins buy when they do not buy 5 */
   buy() {
@@ -46,6 +48,7 @@ export const luckyDraw = {
   /** the coins go, the tickets are on their way */
   pay() {
     if (S.popup !== "buy" || !S.pick || !coins.spend(packOf(S.pick).cost)) return;
+    S.spent += packOf(S.pick).cost;
     S.popup = "purchased";
     emit();
   },
