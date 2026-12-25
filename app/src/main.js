@@ -13,6 +13,8 @@ import { Events } from "./screens/events.js";
 import { Leaders } from "./screens/leaders.js";
 import { Trove, TroveRewards, troveFeature } from "./screens/trove.js";
 import { TroveLayer } from "./screens/trove-popups.js";
+import { LuckyDraw, LuckyDrawLayer, luckyDrawFeature } from "./screens/lucky-draw.js";
+import { BonusesLayer, bonusesFeature } from "./screens/bonuses.js";
 import { Tasks, Safe, tasksFeature } from "./screens/tasks.js";
 import { cashoutFeature } from "./screens/cashout-ui.js";
 import { firstCashFeature } from "./screens/first-cash-ui.js";
@@ -30,6 +32,7 @@ const routes = [
   { pattern: "/", screen: Home },
   { pattern: "/events", screen: Events },
   { pattern: "/events/trove", screen: Trove },
+  { pattern: "/events/lucky-draw", screen: LuckyDraw },
   { pattern: "/trove", screen: Trove },   // the same page from the Home's popups: back is the Home
   { pattern: "/events/trove/rewards", screen: TroveRewards },   // the winners of the event before, from the page's See previous rewards
   { pattern: "/trove/rewards", screen: TroveRewards },
@@ -54,6 +57,13 @@ const tpHost = Object.assign(document.createElement("div"), { className: "tpx tp
 overlay.appendChild(tpHost);
 render(html`<${TroveLayer} nav=${nav} />`, tpHost);
 
+// The Lucky Draw's popups (screens/lucky-draw.js) and the Home's bonuses' (screens/bonuses.js), the same way.
+for (const Layer of [LuckyDrawLayer, BonusesLayer]) {
+  const host = Object.assign(document.createElement("div"), { className: "tpx tp xpx" });
+  overlay.appendChild(host);
+  render(html`<${Layer} nav=${nav} />`, host);
+}
+
 // The referral program's layer (the share sheet, the popups, the notification) goes over every screen. It is added after the debug
 // dashboard is drawn, because drawing into #overlay clears whatever else is in it.
 const rfHost = Object.assign(document.createElement("div"), { className: "rfx" });
@@ -62,7 +72,7 @@ render(html`<${ReferralLayer} nav=${nav} />`, rfHost);
 
 // Each feature puts its groups in the debug dashboard (core/debug.js) and keeps them up to date, next to its own screens; a flow the
 // website's web-app page runs also says how (core/embed.js). To add one: write its feature(nav) beside its screens and list it here.
-const flows = [homeFeature, firstCashFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature, helpFeature].map((feature) => feature(nav)).filter(Boolean);
+const flows = [homeFeature, firstCashFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature, helpFeature, luckyDrawFeature, bonusesFeature].map((feature) => feature(nav)).filter(Boolean);
 
 holdFullScreen(document.getElementById("app"));
 startFit(document.getElementById("app"));   // a text too long for its box takes a smaller size of its scale

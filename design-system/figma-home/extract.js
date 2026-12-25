@@ -8,7 +8,8 @@
    "Referral components" on the page "Engage · Referral flow", "Help components" on the page "Home - Help", "First cash out
    components" on the page "Home - First cash out new", and the page "Home - First cash out current" itself, whose components sit
    loose on it (the Home as the app shows it now, Current UI/..., and the first cash out's parts on it), and "Banner components" on the
-   page "Games · Integrated banner" (the BestPlay bar over a partner game, Banner/...): a page in SECTIONS is read
+   page "Games · Integrated banner" (the BestPlay bar over a partner game, Banner/...), and the pages "Home - Lucky Draw" (Lucky Draw/...)
+   and "Home - Bonuses" (Double coins/..., Streak/..., Shortcut/..., Rate us/...) themselves: a page in SECTIONS is read
    like a section, its top-level components (each section is read on its own page). PALETTE is the collection "Palette", the shared colours, which every layer wears directly
    (there are no screen colour sets): a layer's colour is read as "var:<palette name> #hex". A component set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card,
    Tasks/Task card, Money Safe/Gem bar, Onboarding/Boost card) is read variant by variant, as "<set> / <variant>". A page or screen component (a
@@ -17,7 +18,7 @@
    page and Help/All questions page; Current UI/Home screen, the Home as the app shows it now, a set by Head) is read as its rows' instances only, each with its
    props and where it sits: what is inside them is read with their own components. The whole result is over the 48 KB a
    use_figma call returns: set ONLY to a pattern of component names to read a part at a time (null reads all). */
-const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', PAGE, '31950:617', '31445:911', '32246:3', '32315:3', '32518:34576', '32624:18'];
+const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', PAGE, '31950:617', '31445:911', '32246:3', '32315:3', '32518:34576', '32624:18', '32815:10', '32821:660'];
 const PALETTE = 'VariableCollectionId:31729:621';
 const ONLY = null;   // e.g. /^Home\// for the Home's components only
 const page = await figma.getNodeByIdAsync(PAGE);

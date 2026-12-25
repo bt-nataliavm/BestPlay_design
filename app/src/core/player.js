@@ -15,6 +15,9 @@ import { onboarding } from "./onboarding.js";
 import { referral } from "./referral.js";
 import { cashout } from "./cashout.js";
 import { firstCash } from "./first-cash.js";
+import { coins } from "./coins.js";
+import { luckyDraw } from "./lucky-draw.js";
+import { bonuses } from "./bonuses.js";
 import { createStore } from "./store.js";
 
 const KEY = "bestplay.player";
@@ -47,6 +50,7 @@ export const player = {
     or the invitation) and the cash-out's "earned" wallet, and no onboarding. */
 export function become(id, from) {
   if (!SCENARIOS[id]) return;
+  coins.reset(); luckyDraw.reset(); bonuses.reset();
   player.set(id);
   if (id === "first") { referral.stop(); firstCash.start(from || "start"); }
   else { firstCash.stop(); onboarding.stop(); cashout.start("earned"); referral.start(from || "invite"); }

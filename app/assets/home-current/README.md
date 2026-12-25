@@ -14,6 +14,5 @@ They are pictures (shaded art), not vectors, and carry no tokens.
 | `streak.webp` | the streak, under it (a button: coming next) |
 | `double-small.webp` | Double Your Coins! as the head shows it folded, as the page scrolls (the Home screen's Head=Folded, 995 x 135): drawn from `double.png`'s own art, the target, the coin and the sparkles lifted out of it (a button: coming next) |
 | `card-fox.webp` | the fox on the cash onboarding's card (`CashCard()` in `app/src/screens/first-cash-ui.js`) |
-| `shortcut.webp` | Shortcut to big money!, the card when there is no onboarding card (a button: coming next) |
 | `rest.webp` | the rest of the page under the card: the Mission Board to the end of the games, with the board's two tiles left out (the page's grey, `grey/50`, where they are) |
 | `best-maker.webp`, `cash-rewards.webp` | the Mission Board's two tiles, cut from the same frame at their places on `rest.webp` (510 x 432 at 12, 140 and 552, 140 of its 1074 x 5424): buttons on it (`MissionBoard()` in `app/src/screens/home-current.js`), Best Maker opens Tasks (`#/tasks`), Cash Rewards the Money Safe (`#/safe`) |

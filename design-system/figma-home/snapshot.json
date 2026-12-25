@@ -1,7 +1,7 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', the components loose on the page (the Treasure Trove flow's), page 'Home - Roulette', section 'Roulette components', page 'Engage · Referral flow', section 'Referral components', page 'Home - Help', section 'Help components', page 'Home - First cash out new', section 'First cash out components', and the page 'Home - First cash out current' itself (its components sit loose on it), and page 'Games · Integrated banner', section 'Banner components' (the BestPlay bar over a partner game), held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page or screen component (Trove/Page, Home/Page, Home/Screen, Help/Profile page, Help/Profile screen, Help/Home page, Help/All questions page) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', the components loose on the page (the Treasure Trove flow's), page 'Home - Roulette', section 'Roulette components', page 'Engage · Referral flow', section 'Referral components', page 'Home - Help', section 'Help components', page 'Home - First cash out new', section 'First cash out components', and the page 'Home - First cash out current' itself (its components sit loose on it), and page 'Games · Integrated banner', section 'Banner components' (the BestPlay bar over a partner game), and the pages 'Home - Lucky Draw' and 'Home - Bonuses' themselves, held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page or screen component (Trove/Page, Home/Page, Home/Screen, Help/Profile page, Help/Profile screen, Help/Home page, Help/All questions page) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
-  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Home · Components and screen (the page: the Treasure Trove flow's components, loose on it)": "31477:3594", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3", "First cash out components": "32315:3", "Home - First cash out current (the page)": "32518:34576", "Banner components": "32624:18"},
+  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Home · Components and screen (the page: the Treasure Trove flow's components, loose on it)": "31477:3594", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3", "First cash out components": "32315:3", "Home - First cash out current (the page)": "32518:34576", "Banner components": "32624:18", "Home - Lucky Draw (the page)": "32815:10", "Home - Bonuses (the page)": "32821:660"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
   "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events screen (in the Events and Leaderboard section, beside the Leaderboard)": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 15 Event ended, with 8a and 8b after 8; Trove 15 the Home as the app shows it now, Current UI/Home screen with Event = On and its Event head Ended; the page frames are instances of Trove/Page, the popups screens of their own: Onboarding/Dim over Home/Screen or Trove/Page, and the popup's parts on it, Trove/Popup card, its Top (Trove/Header), Trove/To win, Trove/Qualification, Trove/Share block, Trove/Prize, Trove/Bell and Onboarding/Button)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32351:10823", "32350:10359", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463", "32286:15780"], "Tasks screens (popups over the Home: none, 2 of 5, all done; on the page itself, under the Events, Treasure Trove, Tasks and Money Safe components; each the Home (Current UI/Home screen), Onboarding/Dim, the card (Tasks/Header and five Tasks/Task cards on blue/550, 956 wide, 70 round) and Close x)": ["32765:11684", "32765:13426", "32765:14482"], "Money Safe screens (popups over the Home: none, 2, all done: 5, 7, 10 of 10; on the page itself, under the Tasks screens; the same, with Money Safe/Header on amber/400)": ["32765:15538", "32765:16560", "32765:17582"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states and the keyboard open)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293", "32297:2194"], "First cash out current screens (page 'Home - First cash out current' 32518:34576, sections 'Home screen' 32561:24384, 'Tutorial' 32561:24383, 'Progress' 32562:29038 and 'Push notifications' 32562:34801 over the components: the Home's states (with the Treasure Trove's event in the head, Event = On, alone and with the first cash out), the onboarding's 17 steps, the progress to the first cash out, the three pushes; each frame an instance of Current UI/Home screen with the overlays' instances over it)": ["32560:5118", "32560:6216", "32560:7166", "32560:8113", "32560:9054", "32560:9986", "32709:74838", "32755:53269", "32561:10427", "32561:12355", "32561:14259", "32561:16141", "32561:17556", "32561:18914", "32561:19669", "32561:20427", "32561:22324", "32561:23358", "32562:22939", "32562:24341", "32562:25087", "32562:25836", "32562:26579", "32562:27322", "32562:28081", "32562:29039", "32562:30005", "32562:30952", "32562:31928", "32562:32871", "32562:33830", "32562:34802", "32562:35753", "32562:36701"], "First cash out screens (page 'Home - First cash out new' 32315:2, section 'First cash out screens' over the components: C0 None done $0.00 to C15 After the first cash out, copies of the onboarding's frames with the bar under the top strip, the amounts in cash; C8 and C14 the first cash out's sheet over them, First cash out/Sheet Oh no ($5.00) and Well done ($10.15))": ["32321:24", "32321:357", "32321:598", "32321:829", "32321:1068", "32321:1300", "32321:1525", "32321:1786", "32329:2491", "32329:2546", "32321:2024", "32329:2770", "32321:2260", "32321:2474", "32329:3008", "32329:3048"]},
   "palette": {
@@ -4640,6 +4640,339 @@
         {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [693, 215, 45, 45]},
         {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [698.6, 220.6, 33.8, 33.8]},
         {"k": "text", "name": "Time", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [748, 215, 157, 45]}
+      ]
+    },
+    "Lucky Draw/Header": {
+      "id": "32819:10", "size": [1080, 668],
+      "code": "DrawHeader() in app/src/screens/lucky-draw.js (month, time, tickets, owned); .lk-head in app/lucky-draw.css",
+      "props": {"Month": "July", "Time": "04:15:25", "Tickets": "x2", "Owned": true},
+      "layers": [
+        {"k": "shape", "name": "Base", "fill": "var:purple/800 #440792", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 560]},
+        {"k": "shape", "name": "Fade", "fill": "var:purple/800 #440792", "stroke": "", "weight": 0, "radius": 0, "box": [-80, 430, 1240, 120]},
+        {"k": "shape", "name": "Vector", "fill": "var:purple/300 #a890f5", "stroke": "", "weight": 0, "radius": 0, "box": [0, 461, 1080, 206]},
+        {"k": "shape", "name": "Vector", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [0, 461, 1080, 194]},
+        {"k": "shape", "name": "Vector", "fill": "var:purple/800 #440792", "stroke": "", "weight": 0, "radius": 0, "box": [0, 461, 1080, 178.7]},
+        {"k": "shape", "name": "Month pill", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 50, "box": [196, 104, 300, 97]},
+        {"k": "text", "name": "Month", "chars": "July", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:purple/800 #440792", "box": [316, 120, 160, 66]},
+        {"k": "text", "name": "Winners drawn in:", "chars": "Winners drawn in:", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [58, 428, 430, 60]},
+        {"k": "shape", "name": "Vector", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [100.6, 511.6, 56.8, 56.8]},
+        {"k": "text", "name": "Time", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [178, 502, 330, 76]},
+        {"k": "shape", "name": "Owned pill", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 41, "box": [868, 36, 150, 82]},
+        {"k": "text", "name": "Owned", "chars": "x2", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [868, 47, 150, 60]}
+      ]
+    },
+    "Lucky Draw/Prize card / Prize=iPhone": {
+      "id": "32819:28", "size": [364, 549],
+      "code": "PrizeCard() in app/src/screens/lucky-draw.js (prize, count, limited); .lk-prize",
+      "props": {"Count": "x1", "Limited": true},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 364, 549]},
+        {"k": "shape", "name": "Foot", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [0, 416, 364, 133]},
+        {"k": "text", "name": "Name", "chars": "iPhone 17 Pro", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [0, 456, 364, 53]},
+        {"k": "shape", "name": "Count pill", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 36, "box": [255, 323, 97, 73]},
+        {"k": "text", "name": "Count", "chars": "x1", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:purple/800 #440792", "box": [255, 333, 97, 53]}
+      ]
+    },
+    "Lucky Draw/Prize card / Prize=Cash": {
+      "id": "32819:34", "size": [364, 549],
+      "code": "PrizeCard() in app/src/screens/lucky-draw.js (prize, count, limited); .lk-prize",
+      "props": {"Count": "x1", "Limited": true},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 364, 549]},
+        {"k": "shape", "name": "Foot", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [0, 416, 364, 133]},
+        {"k": "text", "name": "Name", "chars": "+$100", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [0, 444, 364, 76]},
+        {"k": "shape", "name": "Count pill", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 36, "box": [255, 323, 97, 73]},
+        {"k": "text", "name": "Count", "chars": "x1", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:purple/800 #440792", "box": [255, 333, 97, 53]}
+      ]
+    },
+    "Lucky Draw/Prize card / Prize=MacBook": {
+      "id": "32819:40", "size": [364, 549],
+      "code": "PrizeCard() in app/src/screens/lucky-draw.js (prize, count, limited); .lk-prize",
+      "props": {"Count": "x1", "Limited": true},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 364, 549]},
+        {"k": "shape", "name": "Foot", "fill": "var:purple/500 #a640fc", "stroke": "", "weight": 0, "radius": 0, "box": [0, 416, 364, 133]},
+        {"k": "text", "name": "Name", "chars": "MacBook Air", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [0, 456, 364, 53]},
+        {"k": "shape", "name": "Count pill", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 36, "box": [255, 323, 97, 73]},
+        {"k": "text", "name": "Count", "chars": "x1", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:purple/800 #440792", "box": [255, 333, 97, 53]}
+      ]
+    },
+    "Lucky Draw/Step / Step=Coins": {
+      "id": "32819:47", "size": [340, 360],
+      "code": "DrawStep() in app/src/screens/lucky-draw.js (step); .lk-step",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Circle", "fill": "GLINEAR[var:red/300 #ff82b4 0, var:pink/400 #e65fa8 100]", "stroke": "", "weight": 0, "radius": 0, "box": [23, 10, 294, 294]},
+        {"k": "text", "name": "Label", "chars": "Earn Coins", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [0, 307, 340, 53]}
+      ]
+    },
+    "Lucky Draw/Step / Step=Tickets": {
+      "id": "32819:51", "size": [340, 360],
+      "code": "DrawStep() in app/src/screens/lucky-draw.js (step); .lk-step",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Circle", "fill": "GLINEAR[var:green/500 #0c9971 0, var:green/600 #0a7439 100]", "stroke": "", "weight": 0, "radius": 0, "box": [23, 10, 294, 294]},
+        {"k": "text", "name": "Label", "chars": "Earn Tickets", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [0, 307, 340, 53]}
+      ]
+    },
+    "Lucky Draw/Step / Step=Prizes": {
+      "id": "32819:55", "size": [340, 360],
+      "code": "DrawStep() in app/src/screens/lucky-draw.js (step); .lk-step",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Circle", "fill": "var:purple/800 #440792", "stroke": "", "weight": 0, "radius": 0, "box": [23, 10, 294, 294]},
+        {"k": "text", "name": "Label", "chars": "Earn Prizes", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [0, 307, 340, 53]}
+      ]
+    },
+    "Lucky Draw/Ticket row / Tickets=1": {
+      "id": "32819:60", "size": [878, 228],
+      "code": "TicketRow() in app/src/screens/lucky-draw.js (tickets, selected, notEnough), from PACKS in app/src/core/lucky-draw.js; .lk-row",
+      "props": {"Selected": false, "Not enough": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 878, 228]},
+        {"k": "text", "name": "Name", "chars": "1 ticket", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [250, 81, 310, 66]},
+        {"k": "shape", "name": "Price", "fill": "var:cyan/450 #05b8fa", "stroke": "", "weight": 0, "radius": 0, "box": [572, 0, 306, 228]},
+        {"k": "text", "name": "Price text", "chars": "200k", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [690, 81, 170, 66]}
+      ]
+    },
+    "Lucky Draw/Ticket row / Tickets=5": {
+      "id": "32819:70", "size": [878, 228],
+      "code": "TicketRow() in app/src/screens/lucky-draw.js (tickets, selected, notEnough), from PACKS in app/src/core/lucky-draw.js; .lk-row",
+      "props": {"Selected": false, "Not enough": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 878, 228]},
+        {"k": "text", "name": "Name", "chars": "5 tickets", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [250, 81, 310, 66]},
+        {"k": "shape", "name": "Price", "fill": "var:cyan/450 #05b8fa", "stroke": "", "weight": 0, "radius": 0, "box": [572, 0, 306, 228]},
+        {"k": "text", "name": "Price text", "chars": "500k", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [690, 81, 170, 66]}
+      ]
+    },
+    "Lucky Draw/Ticket row / Tickets=20": {
+      "id": "32819:83", "size": [878, 228],
+      "code": "TicketRow() in app/src/screens/lucky-draw.js (tickets, selected, notEnough), from PACKS in app/src/core/lucky-draw.js; .lk-row",
+      "props": {"Selected": false, "Not enough": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 878, 228]},
+        {"k": "text", "name": "Name", "chars": "20 tickets", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [250, 81, 310, 66]},
+        {"k": "shape", "name": "Price", "fill": "var:cyan/450 #05b8fa", "stroke": "", "weight": 0, "radius": 0, "box": [572, 0, 306, 228]},
+        {"k": "text", "name": "Price text", "chars": "1M", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [690, 81, 170, 66]}
+      ]
+    },
+    "Lucky Draw/Ticket row / Tickets=100": {
+      "id": "32819:97", "size": [878, 228],
+      "code": "TicketRow() in app/src/screens/lucky-draw.js (tickets, selected, notEnough), from PACKS in app/src/core/lucky-draw.js; .lk-row",
+      "props": {"Selected": false, "Not enough": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 878, 228]},
+        {"k": "text", "name": "Name", "chars": "100 tickets", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [250, 81, 310, 66]},
+        {"k": "shape", "name": "Price", "fill": "var:cyan/450 #05b8fa", "stroke": "", "weight": 0, "radius": 0, "box": [572, 0, 306, 228]},
+        {"k": "text", "name": "Price text", "chars": "5M", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [690, 81, 170, 66]}
+      ]
+    },
+    "Lucky Draw/Popup card": {
+      "id": "32819:108", "size": [956, 1406],
+      "code": "DrawCard() in app/src/screens/lucky-draw.js (logo, h), under BuyPopup(), PurchasedPopup(), WonPopup() and PrizePopup(); .lk-card",
+      "props": {"Logo": true},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:purple/800 #440792 100]", "stroke": "", "weight": 0, "radius": 70, "box": [0, 0, 956, 1406]}
+      ]
+    },
+    "Lucky Draw/Coins": {
+      "id": "32820:16", "size": [477, 240],
+      "code": "DrawCoins() in app/src/screens/lucky-draw.js (coins, spent, showSpent); .lk-coins",
+      "props": {"Coins": "5,900,378", "Spent": "-500,000", "Show spent": false},
+      "layers": [
+        {"k": "shape", "name": "Pill", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 477, 170]},
+        {"k": "text", "name": "Coins", "chars": "5,900,378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [20, 28, 330, 66]},
+        {"k": "text", "name": "Game coins", "chars": "Game coins", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:navy/350 #053183", "box": [20, 100, 437, 45]}
+      ]
+    },
+    "Lucky Draw/Page": {
+      "id": "32820:22", "size": [1080, 2400],
+      "code": "LuckyDraw() and DrawPage() in app/src/screens/lucky-draw.js, at #/events/lucky-draw; .screen.lk",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
+        {"k": "instance", "name": "Lucky Draw/Header", "main": "Lucky Draw/Header", "props": {"Owned": true, "Tickets": "x2", "Time": "04:15:25", "Month": "July"}, "box": [0, 0, 1080, 668]},
+        {"k": "instance", "name": "Lucky Draw/Prize card", "main": "Prize=iPhone", "props": {"Limited": true, "Count": "x1", "Prize": "iPhone"}, "box": [38, 793, 364, 549]},
+        {"k": "instance", "name": "Lucky Draw/Prize card", "main": "Prize=Cash", "props": {"Limited": false, "Count": "x1", "Prize": "Cash"}, "box": [428, 793, 364, 549]},
+        {"k": "instance", "name": "Lucky Draw/Prize card", "main": "Prize=MacBook", "props": {"Limited": true, "Count": "x1", "Prize": "MacBook"}, "box": [818, 793, 364, 549]},
+        {"k": "instance", "name": "Lucky Draw/Step", "main": "Step=Coins", "props": {"Step": "Coins"}, "box": [26, 1465, 340, 360]},
+        {"k": "instance", "name": "Lucky Draw/Step", "main": "Step=Tickets", "props": {"Step": "Tickets"}, "box": [366, 1465, 340, 360]},
+        {"k": "instance", "name": "Lucky Draw/Step", "main": "Step=Prizes", "props": {"Step": "Prizes"}, "box": [706, 1465, 340, 360]},
+        {"k": "instance", "name": "Onboarding/Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Buy tickets", "Tone": "Claim", "Size": "Popup"}, "box": [132, 1850, 817, 184]},
+        {"k": "instance", "name": "Tab bar", "main": "Current=Events", "props": {"Profile label": "Profile", "Cashout label": "Cashout", "Leaderboard label": "Leaderboard", "Events label": "Events", "Home label": "Home", "Current": "Events"}, "box": [0, 2161, 1080, 239]},
+        {"k": "instance", "name": "Back", "main": "Back", "props": {}, "box": [38, 92, 121, 121]}
+      ]
+    },
+    "Double coins/Timer": {
+      "id": "32823:10", "size": [497, 127],
+      "code": "DoubleTimer() in app/src/screens/bonuses.js (time); .bo-timer in app/bonuses.css",
+      "props": {"Time": "23:59:59"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 497, 127]},
+        {"k": "text", "name": "Time", "chars": "23:59:59", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [0, 4, 497, 76]},
+        {"k": "text", "name": "H", "chars": "H", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:white #ffffff", "box": [124, 74, 50, 45]},
+        {"k": "text", "name": "M", "chars": "M", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:white #ffffff", "box": [224, 74, 50, 45]},
+        {"k": "text", "name": "S", "chars": "S", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:white #ffffff", "box": [324, 74, 50, 45]}
+      ]
+    },
+    "Double coins/Popup card": {
+      "id": "32823:15", "size": [956, 1406],
+      "code": "DoubleCard() in app/src/screens/bonuses.js (eyebrow, time), under DoublePopup() (state: start, active, earned); .bo-double",
+      "props": {"Eyebrow": "LIMITED EVENT"},
+      "layers": [
+        {"k": "shape", "name": "Hill", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [-428, 584, 1813, 1311]},
+        {"k": "text", "name": "Eyebrow", "chars": "LIMITED EVENT", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [0, 40, 956, 60]},
+        {"k": "text", "name": "2X COINS", "chars": "2X COINS", "font": "Baloo Regular", "size": 100, "fill": "mixed", "box": [0, 120, 956, 157]},
+        {"k": "instance", "name": "Double coins/Timer", "main": "Double coins/Timer", "props": {"Time": "23:59:59"}, "box": [230, 315, 497, 127]},
+        {"k": "text", "name": "Time", "chars": "23:59:59", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [230, 319, 497, 76]},
+        {"k": "text", "name": "H", "chars": "H", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:white #ffffff", "box": [354, 389, 50, 45]},
+        {"k": "text", "name": "M", "chars": "M", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:white #ffffff", "box": [454, 389, 50, 45]},
+        {"k": "text", "name": "S", "chars": "S", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:white #ffffff", "box": [554, 389, 50, 45]}
+      ]
+    },
+    "Streak/Flame": {
+      "id": "32823:26", "size": [760, 772],
+      "code": "Flame() in app/src/screens/bonuses.js (day), on StreakPopup()",
+      "props": {"Day": "2"},
+      "layers": [
+        {"k": "text", "name": "Day", "chars": "2", "font": "Baloo Regular", "size": 100, "fill": "var:white #ffffff", "box": [197, 440, 366, 157]}
+      ]
+    },
+    "Shortcut/Mission": {
+      "id": "32823:30", "size": [964, 140],
+      "code": "Mission() in app/src/screens/bonuses.js (pay, mission, state: go, claim, claimed); .bo-mission",
+      "props": {"Pay": "1,000", "Mission": "Win 1 regular level", "Button": true, "Claimed": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 32, "box": [0, 0, 964, 140]},
+        {"k": "shape", "name": "Panel", "fill": "var:blue/350 #70acfb", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 190, 140]},
+        {"k": "text", "name": "Pay", "chars": "1,000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/600 #0d1b3a", "box": [0, 74, 190, 53]},
+        {"k": "text", "name": "Mission", "chars": "Win 1 regular level", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/600 #0d1b3a", "box": [224, 0, 470, 140]},
+        {"k": "instance", "name": "Onboarding/Button", "main": "Tone=Go, Size=Card", "props": {"Video": false, "Label": "Go!", "Tone": "Go", "Size": "Card"}, "box": [713, 20, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [793.5, 48.5, 66, 45]}
+      ]
+    },
+    "Shortcut/Card / State=Closed": {
+      "id": "32823:48", "size": [1038, 335],
+      "code": "ShortcutCard() in app/src/screens/bonuses.js (open, time, missions), live as Shortcut() on the Home; .bo-card",
+      "props": {"Time": "3d 8h 48m"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:blue/750 #0e3eee 100]", "stroke": "", "weight": 0, "radius": 70, "box": [0, 0, 1038, 335]},
+        {"k": "shape", "name": "Time pill", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 26, "box": [540, 22, 303, 52]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/100 #ffed26", "stroke": "", "weight": 0, "radius": 0, "box": [547.7, 29.7, 36.7, 36.7]},
+        {"k": "text", "name": "Time", "chars": "3d 8h 48m", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:yellow/100 #ffed26", "box": [596, 25, 236, 45]},
+        {"k": "text", "name": "Title", "chars": "Shortcut to big money!", "font": "Baloo Regular", "size": 52, "fill": "var:white #ffffff", "box": [396, 80, 626, 82]},
+        {"k": "text", "name": "Line", "chars": "Maximize your earnings 😎", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:yellow/200 #ffcb10", "box": [396, 160, 626, 53]},
+        {"k": "shape", "name": "Track", "fill": "var:navy/350 #053183", "stroke": "var:cyan/350 #08d8fd", "weight": 5, "radius": 13, "box": [391, 276, 510, 26]},
+        {"k": "shape", "name": "Fill", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 10, "box": [394, 279, 170, 20]},
+        {"k": "shape", "name": "Vector", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [944, 258, 48, 42]}
+      ]
+    },
+    "Shortcut/Card / State=Open": {
+      "id": "32823:67", "size": [1038, 849],
+      "code": "ShortcutCard() in app/src/screens/bonuses.js (open, time, missions), live as Shortcut() on the Home; .bo-card",
+      "props": {"Time": "3d 8h 48m"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:blue/750 #0e3eee 100]", "stroke": "", "weight": 0, "radius": 70, "box": [0, 0, 1038, 849]},
+        {"k": "shape", "name": "Time pill", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 26, "box": [540, 22, 303, 52]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/100 #ffed26", "stroke": "", "weight": 0, "radius": 0, "box": [547.7, 29.7, 36.7, 36.7]},
+        {"k": "text", "name": "Time", "chars": "3d 8h 48m", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:yellow/100 #ffed26", "box": [596, 25, 236, 45]},
+        {"k": "text", "name": "Title", "chars": "Shortcut to big money!", "font": "Baloo Regular", "size": 52, "fill": "var:white #ffffff", "box": [396, 80, 626, 82]},
+        {"k": "text", "name": "Line", "chars": "Maximize your earnings 😎", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:yellow/200 #ffcb10", "box": [396, 160, 626, 53]},
+        {"k": "shape", "name": "Track", "fill": "var:navy/350 #053183", "stroke": "var:cyan/350 #08d8fd", "weight": 5, "radius": 13, "box": [391, 276, 510, 26]},
+        {"k": "shape", "name": "Fill", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 10, "box": [394, 279, 170, 20]},
+        {"k": "shape", "name": "Vector", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [944, 258, 48, 42]},
+        {"k": "instance", "name": "Shortcut/Mission", "main": "Shortcut/Mission", "props": {"Claimed": true, "Button": false, "Mission": "Collect the welcome bonus", "Pay": "500"}, "box": [37, 345, 964, 140]},
+        {"k": "shape", "name": "Panel", "fill": "var:blue/350 #70acfb", "stroke": "", "weight": 0, "radius": 0, "box": [37, 345, 190, 140]},
+        {"k": "text", "name": "Pay", "chars": "500", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/600 #0d1b3a", "box": [37, 419, 190, 53]},
+        {"k": "text", "name": "Mission", "chars": "Collect the welcome bonus", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/600 #0d1b3a", "box": [261, 345, 470, 140]},
+        {"k": "shape", "name": "Veil", "fill": "var:green/800 #00390c", "stroke": "var:green/100 #8eff6f", "weight": 5, "radius": 32, "box": [37, 345, 964, 140]},
+        {"k": "text", "name": "Claimed!", "chars": "Claimed!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:green/100 #8eff6f", "box": [737, 389, 240, 53]},
+        {"k": "instance", "name": "Shortcut/Mission", "main": "Shortcut/Mission", "props": {"Claimed": false, "Button": true, "Mission": "Win 1 regular level", "Pay": "1,000"}, "box": [37, 502, 964, 140]},
+        {"k": "shape", "name": "Panel", "fill": "var:blue/350 #70acfb", "stroke": "", "weight": 0, "radius": 0, "box": [37, 502, 190, 140]},
+        {"k": "text", "name": "Pay", "chars": "1,000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/600 #0d1b3a", "box": [37, 576, 190, 53]},
+        {"k": "text", "name": "Mission", "chars": "Win 1 regular level", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/600 #0d1b3a", "box": [261, 502, 470, 140]},
+        {"k": "instance", "name": "Onboarding/Button", "main": "Tone=Claim, Size=Card", "props": {"Video": false, "Label": "Claim!", "Tone": "Claim", "Size": "Card"}, "box": [750, 522, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Claim!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [806.5, 550.5, 114, 45]},
+        {"k": "instance", "name": "Shortcut/Mission", "main": "Shortcut/Mission", "props": {"Claimed": false, "Button": true, "Mission": "Play 10 levels in Kitchen Ninja", "Pay": "1,500"}, "box": [37, 659, 964, 140]},
+        {"k": "shape", "name": "Panel", "fill": "var:blue/350 #70acfb", "stroke": "", "weight": 0, "radius": 0, "box": [37, 659, 190, 140]},
+        {"k": "text", "name": "Pay", "chars": "1,500", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/600 #0d1b3a", "box": [37, 733, 190, 53]},
+        {"k": "text", "name": "Mission", "chars": "Play 10 levels in Kitchen Ninja", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/600 #0d1b3a", "box": [261, 659, 470, 140]},
+        {"k": "instance", "name": "Onboarding/Button", "main": "Tone=Go, Size=Card", "props": {"Video": false, "Label": "Go!", "Tone": "Go", "Size": "Card"}, "box": [750, 679, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [830.5, 707.5, 66, 45]}
+      ]
+    },
+    "Shortcut/Popup card": {
+      "id": "32823:139", "size": [956, 1406],
+      "code": "ShortcutPopupCard() in app/src/screens/bonuses.js, under MissionPopup(); .bo-pcard",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:blue/750 #0e3eee 100]", "stroke": "", "weight": 0, "radius": 70, "box": [0, 0, 956, 1406]}
+      ]
+    },
+    "Rate us/Star": {
+      "id": "32823:141", "size": [140, 134],
+      "code": "Star() in app/src/screens/bonuses.js (on); .bo-star",
+      "props": {"On": false},
+      "layers": [
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [10.6, 9.3, 118.9, 113]}
+      ]
+    },
+    "Rate us/Sheet / State=Stars": {
+      "id": "32823:146", "size": [1080, 900],
+      "code": "RateSheet() in app/src/screens/bonuses.js (thanks, stars); .bo-sheet",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 1080, 900]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 11.591666221618652, "radius": 0, "box": [444.1, 91.1, 191.7, 191.7]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 11.591666221618652, "radius": 0, "box": [486.5, 209.3, 107, 49]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 11.591666221618652, "radius": 0, "box": [483.4, 143.5, 46.4, 41.3]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 11.591666221618652, "radius": 0, "box": [550.2, 143.5, 46.4, 41.3]},
+        {"k": "text", "name": "Title", "chars": "Are you enjoying this app?", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [40, 340, 1000, 76]},
+        {"k": "text", "name": "Line", "chars": "Your opinion matters to us!", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:grey/500 #6a6e72", "box": [90, 436, 900, 53]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": false}, "box": [110, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [120.6, 549.3, 118.9, 113]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": false}, "box": [290, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [300.6, 549.3, 118.9, 113]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": false}, "box": [470, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [480.6, 549.3, 118.9, 113]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": false}, "box": [650, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [660.6, 549.3, 118.9, 113]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": false}, "box": [830, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [840.6, 549.3, 118.9, 113]},
+        {"k": "text", "name": "Cancel", "chars": "Cancel", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:blue/550 #1364ff", "box": [0, 750, 1080, 60]}
+      ]
+    },
+    "Rate us/Sheet / State=Thank you": {
+      "id": "32823:6930", "size": [1080, 1130],
+      "code": "RateSheet() in app/src/screens/bonuses.js (thanks, stars); .bo-sheet",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 1080, 1130]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 11.591666221618652, "radius": 0, "box": [444.1, 91.1, 191.7, 191.7]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 11.591666221618652, "radius": 0, "box": [486.5, 209.3, 107, 49]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 11.591666221618652, "radius": 0, "box": [483.4, 143.5, 46.4, 41.3]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 11.591666221618652, "radius": 0, "box": [550.2, 143.5, 46.4, 41.3]},
+        {"k": "text", "name": "Title", "chars": "Thank you!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [40, 340, 1000, 76]},
+        {"k": "text", "name": "Line", "chars": "Would you tell others in the store?", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:grey/500 #6a6e72", "box": [90, 436, 900, 53]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": true}, "box": [110, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [120.6, 549.3, 118.9, 113]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "var:yellow/200 #ffcb10", "weight": 8.156521797180176, "radius": 0, "box": [120.6, 549.3, 118.9, 113]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": true}, "box": [290, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [300.6, 549.3, 118.9, 113]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "var:yellow/200 #ffcb10", "weight": 8.156521797180176, "radius": 0, "box": [300.6, 549.3, 118.9, 113]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": true}, "box": [470, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [480.6, 549.3, 118.9, 113]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "var:yellow/200 #ffcb10", "weight": 8.156521797180176, "radius": 0, "box": [480.6, 549.3, 118.9, 113]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": true}, "box": [650, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [660.6, 549.3, 118.9, 113]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "var:yellow/200 #ffcb10", "weight": 8.156521797180176, "radius": 0, "box": [660.6, 549.3, 118.9, 113]},
+        {"k": "instance", "name": "Rate us/Star", "main": "Rate us/Star", "props": {"On": true}, "box": [830, 540, 140, 134]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 8.156521797180176, "radius": 0, "box": [840.6, 549.3, 118.9, 113]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "var:yellow/200 #ffcb10", "weight": 8.156521797180176, "radius": 0, "box": [840.6, 549.3, 118.9, 113]},
+        {"k": "instance", "name": "Onboarding/Button", "main": "Tone=Go, Size=Popup", "props": {"Video": false, "Label": "Rate in the store", "Tone": "Go", "Size": "Popup"}, "box": [132, 740, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Rate in the store", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [306, 794, 469, 76]},
+        {"k": "text", "name": "Cancel", "chars": "Not now", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:blue/550 #1364ff", "box": [0, 970, 1080, 60]}
       ]
     }
   }

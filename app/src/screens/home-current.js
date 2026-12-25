@@ -6,13 +6,13 @@
    Top to bottom, as the frame has it, in its own Figma pixels (1080 wide: .hc-k gives these parts --u for that width, app/home.css):
      - the head: the blue with its wave (HeadWave: Figma "wave", its three layers drawn here) and the games drawn on it (the pattern, a
        picture), the top card (TopCard: the coins, the time to the next conversion, Cash out), the first cash out's bar under it for the first-time player (CurrentCashBar, screens/first-cash-ui.js), Double Your Coins and the streak
-       (pictures). Without the bar the two move up by its height and the blue with them, so its wave stays 79 under the streak.
+       (pictures; they open 2X Coins and the Bonus streak, screens/bonuses.js). Without the bar the two move up by its height and the blue with them, so its wave stays 79 under the streak.
        While the Treasure Trove is on (for every player in the app, core/trove.js; Figma Event = On) the event is in the head
        (EventHead: Figma "Current UI/Event head"): the forest, the event's title and timer and the fox at the top, which open the event,
        the head's teal in place of the blue (EventWave: its Wave, 58 under the streak), and the top card and all under it 160 lower (EV);
        folded, the event stays in the head, its title on one line
      - the card, 122 under the streak: the onboarding's (CashCard, screens/first-cash-ui.js) until its $5
-       is collected, or else Shortcut to big money! (a picture); the Referral's banner (InviteBanner, screens/referral-ui.js) above it
+       is collected, or else Shortcut to big money! with its missions (Shortcut, screens/bonuses.js); the Referral's banner (InviteBanner, screens/referral-ui.js) above it
        while a friend flow is on
      - Turn on notifications (CurrentAlerts, screens/first-cash-ui.js) while the first-time player has notifications off
      - the rest of the page, the Mission Board to the games (a picture; MissionBoard): the board's two tiles are buttons, Best Maker
@@ -27,7 +27,7 @@
    this UI is not built from our library. What a player can change is live: the coins, the cash, the time, the bar, the card. */
 import { html, useRef, useEffect } from "../../vendor/htm-preact.js";
 import { press } from "../ui/kit.js";
-import { soon } from "../ui/toast.js";
+import { toast } from "../ui/toast.js";
 import { TabBar } from "../ui/tab-bar.js";
 import { reducedMotion } from "../core/platform.js";
 import { useRemaining, hm, Countdown, words } from "../core/clock.js";
@@ -40,6 +40,8 @@ import { at, fold } from "../ui/onboarding-parts.js";
 import { useOnboarding } from "./onboarding-ui.js";
 import { CashCard, CurrentCashBar, CurrentAlerts, useFirstCash } from "./first-cash-ui.js";
 import { firstCash } from "../core/first-cash.js";
+import { bonuses, STREAK } from "../core/bonuses.js";
+import { Shortcut, StreakClaimed } from "./bonuses.js";
 
 const A = (f) => "assets/home-current/" + f;
 const H = (f) => "assets/home/" + f;   // the event's forest, the Events August card's and the Trove header's too
@@ -85,9 +87,7 @@ export function TopCard({ coins = "236,378", cash = "$99,99", zero = false, bar 
 function Card() {
   const o = useOnboarding(), f = useFirstCash();
   if (o && o.card && !firstCash.ready && !(f && f.paid)) return html`<section class="hc-k hc-card" aria-label="Your tasks"><${CashCard} s=${o} /></section>`;
-  return html`<button class="hm-btn hc-pic hc-shortcut" aria-label="Shortcut to big money!" onClick=${press(soon("Shortcut to big money!"))}>
-    <img src=${A("shortcut.webp")} width="1074" height="404" alt="" loading="lazy" decoding="async" />
-  </button>`;
+  return html`<section class="hc-k hc-card hc-short" aria-label="Shortcut to big money!"><${Shortcut} /></section>`;
 }
 
 /** the Treasure Trove in the head while the event is on (Figma "Current UI/Event head", on "Current UI/Home screen" Event = On): the
@@ -180,6 +180,9 @@ function MissionBoard({ nav }) {
 export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite = null }) {
   const f = useFirstCash(), o = useOnboarding(), head = useRef(null);
   useStore(trove);   // the event is in the head while it is on
+  useStore(bonuses);
+  const b = bonuses.state;
+  const openStreak = () => bonuses.openStreak() || toast(`Come back tomorrow for day ${STREAK.day + 1}`);
   const lit = !!o && o.step === "tour" && o.tour === 1;   // the tour's coins turning into cash: the pill in gold
   const bar = !!f && !f.paid, dy = bar ? 0 : -BAR;   // without the bar the double, the streak and the picture move up
   const event = !!trove.state.on, ev = event ? EV : 0;   // the event in the head: the top card and all under it lower
@@ -233,13 +236,14 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
       <header class=${"hc-k hc-head" + (event ? " ev" : "")} ref=${head} style=${`--hh:${875 + dy + ev};--fold:${FOLD + ev};--ev:${ev}`}>
         ${event ? html`<${EventWave} dy=${dy} /><${EventHead} onOpen=${() => trove.ask() || nav.go("/trove")} onRewards=${() => nav.go("/trove/rewards")} />`
           : html`<${HeadWave} dy=${dy} />`}
-        <button class="f hm-btn hc-pic hc-up hc-full" style=${at(18, 452 + dy + ev, 1045, 202)} aria-label="Double Your Coins!" data-coach="double" onClick=${press(soon("Double Your Coins"))}>
+        <button class="f hm-btn hc-pic hc-up hc-full" style=${at(18, 452 + dy + ev, 1045, 202)} aria-label="Double Your Coins!" data-coach="double" onClick=${press(() => bonuses.openDouble())}>
           <img src=${A("double.webp")} alt="" />
         </button>
-        <button class="f hm-btn hc-pic hc-up hc-full streak" style=${at(5, 647 + dy + ev, 1051, 228)} aria-label="Streak" onClick=${press(soon("Streak"))}>
+        <button class="f hm-btn hc-pic hc-up hc-full streak" style=${at(5, 647 + dy + ev, 1051, 228)} aria-label="Streak" onClick=${press(openStreak)}>
           <img src=${A("streak.webp")} alt="" />
+          ${b.streak && html`<${StreakClaimed} />`}
         </button>
-        <button class="f hm-btn hc-pic hc-small" style=${at(42, 415 + dy, 995, 135)} aria-label="Double Your Coins!" onClick=${press(soon("Double Your Coins"))}>
+        <button class="f hm-btn hc-pic hc-small" style=${at(42, 415 + dy, 995, 135)} aria-label="Double Your Coins!" onClick=${press(() => bonuses.openDouble())}>
           <img src=${A("double-small.webp")} alt="" />
         </button>
         <${TopCard} coins=${coins} cash=${cash} zero=${zero} bar=${bar} lit=${lit} ev=${ev} onCash=${openCash} />

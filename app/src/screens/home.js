@@ -23,6 +23,8 @@ import { FirstCashLayer } from "./first-cash-ui.js";
 import { InviteBanner, useReferral } from "./referral-ui.js";
 import { CurrentHome } from "./home-current.js";
 import { RouletteLayer, useRoulette } from "./roulette-ui.js";
+import { coins } from "../core/coins.js";
+import { useStore } from "../core/store.js";
 import { debug } from "../core/debug.js";
 
 // the debug dashboard's "Start from": the same players as in the sheet, with the chosen one lit. main.js calls it once.
@@ -83,12 +85,14 @@ function useStart(nav, ask) {
 }
 
 // the balances. Coins: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own
-// number and count up as coins land), plus what the Cash Roulette has paid (core/roulette.js). Cash: one wallet, the cash-out's
+// number and count up as coins land), plus what the Cash Roulette has paid (core/roulette.js) and
+// what the Lucky Draw, the missions and the streak add or take (core/coins.js). Cash: one wallet, the cash-out's
 // (core/cashout.js), which the Cash out sheet pays out and the onboarding's claims, the Referral's and the Roulette's $2 add to; a
 // first-time player's starts at the first cash out's scenario (become() in core/player.js).
 function useBalances() {
-  const ob = useOnboarding(), rf = useReferral(), co = useCashout(), rl = useRoulette();
-  const own = ob ? ob.coins : rf ? rf.coins : null, total = (own == null ? 5900378 : own) + rl.coins;
+  const ob = useOnboarding(), rf = useReferral(), co = useCashout();
+  useRoulette(); useStore(coins);
+  const total = coins.total;
   // the balance counts up when coins land, once they get there; a new run starts at its own number at once
   const shown = useCount(total, { ms: 800, delay: 700, up: true, run: ob ? ob.id : rf ? rf.id : 0 });
   return { ob, coins: fmt.coins(shown == null ? total : shown), cash: fmt.cash(co.balance), zero: !(co.balance > 0) };

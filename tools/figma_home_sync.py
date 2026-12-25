@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SNAP = ROOT / "design-system/figma-home/snapshot.json"
 PALETTE_CSS = ROOT / "app/palette.css"
-CSS = [ROOT / "app/home.css", ROOT / "app/events.css", ROOT / "app/leaders.css", ROOT / "app/trove.css", ROOT / "app/tasks.css", ROOT / "app/onboarding.css", ROOT / "app/first-cash.css", ROOT / "app/roulette.css", ROOT / "app/referral.css", ROOT / "app/help.css", ROOT / "app/banner.css", ROOT / "app/motion.css"]
+CSS = [ROOT / "app/home.css", ROOT / "app/events.css", ROOT / "app/leaders.css", ROOT / "app/trove.css", ROOT / "app/tasks.css", ROOT / "app/onboarding.css", ROOT / "app/first-cash.css", ROOT / "app/roulette.css", ROOT / "app/referral.css", ROOT / "app/help.css", ROOT / "app/banner.css", ROOT / "app/lucky-draw.css", ROOT / "app/bonuses.css", ROOT / "app/motion.css"]
 TOL = 0.6   # Figma pixels
 # the type scale, in Figma pixels (the screens are 1080 wide), one set per font and weight, as the library's text styles are named
 # (Jakarta/Medium/28, Jakarta/Bold/36, Baloo/Regular/72, ...): no other size, in Figma or in the app (CLAUDE.md, "colours and type")
